@@ -149,7 +149,7 @@ predictor-age and automatic missingness-indicator predictors remain excluded.
 | Earnings growth (%) | `100 * (E[y] / E[y-1] - 1)` using consecutive comparable annual ASHE periods; no missing-median approximation |
 | Population growth (%) | `100 * (P[y] / P[y-1] - 1)` using consecutive compatible mid-year population measures |
 | HPI price growth (%) | `100 * (I[t] / I[t-12] - 1)` using same all-property index definition/base; retain underlying GBP prices and index |
-| Completions per 1,000 dwellings | `1000 * completions[FY Y/Y+1] / stock[31 March Y]` |
+| New-build completion rate (%) | `100 * completions[FY Y/Y+1] / stock[31 March Y]` |
 | Net additions as % of dwelling stock | `100 * net_additions[FY Y/Y+1] / stock[31 March Y]` |
 
 Beginning-of-financial-year stock means the 31 March immediately preceding
@@ -375,7 +375,7 @@ publish only with explicit audit classification; downstream sample admission is 
 | V14 reproducibility | Same pins yield same sorted semantic values/lineage and content hashes | Stop divergent/conflicting rebuild | Two offline rebuild comparisons, stable tie handling, manifest dependency/code hashes |
 | V15 immutability | Ingested bytes/manifests unchanged; failed build cannot replace valid output | Stop mutation/publication | Before/after SHA-256 inventory and simulated failure/retry evidence |
 | V16 delayed sources | Historical latest eligible values; production delayed rental use requires explicit owner approval; exceptional predictor delays reported | Hold affected production decision pending owner action; preserve skeleton and target | With/without approval fixtures, prior-edition provenance, unusual-delay report, no automatic rental fallback or maximum-age threshold |
-| V17 candidate formulas | Growth lags 3/12 months and consecutive annual endpoints; supply uses beginning-FY stock; retain original measures | Stop wrong formula/denominator or future input; missing endpoint yields NULL without row loss | Independent endpoint/ratio arithmetic, late stock-publication, zero denominator, missing lag and fractional precision fixtures |
+| V17 candidate formulas | Growth lags 3/12 months and consecutive annual endpoints; both supply ratios are percentages (100 times flow / compatible beginning-FY stock); retain original measures | Stop wrong formula/denominator or future input; missing endpoint yields NULL without row loss | Independent endpoint/ratio arithmetic, late stock-publication, zero denominator, missing lag and fractional precision fixtures |
 
 No arbitrary coverage percentage, maximum age or generic tolerance is set.
 Compare arithmetic to independently calculated expected values with explicit

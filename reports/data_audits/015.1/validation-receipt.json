@@ -42,8 +42,32 @@
   },
   "timing": {
     "start": "2026-11-30T20:50:17+00:00",
-    "end": "2026-11-30T20:54:35+00:00",
-    "duration_minutes": 4.3,
-    "notes": "One measured UTC clock-tool interval, whole-second precision: 2026-11-30T20:50:17+00:00 to 2026-11-30T20:54:35+00:00 = 258 seconds / 60 = 4.3 minutes. Initial commentary excluded. Includes in-session tool/network/review waits, not separately measured. Cutoff follows PR22 creation and verification OPEN/non-draft/MERGEABLE/CLEAN against main, no auto-merge, empty CI rollup. Documentation/preservation/public-suitability checks passed; production/data tests not run because documentation only. Final receipt/timing write, commit/push, verification and final reporting excluded."
+    "end": "2026-11-30T20:58:11+00:00",
+    "duration_minutes": 5.066667,
+    "session_seconds": [
+      258,
+      46
+    ],
+    "notes": "Two measured UTC clock-tool intervals, whole-second precision: original 2026-11-30T20:50:17+00:00 to 2026-11-30T20:54:35+00:00 = 258 seconds (4.3 minutes); owner correction resumed 2026-11-30T20:57:25+00:00 to 2026-11-30T20:58:11+00:00 = 46 seconds. Sum 304 seconds / 60 = 5.066667 minutes; inter-session gap excluded. Original cutoff followed PR22 creation/verification; correction cutoff follows percentage-formula/preservation checks before final receipt commit/push. In-session tool/network/review waits included, not separately measured. Initial commentary and post-cutoff receipt writes, commits/pushes, remote verification and reporting excluded. Production tests not run: documentation only."
+  },
+  "percentage_correction": {
+    "base_commit": "9f029dd2e4ed87577933b130699feeb2c9a912d9",
+    "checks": {
+      "completion_formula_percentage": true,
+      "dictionary_completion_percentage": true,
+      "net_additions_unchanged_specification": true,
+      "net_additions_unchanged_dictionary": true,
+      "all_other_specification_and_dictionary_content_unchanged": true,
+      "no_old_completion_units": true,
+      "unit_regression_example": true,
+      "csv_structure": true,
+      "diff_check": true,
+      "issue_register_unchanged": true,
+      "minor_documentation_only_scope": true
+    },
+    "regression_example": "50 annual completions / 10000 compatible beginning-FY dwellings * 100 = 0.5%; no source data processed.",
+    "scope": "Only completions formula/unit, its V17 expectation and canonical D6 percentage wording changed in technical docs; net additions and all other technical content unchanged.",
+    "production_tests": "Not run: minor documentation correction only.",
+    "status": "PASS"
   }
 }

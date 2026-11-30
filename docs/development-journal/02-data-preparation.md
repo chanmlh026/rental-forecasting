@@ -469,3 +469,12 @@ dependencies and measured timing remain in their existing shared records.
   empty CI rollup. No merge or implementation. Task Completed with measured
   258-second interval (4.3 minutes); final receipt operations outside cutoff.
   Earlier source evidence and issue statuses preserved; limitations retained.
+
+
+- **30 November 2026 owner correction:** Human clarified D6 expresses both
+  housing-supply ratios as percentages and requested correction in existing PR
+  #22 with no merge. Codex changed the completions rate to 100 times annual
+  completions / compatible beginning-FY stock in the specification/dictionary
+  and made V17's percentage-unit expectation explicit. Net additions and all
+  other approved decisions remain unchanged; targeted validation is recorded
+  in the same Task 015.1 receipt. No code/data changes.
