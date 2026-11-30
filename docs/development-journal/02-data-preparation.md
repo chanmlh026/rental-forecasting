@@ -554,3 +554,29 @@ dependencies and measured timing remain in their existing shared records.
   limitations remain. Same Task 016 row now sums measured 1,897 + 2,930 seconds
   (80.45 minutes), gap excluded; final receipt operations outside cutoff.
   No independent external review or model-development authorisation inferred.
+
+
+### 30 November 2026 - Task 016.R review of PR #23
+
+- **Event/trigger; initiated by Human:** Owner requested a review-only assessment
+  of the latest PR #23 against main, including fresh native-source numerical
+  checks and failure scenarios. No implementation, dataset or method changes
+  and no merge authorised.
+- **Human actions:** Defined scope, independence requirements and severity/merge
+  assessment; retained final merge decision. No approval of findings or fixes
+  inferred.
+- **AI actions:** Codex examined approved T1-T7/D1-D7, actual code, manifests,
+  native observations and existing output; wrote fresh review checks without
+  production arithmetic imports; ran automated tests and synthetic failure
+  probes. Prior implementation reconciliations were not represented as fresh
+  independent review. This is an AI review, not external human sign-off.
+- **Outcome/status:** Current panel checks passed, but a future-effective Bank
+  Rate can be labelled exact at an earlier recorded cutoff (High); a table-path
+  checksum bypass and unresolvable generated geography IDs are Medium findings.
+  Recommendation FAIL / remediate before merge. ISS-023/024 added, ISS-003
+  auditability evidence updated; known historical PIT limitations remain
+  separate. No code/data fix or PR merge made; reviewed head 5a65779 unchanged.
+- **Evidence:** [Task 016.R prompt/report](../016.r-independent-data-integrity-review.md),
+  [fresh checks](../../reports/data_audits/016.r/review_checks.py),
+  [failure reproductions](../../reports/data_audits/016.r/failure_probes.py),
+  shared execution CSV.

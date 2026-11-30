@@ -1,0 +1,160 @@
+{
+  "assessment": "FAIL",
+  "review_head": "5a65779b9cdd2da135e6ea28467602dcd5a72864",
+  "base_main": "4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc",
+  "numerical_checks": {
+    "review_head": "5a65779b9cdd2da135e6ea28467602dcd5a72864",
+    "build": "build=dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+    "checks": {
+      "native_rows": 5157,
+      "base_selections": 9260,
+      "row_field_checks": 18252,
+      "growth_rate": 2049,
+      "supply_ratio": 468,
+      "additive_selections": 297,
+      "missing_derived_single_dependency": 57,
+      "independent_rent_selection_and_growth": 702,
+      "independent_bank_and_btl_months": 13,
+      "earnings_gbp_all_null_row_checks": 7566,
+      "unemployment_rate_all_null_row_checks": 1725,
+      "all_target_values_checked": 125244,
+      "recovered_original_copy_hash_pairs": 23
+    },
+    "sample_rows": 702,
+    "sample_months": [
+      "2015-02",
+      "2015-05",
+      "2016-02",
+      "2018-09",
+      "2019-04",
+      "2020-04",
+      "2021-04",
+      "2023-11",
+      "2024-07",
+      "2025-11",
+      "2026-07",
+      "2026-10",
+      "2026-11"
+    ],
+    "sample_codes": [
+      "E06000001",
+      "E06000057",
+      "E06000058",
+      "E06000059",
+      "E06000060",
+      "E06000061",
+      "E06000062",
+      "E06000063",
+      "E06000064",
+      "E06000065",
+      "E06000066",
+      "E07000242",
+      "E07000243",
+      "E07000244",
+      "E07000245",
+      "E08000037",
+      "E08000038",
+      "E08000039"
+    ],
+    "fields": [
+      "bank_rate",
+      "btl_rate",
+      "completion_rate",
+      "cpi_index",
+      "cpi_inflation",
+      "cpih_index",
+      "cpih_inflation",
+      "current_rent_gbp",
+      "dwelling_stock",
+      "earnings_gbp",
+      "earnings_growth",
+      "future_rent_gbp",
+      "house_price_gbp",
+      "hpi_growth_12m",
+      "hpi_index",
+      "net_additions",
+      "net_additions_rate",
+      "net_internal_migration",
+      "net_international_migration",
+      "new_build_completions",
+      "population",
+      "population_density",
+      "population_growth",
+      "rent_growth_12m",
+      "rent_growth_3m",
+      "unemployment_rate"
+    ],
+    "hash_checks": {
+      "inputs": 52,
+      "outputs": 12
+    },
+    "rows": 125244,
+    "months": 142,
+    "nulls": {
+      "earnings_gbp": 7566,
+      "unemployment_rate": 1725,
+      "rent_growth_3m": 2646,
+      "rent_growth_12m": 10584,
+      "earnings_growth": 13245,
+      "future_rent_gbp": 12348,
+      "label_selection_id": 12348
+    }
+  },
+  "failure_probes": {
+    "temporal": {
+      "expected_rate": 0.5,
+      "actual_rate": 0.75,
+      "pit_status": "exact",
+      "validation": "PASS",
+      "cutoff_at": "2015-05-20T12:00:00Z",
+      "selected_effective_date": "2015-05-23"
+    },
+    "source_pinning": {
+      "expected": "Reject table outside registered bundle",
+      "actual_earnings": [
+        987654.0
+      ],
+      "unregistered_file_hashed": false,
+      "missing_inputs": []
+    },
+    "geography": {
+      "unresolvable_candidate_identifiers": 466,
+      "methods": {
+        "predecessor_sum": 466
+      },
+      "example": [
+        {
+          "observation_id": "537544dffafb313341668b5fbbaf4df130901349c6bf1f11007b08d96d2760e5",
+          "original_code": "E06000028+E07000048+E06000029",
+          "la_code": "E06000058",
+          "method": "predecessor_sum",
+          "period_key": "2001-03-31",
+          "edition_id": "373d53ba7587c4d59cdb1c60cc6ef3b09458be1853faaf3d1c37f60d44448dc1"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "command": "uv run --offline --no-sync pytest -q",
+    "passed": 381,
+    "seconds": 38.98
+  },
+  "independence": "Fresh read-only native-source/Decimal checks; no production calculation imports in numerical script; old Task016 reconciliation not reused as independent evidence. AI review, not external human sign-off.",
+  "full_integrated_rebuild": "Not rerun; existing output/source pins independently checked before/after review; synthetic repeatability tests rerun.",
+  "scope": "Implementation/config/source/build bytes preserved; only review artifacts and required governance records changed locally. No PR mutation, push or merge.",
+  "timing": {
+    "task_id": "016.R",
+    "status": "Completed",
+    "start": "2026-11-30T22:42:00+00:00",
+    "end": "2026-11-30T22:54:20+00:00",
+    "duration_minutes": 12.333333333333334,
+    "notes": "One measured UTC clock-tool session 2026-11-30T22:42:00+00:00 to 2026-11-30T22:54:20+00:00 = 740 seconds / 60 = 12.333333 minutes; whole-second precision. Initial prompt read before start excluded. Tool/network/automatic-review waits, full automated suite and fresh numerical/failure-probe executions included, not separately timed. No user approval wait. Review Completed; assessment FAIL (one High/two Medium), not an implementation fix. Reviewed PR23 head 5a65779b9cdd2da135e6ea28467602dcd5a72864 against main 4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc. 381 tests passed; fresh 702-row/18252-field sample, all targets, source/output/recovered-copy hashes checked; three defects reproduced. No full real rebuild, source acquisition, production code/data change, push or merge. Final timing/receipt write, last static checks and final response after cutoff excluded; owner assessment/remediation pending."
+  },
+  "pr_status": {
+    "state": "OPEN",
+    "merged": false,
+    "auto_merge": false,
+    "head_unchanged": true,
+    "checks_rollup": []
+  }
+}
