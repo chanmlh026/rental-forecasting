@@ -136,5 +136,24 @@
       "value_selections.parquet": "245d048be468d7a2701c5942434a0d0d4a4ebb44c906715147f3c66b28822473"
     }
   },
-  "task_status": "In Progress"
+  "task_status": "Completed with documented conditions",
+  "submission": {
+    "branch": "feature/016-preprocessing",
+    "substantive_commit": "70ab2ab5649a6743bb190ca6200e869c5f2164e0",
+    "pr_url": "https://github.com/chanmlh026/rental-forecasting/pull/23",
+    "state": "OPEN",
+    "draft": false,
+    "base": "main",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN",
+    "merged": false,
+    "auto_merge": false,
+    "checks_rollup": []
+  },
+  "timing": {
+    "start": "2026-11-30T21:07:41+00:00",
+    "end": "2026-11-30T21:39:18+00:00",
+    "duration_minutes": 31.616667,
+    "notes": "One measured UTC clock-tool interval, whole-second precision: 2026-11-30T21:07:41+00:00 to 2026-11-30T21:39:18+00:00 = 1897 seconds / 60 = 31.616667 minutes. Includes development, corrected trial runs, all tool/network/automatic approval waits and full historical/repeat executions; waits not separately measured. Initial commentary excluded. Cutoff follows PR23 creation/verification OPEN, non-draft, MERGEABLE/CLEAN against main, no auto-merge, empty CI rollup. Final source revision: 377 tests pass; 125244 rows/142 months; repeated 11 output files byte-identical, 29 pinned inputs unchanged; 15 actual numerical/source reconciliations pass. PASS WITH CONDITIONS: three local source bundles unavailable, no complete all-source dataset or exact historical PIT claim. Final receipt/timing write, commit/push, remote verification and reporting excluded."
+  }
 }

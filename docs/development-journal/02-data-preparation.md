@@ -505,3 +505,14 @@ dependencies and measured timing remain in their existing shared records.
   [audit](../../reports/data_audits/016/README.md), [current specification](../modelling-dataset-preprocessing-design.md),
   [issue register](../issue-register.md), shared execution CSV. Source/vintage and
   missing-input limitations retained; no issue automatically resolved.
+
+
+- **Submission outcome:** [PR #23](https://github.com/chanmlh026/rental-forecasting/pull/23)
+  open/non-draft/MERGEABLE/CLEAN against main, no auto-merge, empty CI rollup;
+  no merge. Final available-input dataset has 125,244 rows/142 execution months
+  (February 2015-November 2026), 25 candidates (14 with values), 112,896 labels.
+  377 tests, 15 persisted source/arithmetic samples and a full repeated build
+  pass; 11 output files byte-identical and 29 input files unchanged. PASS WITH
+  CONDITIONS: three local bundles missing, historical PIT approximate, external
+  independent review outstanding. Task Completed with 31.616667 measured minutes;
+  final receipt operations excluded. No model-development authorisation inferred.

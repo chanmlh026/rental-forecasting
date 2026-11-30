@@ -649,3 +649,81 @@ Following completion, the project owner will review the delivered modelling data
 An independent data-integrity review should validate the actual transformation results, historical information availability and geographical correctness.
 
 Codex must not claim independent validation unless such a review has actually been performed.
+
+## Execution receipt - 30 November 2026
+
+**PASS WITH CONDITIONS; implementation and available-source execution completed.**
+No complete all-source historical dataset or exact historical PIT reconstruction
+is claimed. Required local UMB, population/migration and MHCLG housing bundles
+are absent; their adapters/calculations are validated with reproducible fixtures.
+
+- Baseline: latest main `4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc`, merged PR #22.
+  Existing dirty outer checkout preserved through isolated implementation branch.
+- Implemented source-specific adapters, explicit source inventory, A/B1 mappings,
+  complete compatible additive reconstruction, temporal/vintage selection, all 25
+  approved candidates, independent label path, shared audit lineage, immutable
+  build publication and data-quality reporting. No non-additive ASHE/UMB imputation,
+  final ML predictor/sample selection, training, scheduler, deployment or source
+  acquisition/modification. Both supply ratios are percentages, without rounding.
+- Default historical range has no fixed 2016 start and is not truncated by the
+  shortest source: first candidate execution follows the first retained rent
+  observation period; last uses the latest evidenced approved source-edition month.
+  These are supportable approximate historical rows, not invented actual forecasts.
+  Unknown schedules have NULL timestamps and unresolved intervals; known release
+  dates constrain interval bounds without supplying fabricated exact execution days.
+- Final dataset: `data/processed/modelling/build=817498e28db4c7dedd321ba9540b6392fb6fa3cce5b2fb6867f92cadf284e4fa/`.
+  125,244 rows, 142 months, February 2015-November 2026; exactly 882 LA-bedroom
+  rows per month. The Parquet row schema, feature units and input/config/code
+  hashes are in manifest.json; normalised provenance and validation.json coexist.
+  Generated datasets remain ignored by Git. Superseded development trial builds
+  are not the final reported build; one trial was stopped before publication
+  while the end-bound/schema correction was completed.
+- Coverage: 14 of 25 candidates have numerical values; 11 entirely NULL because
+  their three source bundles are unavailable. Earliest available executions are
+  February 2015 for those available levels, earnings growth and HPI growth;
+  May 2015 for rent growth 3m; February 2016 for rent growth 12m. Full per-feature
+  first/last/non-null/yearly missingness is in [audit](../reports/data_audits/016/README.md)
+  and [quality JSON](../reports/data_audits/016/data-quality.json). 112,896 future
+  rental labels exist, through September 2025 executions/September 2026 targets.
+- Missing paths: `processed/nomis_umb/snapshot=2026-11-22-task009-4/`,
+  `processed/ons_population/snapshot=2026-11-22-task010/`,
+  `processed/mhclg_housing/snapshot=2026-11-22-task011/` require their pinned
+  observations.parquet and manifest.json. Restore approved retained inputs or
+  configure their actual paths, then rerun; --require-complete fails when missing.
+- Temporal findings: actual later edition dates preserved, no backdating. Available
+  numerical selections are approximate under incomplete original-vintage and
+  release/MPC evidence; no exact PIT certification. Bank Rate same-month treatment
+  retained, with announcement uncertainty flagged. Training eligibility remains
+  deferred. Production delayed-rent fallback requires explicit owner approval.
+- Geography: 42 native mapping records use approved aliases; remaining mapped
+  native records direct. No additive reconstruction is selected in this local
+  execution because the relevant count sources are absent; complete/incomplete
+  and overlapping rosters, population contracts and arithmetic fixture-tested.
+  Dorset rejection gate fixture-tested; no assumption that contradictory evidence
+  is resolved because the retained original ASHE has no such candidate.
+- Validation: **377 tests passed in 48.40 seconds** via uv, including all nine
+  source schemas and independently specified expected arithmetic for all seven
+  derived candidates. **15 actual persisted numerical/source samples** pass a
+  separate source-endpoint/Decimal reconciliation. A full repeated calculation
+  reproduced the same build ID and **11 byte-identical outputs**; **29 pinned
+  input files unchanged**, executed source-code hashes verified. Prompt/CSV,
+  historical records/issue statuses, links, scope, disclosure review and whitespace
+  checks passed. [Evidence](../reports/data_audits/016/validation-receipt.json),
+  [reconciliations](../reports/data_audits/016/reconciliations.json).
+  No independent human/external data-integrity review performed; still required.
+- Updated README/current specification/dictionary to supersede provisional 2016
+  while preserving original historical decisions. Issue dependencies updated:
+  ISS-003/004/009/012/015/016 with relevant other Open evidence duties retained;
+  no new or resolved issue and all 22 statuses preserved. ISS-010/017 Deferred;
+  ISS-022 acquisition and ISS-020 historical exposure scope unchanged.
+- Branch `feature/016-preprocessing`; substantive commit
+  `70ab2ab5649a6743bb190ca6200e869c5f2164e0`. [PR #23](https://github.com/chanmlh026/rental-forecasting/pull/23)
+  verified OPEN, non-draft, MERGEABLE/CLEAN against main, unmerged, no auto-merge;
+  empty CI rollup. Final receipt commit follows measurement cutoff.
+- Task 016 start 2026-11-30T21:07:41+00:00, end 2026-11-30T21:39:18+00:00:
+  1,897 seconds / 60 = **31.616667 minutes**, Completed with documented conditions.
+  UTC clock-tool whole-second precision; one session, tool/network/automatic
+  approval waits included and not separately measured. Initial commentary and
+  final receipt/timing write, commit/push, remote verification and reporting
+  excluded. Source restoration/full-source review remain prerequisites to claiming
+  a complete all-source dataset or authorising model development.
