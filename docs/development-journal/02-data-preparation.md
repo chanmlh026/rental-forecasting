@@ -478,3 +478,30 @@ dependencies and measured timing remain in their existing shared records.
   and made V17's percentage-unit expectation explicit. Net additions and all
   other approved decisions remain unchanged; targeted validation is recorded
   in the same Task 015.1 receipt. No code/data changes.
+
+
+### 30 November 2026 - Task 016: integrated preprocessing implementation
+
+- **Event/trigger:** Owner authorised complete preprocessing implementation,
+  execution, automated validation and a single PR after merged PR #22, no merge.
+- **Initiated by:** Human. **Human actions:** Required all approved candidate
+  measures/growth/percentages, full monthly cohort, no fixed 2016 start, no
+  completeness-based row exclusion, no non-additive ASHE/UMB imputation and no
+  ML training/scheduler. Explicitly deferred final training start/eligibility.
+- **AI actions (Codex):** Created isolated worktree from merged main `4e5cdac`,
+  archived the prompt and reviewed native ingestion schemas/manifests. Implemented
+  offline adapters, approved geography/additive methods, temporal/vintage selection,
+  shared feature construction, immutable builds, lineage and quality reporting.
+  Ran repository tests and available-source builds; exact results, numerical
+  reconciliation and repeatability evidence are in the task audit/receipt.
+- **Decision/outcome:** Historical rows before 2016 are retained even with NULL
+  growth. Unverified schedules retain unresolved intervals and NULL timestamps;
+  later histories remain flagged proxies. Local UMB/population/housing processed
+  bundles are absent; adapters are fixture-tested, but a complete all-source
+  modelling dataset and real-data reconciliation of those sources are not claimed.
+  No source acquisition/modification, non-additive missing-value estimation,
+  training or independent external data-integrity review performed.
+- **Evidence:** [Prompt and execution receipt](../016-complete-modelling-dataset-preprocessing-pipeline.md),
+  [audit](../../reports/data_audits/016/README.md), [current specification](../modelling-dataset-preprocessing-design.md),
+  [issue register](../issue-register.md), shared execution CSV. Source/vintage and
+  missing-input limitations retained; no issue automatically resolved.

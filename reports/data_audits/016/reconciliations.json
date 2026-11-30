@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "samples": [
+    {
+      "feature": "bank_rate",
+      "raw_source_endpoints_verified": true,
+      "expected": "0.5",
+      "actual": 0.5,
+      "status": "PASS"
+    },
+    {
+      "feature": "btl_rate",
+      "raw_source_endpoints_verified": true,
+      "expected": "3.61",
+      "actual": 3.61,
+      "status": "PASS"
+    },
+    {
+      "feature": "completion_rate",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "cpi_index",
+      "raw_source_endpoints_verified": true,
+      "expected": "99.3",
+      "actual": 99.3,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpi_inflation",
+      "raw_source_endpoints_verified": true,
+      "expected": "0.3",
+      "actual": 0.3,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpih_index",
+      "raw_source_endpoints_verified": true,
+      "expected": "99.2",
+      "actual": 99.2,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpih_inflation",
+      "raw_source_endpoints_verified": true,
+      "expected": "0.5",
+      "actual": 0.5,
+      "status": "PASS"
+    },
+    {
+      "feature": "current_rent_gbp",
+      "raw_source_endpoints_verified": true,
+      "expected": "334.0",
+      "actual": 334.0,
+      "status": "PASS"
+    },
+    {
+      "feature": "dwelling_stock",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "earnings_gbp",
+      "raw_source_endpoints_verified": true,
+      "expected": "20925.0",
+      "actual": 20925.0,
+      "status": "PASS"
+    },
+    {
+      "feature": "earnings_growth",
+      "inputs": [
+        "20925.0",
+        "20852.0"
+      ],
+      "expected": "0.3500863226549012085171686169",
+      "actual": 0.3500863226548967,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "future_rent_gbp",
+      "raw_source_endpoints_verified": true,
+      "expected": "328.0",
+      "actual": 328.0,
+      "status": "PASS"
+    },
+    {
+      "feature": "house_price_gbp",
+      "raw_source_endpoints_verified": true,
+      "expected": "92968.0",
+      "actual": 92968.0,
+      "status": "PASS"
+    },
+    {
+      "feature": "hpi_growth_12m",
+      "inputs": [
+        "72.7",
+        "69.0"
+      ],
+      "expected": "5.362318840579710144927536232",
+      "actual": 5.362318840579716,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "hpi_index",
+      "raw_source_endpoints_verified": true,
+      "expected": "72.7",
+      "actual": 72.7,
+      "status": "PASS"
+    },
+    {
+      "feature": "net_additions",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "net_additions_rate",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "net_internal_migration",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "net_international_migration",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "new_build_completions",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "population",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "population_density",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "population_growth",
+      "status": "No available non-null local result; fixture-tested"
+    },
+    {
+      "feature": "rent_growth_12m",
+      "inputs": [
+        "328.0",
+        "334.0"
+      ],
+      "expected": "-1.796407185628742514970059880",
+      "actual": -1.7964071856287456,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "rent_growth_3m",
+      "inputs": [
+        "333.0",
+        "334.0"
+      ],
+      "expected": "-0.2994011976047904191616766467",
+      "actual": -0.29940119760478723,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "unemployment_rate",
+      "status": "No available non-null local result; fixture-tested"
+    }
+  ],
+  "structural_rows": 125244,
+  "scope": "Separate persisted source/lineage and Decimal arithmetic checks; not external independent review"
+}

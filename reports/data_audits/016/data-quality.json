@@ -1,0 +1,654 @@
+{
+  "authorities": 294,
+  "bedrooms": [
+    1,
+    2,
+    3
+  ],
+  "complete_all_source_dataset": false,
+  "feature_coverage": {
+    "bank_rate": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "%"
+    },
+    "btl_rate": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "%"
+    },
+    "completion_rate": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "%"
+    },
+    "cpi_index": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "index"
+    },
+    "cpi_inflation": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "%"
+    },
+    "cpih_index": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "index"
+    },
+    "cpih_inflation": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "%"
+    },
+    "current_rent_gbp": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "GBP/month"
+    },
+    "dwelling_stock": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "dwellings"
+    },
+    "earnings_gbp": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 7566,
+      "missing_by_year": {
+        "2015": 876,
+        "2016": 900,
+        "2017": 780,
+        "2018": 732,
+        "2019": 744,
+        "2020": 756,
+        "2021": 492,
+        "2022": 624,
+        "2023": 1188,
+        "2024": 468,
+        "2025": 0,
+        "2026": 6
+      },
+      "non_null": 117678,
+      "unit": "GBP/year"
+    },
+    "earnings_growth": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 13245,
+      "missing_by_year": {
+        "2015": 1071,
+        "2016": 1344,
+        "2017": 1200,
+        "2018": 1188,
+        "2019": 1248,
+        "2020": 1308,
+        "2021": 1044,
+        "2022": 1044,
+        "2023": 1716,
+        "2024": 1608,
+        "2025": 468,
+        "2026": 6
+      },
+      "non_null": 111999,
+      "unit": "%"
+    },
+    "future_rent_gbp": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2025-09-01",
+      "missing": 12348,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 2646,
+        "2026": 9702
+      },
+      "non_null": 112896,
+      "unit": "GBP/month"
+    },
+    "house_price_gbp": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "GBP"
+    },
+    "hpi_growth_12m": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "%"
+    },
+    "hpi_index": {
+      "first_non_null": "2015-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 0,
+      "missing_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 125244,
+      "unit": "index"
+    },
+    "net_additions": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "dwellings"
+    },
+    "net_additions_rate": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "%"
+    },
+    "net_internal_migration": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "persons"
+    },
+    "net_international_migration": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "persons"
+    },
+    "new_build_completions": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "dwellings"
+    },
+    "population": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "persons"
+    },
+    "population_density": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "persons/km2"
+    },
+    "population_growth": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "%"
+    },
+    "rent_growth_12m": {
+      "first_non_null": "2016-02-01",
+      "last_non_null": "2026-11-01",
+      "missing": 10584,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 882,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 114660,
+      "unit": "%"
+    },
+    "rent_growth_3m": {
+      "first_non_null": "2015-05-01",
+      "last_non_null": "2026-11-01",
+      "missing": 2646,
+      "missing_by_year": {
+        "2015": 2646,
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "non_null": 122598,
+      "unit": "%"
+    },
+    "unemployment_rate": {
+      "first_non_null": null,
+      "last_non_null": null,
+      "missing": 125244,
+      "missing_by_year": {
+        "2015": 9702,
+        "2016": 10584,
+        "2017": 10584,
+        "2018": 10584,
+        "2019": 10584,
+        "2020": 10584,
+        "2021": 10584,
+        "2022": 10584,
+        "2023": 10584,
+        "2024": 10584,
+        "2025": 10584,
+        "2026": 9702
+      },
+      "non_null": 0,
+      "unit": "%"
+    }
+  },
+  "first_execution_month": "2015-02-01",
+  "geography_methods": {
+    "approved_code_alias": 42,
+    "direct": 578997
+  },
+  "last_execution_month": "2026-11-01",
+  "missing_inputs": [
+    {
+      "dataset": "housing",
+      "manifest": "processed/mhclg_housing/snapshot=2026-11-22-task011/manifest.json",
+      "table": "processed/mhclg_housing/snapshot=2026-11-22-task011/observations.parquet"
+    },
+    {
+      "dataset": "population",
+      "manifest": "processed/ons_population/snapshot=2026-11-22-task010/manifest.json",
+      "table": "processed/ons_population/snapshot=2026-11-22-task010/observations.parquet"
+    },
+    {
+      "dataset": "umb",
+      "manifest": "processed/nomis_umb/snapshot=2026-11-22-task009-4/manifest.json",
+      "table": "processed/nomis_umb/snapshot=2026-11-22-task009-4/observations.parquet"
+    }
+  ],
+  "missingness_classifications": {
+    "insufficient_compatible_history": 59393,
+    "missing_compatible_beginning_year_stock": 83496,
+    "none": 996062,
+    "not_yet_available": 22932,
+    "source_absent": 333984,
+    "suppressed": 3773,
+    "unresolved_availability": 813
+  },
+  "months": 142,
+  "pit_classifications": {
+    "approximate": 996062,
+    "unresolved": 504391
+  },
+  "rejected_observations": [],
+  "rows": 125244,
+  "selected_transformation_counts": {
+    "approved_code_alias": 526,
+    "direct": 915455,
+    "growth_rate": 375732,
+    "label": 125244,
+    "supply_ratio": 83496
+  },
+  "source_observation_coverage": {
+    "bank_rate": {
+      "first": "1975-01-20",
+      "last": "2026-11-05"
+    },
+    "btl_rate": {
+      "first": "2012-01-01",
+      "last": "2026-10-01"
+    },
+    "cpi_index": {
+      "first": "1988-01-01",
+      "last": "2026-10-01"
+    },
+    "cpi_inflation": {
+      "first": "1989-01-01",
+      "last": "2026-10-01"
+    },
+    "cpih_index": {
+      "first": "1988-01-01",
+      "last": "2026-10-01"
+    },
+    "cpih_inflation": {
+      "first": "1989-01-01",
+      "last": "2026-10-01"
+    },
+    "current_rent_gbp": {
+      "first": "2015-01-01",
+      "last": "2026-09-01"
+    },
+    "earnings_gbp": {
+      "first": "2012-04-05",
+      "last": "2026-04-05"
+    },
+    "house_price_gbp": {
+      "first": "1968-04-01",
+      "last": "2026-09-01"
+    },
+    "hpi_index": {
+      "first": "1968-04-01",
+      "last": "2026-09-01"
+    }
+  },
+  "status": "PASS WITH CONDITIONS",
+  "temporal_limitations": "Unresolved monthly schedules are interval-valued, never exact forecasts. Period-only retrospective proxies do not certify historical publication eligibility.",
+  "training_eligibility": "Not selected; model-development responsibility",
+  "validation": "PASS",
+  "vintage_classifications": {
+    "earliest_retained": 607730,
+    "first_release": 588,
+    "retrospective_proxy": 892135
+  }
+}
