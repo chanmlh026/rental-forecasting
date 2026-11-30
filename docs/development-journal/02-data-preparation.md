@@ -384,3 +384,26 @@ dependencies and measured timing remain in their existing shared records.
   superseded complete-input ASHE policy. Remaining operational/evidence work is
   recorded without invented decisions. Completed row sums two measured sessions
   and excludes the gap/final reporting cutoff; see shared CSV and task receipt.
+
+
+### 30 November 2026 - Task 015: modelling dataset preprocessing design
+
+- **Event/trigger:** Owner requested a production-ready design after merged PR #20,
+  with a focused PR and no preprocessing implementation or automatic merge.
+- **Initiated by:** Human. **Human actions:** Supplied dataset, temporal/geography,
+  missingness, validation and owner-decision requirements; retained T1-T7/Option B.
+- **AI actions (Codex):** Preserved unrelated dirty checkout in an isolated worktree;
+  fetched main `43f84a1`, verified PR #20 merged, reviewed ingestion contracts,
+  dictionary, Phase 2 decisions and issue dependencies. Specified 882 monthly
+  construction rows, shared audit lineage, native-period selection, separate labels,
+  approved arithmetic and future acceptance tests. No data acquisition or processing.
+- **Decision/outcome:** Design prepared with seven Proposed - Not Approved decision
+  groups: cutoff/exceptions, essential inputs, delayed-source staleness, empty UMB
+  donors, affected Dorset ASHE use, feature/sample eligibility and count rounding.
+  No new owner approval inferred. Existing Open/Deferred issues remain unchanged;
+  affected implementation waits for decisions and separate task authorisation.
+- **Evidence:** [Design](../modelling-dataset-preprocessing-design.md),
+  [verbatim prompt and execution receipt](../015-modelling-dataset-preprocessing-design.md),
+  [issue register](../issue-register.md), shared execution CSV. Documentation
+  validation and PR outcome are recorded in the task receipt; no source-data or
+  production test execution is implied by the future validation specification.

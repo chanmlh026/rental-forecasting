@@ -1,0 +1,28 @@
+{
+  "task_id": "015",
+  "status": "PASS WITH CONDITIONS",
+  "base_main": "43f84a15ce558f37ba294c744305d8a3d81abed3",
+  "checks": {
+    "prompt_verbatim": true,
+    "prior_content_preserved:README.md": true,
+    "prior_content_preserved:docs/issue-register.md": true,
+    "prior_content_preserved:docs/development-journal/02-data-preparation.md": true,
+    "prior_content_preserved:docs/task-execution-log.csv": true,
+    "seven_column_csv_unique_text_ids": true,
+    "documentation_only_allowlist": true,
+    "all_22_issue_statuses_unchanged": true,
+    "design_and_readme_relative_links_anchors": true,
+    "seven_owner_decision_groups": true,
+    "sixteen_future_validation_requirements": true,
+    "no_conflict_markers": true,
+    "diff_check": true,
+    "git_connectivity": true
+  },
+  "link_errors": [],
+  "prompt_sha256": "60272a3fc58d49f91289dcb10b878c13528a12ba9b97ffc4f341e6f83ccd3efb",
+  "review": "Manual source-by-source review against dictionary Sections 4/6, Tasks 014.10/014.13, 014.12 evidence and implemented ingestion modules. Proposed defaults explicitly unapproved.",
+  "not_run": "Production tests, source-data reconciliation and future V1-V16 tests: documentation-only change; no preprocessing implementation or data generated. No claim of independent source validation.",
+  "conditions": "Seven owner decision groups D1-D7; separate implementation authorisation required. All existing issue statuses preserved.",
+  "git_connectivity_notes": "git fsck --connectivity-only passed; existing dangling objects retained.",
+  "repository_visibility_observed": "PUBLIC on 2026-11-30 via gh repo view; ISS-020 evidence note updated; no visibility change or historical-object access test."
+}

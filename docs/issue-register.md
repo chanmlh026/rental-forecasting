@@ -306,3 +306,28 @@ reapproval of settled T1-T7 decisions. ISS-009/011 remain Open for compatible
 stock/supply definitions and quality preservation. ISS-022 remains Open and
 restricts affected acquisitions; none performed. ISS-010/017 remain Deferred.
 No new issues duplicated and no issue closed solely because a policy was approved.
+
+
+## Task 015 dependency review - 30 November 2026
+
+[Preprocessing design and D1-D7](modelling-dataset-preprocessing-design.md#9-remaining-owner-decisions)
+specify proposed implementation contracts. ISS-003/004/005/009/011/012/013/014/015/016
+permit documentation with limitations and remain Open; D1-D7 identify affected
+implementation gates, not approved defaults. D1/D3 map cutoff and delayed
+release exceptions to ISS-014/015, D2/D4 map completeness/empty UMB donors to
+ISS-012/015, D5 preserves Dorset's specific ASHE contradiction under ISS-003,
+D6 retains feature/sample decisions under ISS-009/013/015/016/004, and D7 retains
+unselected rounding under ISS-009. T1-T7 policies are not reopened. ISS-010/017
+remain Deferred outside initial modelling; ISS-022 acquisition and ISS-020 public
+release checkpoints are unaffected. No new issue, resolution or status change.
+
+
+Task 015 read-only repository check: `gh repo view --json visibility,nameWithOwner`
+on 30 November 2026 returned `PUBLIC` for `chanmlh026/rental-forecasting`.
+This differs from the earlier private-containment record under ISS-020. The
+visibility-change date, actor and authorisation are not established; no change
+was made by this task. ISS-020 remains Open; owner security review is still
+required. This check does not establish current accessibility of affected
+historical objects or resolve prior exposure. Task 015 publishes only the
+requested non-sensitive design documentation from current main, with no history
+migration or upload of the unrelated dirty checkout.

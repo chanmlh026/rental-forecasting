@@ -290,3 +290,10 @@ PS1/PS2 source and numeric tables preserve native counts, geography and quarterl
 history, including missing markers and historical row collisions. Applications
 are not dwelling units. See [evidence and remaining conditions](reports/data_audits/012/README.md).
 No Phase 2 mapping, preprocessing or model features are implemented.
+
+
+## Phase 2 preprocessing design
+
+Task 015's [modelling dataset preprocessing design](docs/modelling-dataset-preprocessing-design.md)
+specifies proposed contracts and remaining owner decisions. It does not implement
+preprocessing or authorise model development.
