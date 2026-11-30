@@ -746,3 +746,73 @@ The current build is incomplete because the UMB, population/migration and MHCLG 
 If the files cannot be recovered, identify the exact blocker. Do not fabricate data, silently substitute a source or claim the complete dataset is ready.
 
 Update PR #23 with the results. Do not merge automatically.
+
+
+## Continuation receipt - 30 November 2026
+
+**PASS WITH CONDITIONS: full-source integration and numerical validation complete.**
+This continues Task 016 on the existing PR #23 branch; no new task was created.
+The earlier missing-input finding is superseded. All approved source bundles are
+available, and the complete integrated dataset is generated from actual sources.
+Historical PIT uncertainty, genuine NULLs and external review remain explicit.
+
+- Recovery: checked storage TOMLs, migration records, snapshot paths/manifests;
+  found Tasks 009.4/010/011 in the sibling clean checkout. Verified/copy-restored
+  23 registered processed files/manifests into the canonical project data root
+  without modifying bytes. No regeneration, download, fabrication or substitution.
+  Original and copied source files remain unchanged after both full executions.
+  [Recovery evidence](../reports/data_audits/016/source-recovery.json).
+- Real-data interface/provenance fixes: explicit equal-value population geography-
+  sheet resolutions retaining both native records; conflicting values/aliases
+  fail. Population concept kept distinct from geography-vintage metadata. Known
+  annual period releases constrain proxies; actual UMB per-period revision-release
+  metadata retained without certifying original publication. Reused stock levels/
+  denominators reuse one native-reference set; duplicate provenance now fails.
+- Full build: `data/processed/modelling/build=dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef/`.
+  125,244 rows, 142 months, February 2015-November 2026; exactly 882 rows/month,
+  294 LAs, three bedroom categories, all 25 candidates with actual numerical
+  coverage and unchanged Option B targets. Zero unavailable source bundles.
+  Schema v2/units/config/code/source hashes in manifest; generated data ignored
+  by Git. Execution uses explicit storage configuration for the shared canonical
+  data root rather than the separate code worktree's empty ./data directory.
+- Genuine remaining NULLs: earnings 7,566 (5,523 source suppression-marker states,
+  2,043 unresolved eligible compatible-observation availability); UMB 1,725 source
+  missing/non-numeric states; 3m/12m rent growth 2,646/10,584; earnings growth
+  13,245 lacking compatible inputs; future labels 12,348 unobserved outcomes.
+  All other candidate columns are complete in this reconstructed panel. No row
+  removal, ASHE/UMB missing-value estimation or target filling was performed.
+- Actual numerical validation: **381 tests pass** (47.07 seconds); separate
+  native-source/Decimal program passed **336 source-backed candidate/year
+  examples**, all 25 candidates plus labels; **3,896 additive selections / 272
+  distinct complete non-overlapping predecessor groups**; **83,496 housing
+  percentage selections / 7,056 input pairs**, using original compatible stock
+  at the beginning of each native financial year. Original fractional/negative
+  values retained. All **9,928 equivalent representations** and **61,740 known
+  period-release dependency links** checked. No population sum was needed where
+  compatible official retrospective values existed; housing counts were actually
+  reconstructed/reconciled. [Reconciliations](../reports/data_audits/016/reconciliations.json).
+- Full repeated calculation: same build ID and **12 byte-identical output files**;
+  **52 active input files** unchanged; recovered originals/copies rechecked.
+  Executed source code matches recorded hashes. [Current receipt](../reports/data_audits/016/validation-receipt.json),
+  [quality/missingness](../reports/data_audits/016/data-quality.json),
+  [readable audit](../reports/data_audits/016/README.md).
+- No exact historical PIT certification: missing original-release/vintage and MPC
+  evidence remains flagged, with no invented timestamps. No independent human/
+  external data-integrity review is claimed. No modelling, final predictor/sample
+  selection, scheduler, deployment, source acquisition or source-content changes.
+- Issue summary: local availability prerequisite corrected under ISS-012; relevant
+  ISS-003/004/009/011/012 actions/evidence updated, all prior statuses retained.
+  No new issue or blanket resolution; remaining source/history/quality checkpoints
+  and independent external review remain before model development.
+- Same branch `feature/016-preprocessing`, substantive recovery commit
+  `aad4e1b4011dbdbf4423081126af60ce02a1170c`. [PR #23](https://github.com/chanmlh026/rental-forecasting/pull/23)
+  title/body updated with full-source results, verified OPEN/MERGEABLE/CLEAN
+  against main; no merge or auto-merge, empty reported CI rollup. Final receipt
+  commit follows this measurement cutoff.
+- Measured continuation: 2026-11-30T21:47:09+00:00 to
+  2026-11-30T22:35:59+00:00 = 2,930 seconds / 60 = **48.833333 minutes**.
+  Retain prior 1,897 seconds; cumulative Task 016 = 4,827 / 60 = **80.45 minutes**,
+  Completed. First start remains 2026-11-30T21:07:41+00:00; latest stop is above.
+  UTC clock-tool whole-second precision, gap excluded; in-session waits included,
+  not separately measured. Final receipt/timing write, commit/push, remote
+  read-back and final response excluded. No new execution-log row/task created.

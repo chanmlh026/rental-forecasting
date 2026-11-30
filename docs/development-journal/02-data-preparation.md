@@ -546,3 +546,11 @@ dependencies and measured timing remain in their existing shared records.
   publication dates; genuinely blank early release dates remain unknown.
   Source coverage is complete; genuine NULLs and approximate historical PIT
   limitations remain distinct. External independent review not performed.
+
+
+- **Continuation submission:** Updated the same PR #23 with full-source results
+  and recovery fixes at `aad4e1b`, OPEN/MERGEABLE/CLEAN, no merge/auto-merge.
+  Source-file availability blocker resolved; genuine NULLs and approximate PIT
+  limitations remain. Same Task 016 row now sums measured 1,897 + 2,930 seconds
+  (80.45 minutes), gap excluded; final receipt operations outside cutoff.
+  No independent external review or model-development authorisation inferred.

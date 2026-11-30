@@ -1,7 +1,7 @@
 {
   "task_id": "016",
   "status": "PASS WITH CONDITIONS",
-  "task_status": "In Progress: full-source validation complete; updating existing PR23",
+  "task_status": "Completed with documented historical-PIT/review conditions",
   "base_main": "4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc",
   "previous_partial_build": {
     "commit": "fa68724a7785fe1916525bc6e35070b79703ec8c",
@@ -197,5 +197,27 @@
     "public_suitability_review": true,
     "source_ingestion_storage_lock_and_original_inputs_preserved": true,
     "no_datasets_staged": true
+  },
+  "submission": {
+    "branch": "feature/016-preprocessing",
+    "recovery_commit": "aad4e1b4011dbdbf4423081126af60ce02a1170c",
+    "pr_url": "https://github.com/chanmlh026/rental-forecasting/pull/23",
+    "state": "OPEN",
+    "base": "main",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN",
+    "merged": false,
+    "auto_merge": false,
+    "checks_rollup": []
+  },
+  "timing": {
+    "first_start": "2026-11-30T21:07:41+00:00",
+    "latest_stop": "2026-11-30T22:35:59+00:00",
+    "session_seconds": [
+      1897,
+      2930
+    ],
+    "duration_minutes": 80.45,
+    "notes": "Two measured UTC clock-tool intervals, whole-second precision: original 2026-11-30T21:07:41+00:00 to 2026-11-30T21:39:18+00:00 = 1897 seconds (31.616667 minutes); continuation 2026-11-30T21:47:09+00:00 to 2026-11-30T22:35:59+00:00 = 2930 seconds (48.833333 minutes). Total 4827 seconds / 60 = 80.45 minutes. Inter-session gap excluded; tool/network/automatic approval waits and trial/final/repeat executions included, not separately measured. Same Task016/PR23, no new task. Cutoff after complete-source numerical/reproducibility checks, PR update/push verification and final handoff preparation. 381 tests pass, 336 actual source examples, 3896 additive states, 83496 percentages; 12 byte-identical outputs, 52 active inputs and 23 recovered originals/copies unchanged. Source integration complete; genuine NULLs and historical PIT uncertainty preserved. Final receipt/timing write, final commit/push, remote read-back and response excluded."
   }
 }
