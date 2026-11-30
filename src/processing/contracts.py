@@ -7,7 +7,7 @@ import math
 from dataclasses import asdict, dataclass
 from datetime import date
 
-VERSION = "modelling-v1"
+VERSION = "modelling-v2"
 UNITS = {
     "current_rent_gbp": "GBP/month", "cpi_inflation": "%", "cpih_inflation": "%",
     "cpi_index": "index", "cpih_index": "index", "bank_rate": "%", "btl_rate": "%",
@@ -86,6 +86,7 @@ class Observation:
     geography_method: str = "direct"
     metadata_json: str = "{}"
     input_ids: tuple[str, ...] = ()
+    period_available_from: str | None = None
 
     def __post_init__(self):
         if self.measure not in UNITS or self.unit != UNITS[self.measure]:
@@ -98,6 +99,8 @@ class Observation:
             date.fromisoformat(d)
         if self.published_on:
             date.fromisoformat(self.published_on)
+        if self.period_available_from:
+            date.fromisoformat(self.period_available_from)
 
     def record(self):
         r = asdict(self)

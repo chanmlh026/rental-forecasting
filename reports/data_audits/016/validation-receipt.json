@@ -1,35 +1,74 @@
 {
   "task_id": "016",
   "status": "PASS WITH CONDITIONS",
+  "task_status": "In Progress: full-source validation complete; updating existing PR23",
   "base_main": "4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc",
+  "previous_partial_build": {
+    "commit": "fa68724a7785fe1916525bc6e35070b79703ec8c",
+    "build_id": "817498e28db4c7dedd321ba9540b6392fb6fa3cce5b2fb6867f92cadf284e4fa",
+    "candidate_columns_with_values": 14,
+    "previous_missing_inputs": [
+      {
+        "dataset": "housing",
+        "manifest": "processed/mhclg_housing/snapshot=2026-11-22-task011/manifest.json",
+        "table": "processed/mhclg_housing/snapshot=2026-11-22-task011/observations.parquet"
+      },
+      {
+        "dataset": "population",
+        "manifest": "processed/ons_population/snapshot=2026-11-22-task010/manifest.json",
+        "table": "processed/ons_population/snapshot=2026-11-22-task010/observations.parquet"
+      },
+      {
+        "dataset": "umb",
+        "manifest": "processed/nomis_umb/snapshot=2026-11-22-task009-4/manifest.json",
+        "table": "processed/nomis_umb/snapshot=2026-11-22-task009-4/observations.parquet"
+      }
+    ],
+    "superseded_reason": "Original search covered the original checkout only; all three snapshots recovered from sibling clean checkout."
+  },
   "tests": {
     "command": "uv run --offline --no-sync pytest -q",
-    "passed": 377,
+    "passed": 381,
     "failed": 0,
-    "seconds": 48.4,
-    "environment": "Existing uv project environment; explicit worktree src path; no new dependencies"
+    "seconds": 47.07
   },
   "dataset": {
-    "relative_path": "data/processed/modelling/build=817498e28db4c7dedd321ba9540b6392fb6fa3cce5b2fb6867f92cadf284e4fa",
-    "build_id": "817498e28db4c7dedd321ba9540b6392fb6fa3cce5b2fb6867f92cadf284e4fa",
+    "relative_path": "data/processed/modelling/build=dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+    "build_id": "dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
     "rows": 125244,
     "months": 142,
     "first_execution_month": "2015-02-01",
     "last_execution_month": "2026-11-01",
     "candidate_columns": 25,
-    "candidates_with_numeric_values": 14,
-    "candidates_entirely_null_due_to_missing_sources": 11,
-    "target_non_null_rows": 112896,
-    "complete_all_source_dataset": false
+    "candidates_with_numeric_values": 25,
+    "complete_all_source_dataset": true,
+    "unavailable_source_bundles": 0,
+    "target_non_null_rows": 112896
   },
   "source_inputs": {
-    "pinned_file_count": 29,
+    "pinned_file_count": 52,
     "input_hashes": {
       "processed/bank_of_england/bank_rate/snapshot=2026-11-21-task007/events.parquet": "04952194352bd1c89f4712c2751746312428dddfb98238f25f5daf3dac53018c",
       "processed/bank_of_england/bank_rate/snapshot=2026-11-21-task007/manifest.json": "71de4bca42da755873f4da8357c0b08e2afdd34d0572be87e1013ffcc5f148ad",
       "processed/bank_of_england/iumzid4/snapshot=2026-11-21-task007/history.parquet": "9c34cb21d0506b8a7ae17d475258e33ddf7ec6ab97786f924f18725115b6ddf7",
       "processed/bank_of_england/iumzid4/snapshot=2026-11-21-task007/manifest.json": "4efeb00ce885f24cb298a0dae9c79a156af6485bd2d61d96498cbbc92db5064f",
       "processed/bank_of_england/iumzid4/snapshot=2026-11-21-task007/selected.parquet": "fe10c10a3d2200718558f9bc0a2ff1708d64e5392c7fd433d4e90a00afd27bf4",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/coverage.parquet": "169665d810b4c2a1b30adaf5334114d5596415e6f4c620f946a83e617959120d",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/documents.parquet": "ed146e60f1b70e1ff2795cf33543c22ccaf97c1177095105b0453b344238e21d",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/geography_audit.parquet": "cb9b2c913b138aac69cd8cea4bf35e2743cfd07cab54e70c55367102ddde7885",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/manifest.json": "9188c67a393f54b75aee39b963d77bcdfa477bd024beb5eb413508d11430788c",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/notes.parquet": "239f616973d7aec2c43ae0ba4ddd20764c3fd84525f021adb331025b51e0d258",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/observations.parquet": "32cfbd05d630dfafcaff909e1275a65aeccf4951c5d7dab86f8c51f1d81c3371",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/schema.parquet": "62319ea29c3519bd4c151540ecb786052313ae54e0312e66f77fa254fe7767cb",
+      "processed/mhclg_housing/snapshot=2026-11-22-task011/styles.parquet": "1084e40517220e354c9eb3fa4c0d728892a8e7164d77c61c20322f11bfb0e65c",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/coverage.parquet": "86c17b5f69e2071bdb522546d0657ddf37b04696cb36882e99c542120347a9d6",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/geography_audit.parquet": "2f4f5f69476e905cdec9ce6d8b76c6bbaa2e9bf2f756d07d802a271d2f59ff5c",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/manifest.json": "59f9e6c88c0ec8ae7eb5678b044bec20e5b0d6a4ccb8e745527ce1ed98189e5f",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/metadata.parquet": "d664024e3620f30a6dc15a53d4a09ff949dfc7877acaf932f35e83a6c12eaa95",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/observations.parquet": "048c711829d8c0964b2d46eae45ad196224781643acb55336983bcb5651c9d19",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/periods.parquet": "fa7e3d8e54285afaa89d8bd1e3d2bcf8435ef4ada8b696c30d8313444ab70f4f",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/rates.parquet": "ebe2d287101348c0cc07a1e30f0d8601dda314a306a46575192f9583e4a85ccc",
+      "processed/nomis_umb/snapshot=2026-11-22-task009-4/revisions.parquet": "5aa6019c425c5695e53038a9af9b1c6335ebddf1e7538f2755b0c630e5a93b3e",
       "processed/ons_ashe/snapshot=2026-11-21-task009-2/coverage.parquet": "439bfe94b5096689bea37cdf32e5c4df4b62f816eaa4bccf72ad8f663d7deee2",
       "processed/ons_ashe/snapshot=2026-11-21-task009-2/manifest.json": "1467ad76964a20002504b927c0f41404aa9621a2fc15ec89ff9ba6173ba5f9af",
       "processed/ons_ashe/snapshot=2026-11-21-task009-2/observations.parquet": "206f0f8688db1432d7e93ef0aea0eb2fdf2dcf6f84adbfcb9438a599caf9269c",
@@ -38,6 +77,13 @@
       "processed/ons_inflation/snapshot=2026-11-21-task008/observations.parquet": "5984d150dc9d0eef6f10ed01da59777ac4803d6b549e9e63623116ce6a1edcd4",
       "processed/ons_pipr/release=2026-10-21/manifest.json": "764381569b2836b83a6512614923bd16dc371aef0a0c0bc921cc78675b6db93e",
       "processed/ons_pipr/release=2026-10-21/rent_observations.parquet": "94e2cb2bd5da1797611fec26f7f82b534f1f8905f016a28d81251e09a67ce308",
+      "processed/ons_population/snapshot=2026-11-22-task010/coverage.parquet": "f3619f4f590e20940b4a6309a6f22e9cdf26822102cd90f134269b05523ae9b8",
+      "processed/ons_population/snapshot=2026-11-22-task010/documents.parquet": "b069e3f9c0ca0abece5c8ddadfac2562539e34e4bb62b79c750eabe217a7e0b8",
+      "processed/ons_population/snapshot=2026-11-22-task010/geography_audit.parquet": "707b79102cd0f894e05c4fc1708747164ce931b258495f77250fe767be103ab5",
+      "processed/ons_population/snapshot=2026-11-22-task010/manifest.json": "d4335c2db0fc27d96eed07af0372681d0ba648c8de9b9503224e5f2d8b812277",
+      "processed/ons_population/snapshot=2026-11-22-task010/notes.parquet": "ec344fd48f96ea19ba16e5677e9088c9d11da0f25dcebdc9a66dc8dddb3cc167",
+      "processed/ons_population/snapshot=2026-11-22-task010/observations.parquet": "572a3a0bc870dc205ca44e45e7d14e1a32693d625e99e4891231a3031f0200d7",
+      "processed/ons_population/snapshot=2026-11-22-task010/schema.parquet": "af012a67908ceb0bede5fb21011ddabca058fe5cd4056a8b54633aa3fb09f221",
       "processed/uk_hpi/snapshot=2026-11-21-task008-hpi-2026-08/authority_coverage.parquet": "353af35b6a89a7e85160d6dccffecc3ca0c4bebaf9f7ac8c4356728c7c06a594",
       "processed/uk_hpi/snapshot=2026-11-21-task008-hpi-2026-08/cohort.parquet": "5c7bf681849d38ed95233ba53a6e5e0f9589aef826b42a2a2e4cb3818dc1837e",
       "processed/uk_hpi/snapshot=2026-11-21-task008-hpi-2026-08/cohort_coverage.parquet": "e0608b9ed17fa9502b4ba8cd1728fff035f1b5fc77c73a5ae4a0d1cda348dc19",
@@ -55,105 +101,101 @@
       "processed/uk_hpi/snapshot=2026-11-21-task008/observations.parquet": "84043090115f4016f437d629420cc3b9945ac78c3aa47fe13f8d8686009cdec0",
       "processed/uk_hpi/snapshot=2026-11-21-task008/revisions_england.parquet": "a2922771f80f374f1b4213490209ede30504fe3a56ed4bd89ac9330abbb74a1b"
     },
-    "missing": [
-      {
-        "dataset": "housing",
-        "manifest": "processed/mhclg_housing/snapshot=2026-11-22-task011/manifest.json",
-        "table": "processed/mhclg_housing/snapshot=2026-11-22-task011/observations.parquet"
-      },
-      {
-        "dataset": "population",
-        "manifest": "processed/ons_population/snapshot=2026-11-22-task010/manifest.json",
-        "table": "processed/ons_population/snapshot=2026-11-22-task010/observations.parquet"
-      },
-      {
-        "dataset": "umb",
-        "manifest": "processed/nomis_umb/snapshot=2026-11-22-task009-4/manifest.json",
-        "table": "processed/nomis_umb/snapshot=2026-11-22-task009-4/observations.parquet"
-      }
-    ]
-  },
-  "output_hashes_before_repeat": {
-    "editions.parquet": "10c805b1ba2cf41e7fe6379598c5a3bfc12a55c626080c1f8913e114520a05fa",
-    "geography_mappings.parquet": "3d91c3c3b6a42e5e0e05f9477964f60041d5f59f6fcc368ff65e4ae9937b99a4",
-    "manifest.json": "4336655fb3be16ee49c2e93b9f693c2ea48f2fa4f34fc6a704fd69908d46a7db",
-    "modelling_rows.parquet": "57a8e3ac3f3bf99c715c023afbbd573f3ad77b208a27243b4580919c3284967b",
-    "observations.parquet": "7bd20d2c73c9af9960376db420e847bc918c0d11a8cf8c2c3e4392190bfd5161",
-    "rejected_observations.parquet": "63da90369467061539a708621fd75adfc3f3a25ddd99678184bf61c5b830c49d",
-    "row_lineage.parquet": "10d12a710baf6cb66b92a72a98d028c3d57d83b61832cf405811f335b0189e9d",
-    "run_ledger.parquet": "70c660a0fb2e9026d2006ce18ccd103a62fb6b1cb74075e1aaf53af921b6b726",
-    "selection_inputs.parquet": "4893db7d9ee9395ca69c41b1960fe085cc42161cc2a7b18cebce7ab1f4c200ac",
-    "validation.json": "434256a1148b3ebb06e3fd898295af1cc57900e4dc1a205e04ce3ac220cb3a22",
-    "value_selections.parquet": "245d048be468d7a2701c5942434a0d0d4a4ebb44c906715147f3c66b28822473"
-  },
-  "reconciliation": {
-    "artifact": "reconciliations.json",
-    "status": "PASS",
-    "actual_non_null_feature_and_label_samples": 15,
-    "method": "Separate persisted source endpoint checks and Decimal calculations; fixtures independently specify expected results for all seven derived candidates",
-    "external_independent_review": "Not performed; remains a review checkpoint"
-  },
-  "limitations": [
-    "Three required local processed bundles absent: UMB, population/migration and MHCLG housing. No complete all-source dataset claimed.",
-    "Historical release/MPC schedules and original numerical vintages incomplete; available numerical selections approximate, no exact historical PIT claim.",
-    "Additive housing/population transformations and their derived numerical values fixture-tested, not reconciled against unavailable production files.",
-    "No new source acquisition, raw-source modification, ASHE/UMB imputation, ML feature selection/training, scheduler or deployment."
-  ],
-  "checks": {
-    "verbatim_prompt": true,
-    "ingestion_code_configs_lock_preserved": true,
-    "all_22_issue_statuses_preserved": true,
-    "historical_timing_rows_preserved": true,
-    "no_fixed_2016_start": true,
-    "all_approved_candidate_columns": true,
-    "882_rows_per_month": true,
-    "option_b_alignment": true,
-    "source_numeric_and_formula_samples": true,
-    "public_suitability_review": true,
-    "diff_check": true,
-    "markdown_paths_anchors": true,
-    "real_rebuild_byte_identical": true,
-    "real_source_inputs_unchanged": true,
-    "executed_source_code_matches_current_files": true,
-    "final_reconciliation_script_executed": true
+    "missing": [],
+    "recovery": "source-recovery.json",
+    "recovered_files": 23,
+    "recovered_bundles": 3,
+    "original_and_restored_bytes_unchanged": true
   },
   "repeat_build": {
     "status": "PASS",
     "same_build_id": true,
-    "byte_identical_output_files": 11,
-    "unchanged_input_files": 29,
+    "byte_identical_output_files": 12,
+    "unchanged_input_files": 52,
     "output_hashes": {
-      "editions.parquet": "10c805b1ba2cf41e7fe6379598c5a3bfc12a55c626080c1f8913e114520a05fa",
-      "geography_mappings.parquet": "3d91c3c3b6a42e5e0e05f9477964f60041d5f59f6fcc368ff65e4ae9937b99a4",
-      "manifest.json": "4336655fb3be16ee49c2e93b9f693c2ea48f2fa4f34fc6a704fd69908d46a7db",
-      "modelling_rows.parquet": "57a8e3ac3f3bf99c715c023afbbd573f3ad77b208a27243b4580919c3284967b",
-      "observations.parquet": "7bd20d2c73c9af9960376db420e847bc918c0d11a8cf8c2c3e4392190bfd5161",
-      "rejected_observations.parquet": "63da90369467061539a708621fd75adfc3f3a25ddd99678184bf61c5b830c49d",
-      "row_lineage.parquet": "10d12a710baf6cb66b92a72a98d028c3d57d83b61832cf405811f335b0189e9d",
-      "run_ledger.parquet": "70c660a0fb2e9026d2006ce18ccd103a62fb6b1cb74075e1aaf53af921b6b726",
-      "selection_inputs.parquet": "4893db7d9ee9395ca69c41b1960fe085cc42161cc2a7b18cebce7ab1f4c200ac",
-      "validation.json": "434256a1148b3ebb06e3fd898295af1cc57900e4dc1a205e04ce3ac220cb3a22",
-      "value_selections.parquet": "245d048be468d7a2701c5942434a0d0d4a4ebb44c906715147f3c66b28822473"
+      "editions.parquet": "91e490509d98b8fd5f97c9a4d0a18bab2a9d49331ac4aa3509a47915b20f1a3d",
+      "equivalent_representations.parquet": "dd7697367d8e26d61a96b4033a2806b74fe63de85a49d336a72dfd465788bd14",
+      "geography_mappings.parquet": "1c9a8abe4a0144e4eea50aeb6449ff713b0dc78aee3426e8155b3d813e2f519d",
+      "manifest.json": "cae88e66916b1f16c5f51440b8e4ff7bc45a3f8ab8d9c409dc5ca78ade83930d",
+      "modelling_rows.parquet": "b7ab9269ce21701072e1cc8901f7f12943fb8abbcae9e6248c0112178b447087",
+      "observations.parquet": "35ebb9a74b0eeda69fdb6c27bc0f80ac0bae2399d50f456145d3953a190dee5c",
+      "rejected_observations.parquet": "c789a5501a7ea298bb3f32717b65544ccea59a0bc58597fbaa766b467199d708",
+      "row_lineage.parquet": "672c54d129eb007cf7ca8265ca88d38c7b6fa8d933bbf360d5813cdbbaa3fc1f",
+      "run_ledger.parquet": "56d369c6a9a0985601faa67c31a1082f1e97536efae3345130e65dd65e7c5d0b",
+      "selection_inputs.parquet": "af9a84f17e5eed968356fa8f3b85d830c84b2d44e4d8e96f808c52ba87aa6458",
+      "validation.json": "70dfb256fefb8e55d5a94f30445fd91ac27cc209f082fa3514fc3ea8a0c2b2d0",
+      "value_selections.parquet": "abe84ff01279ebc30aa2ce5b0903474f57614a602ea6e625df12c9c8a8b3cd3b"
     }
   },
-  "task_status": "Completed with documented conditions",
-  "submission": {
-    "branch": "feature/016-preprocessing",
-    "substantive_commit": "70ab2ab5649a6743bb190ca6200e869c5f2164e0",
-    "pr_url": "https://github.com/chanmlh026/rental-forecasting/pull/23",
-    "state": "OPEN",
-    "draft": false,
-    "base": "main",
-    "mergeable": "MERGEABLE",
-    "merge_state": "CLEAN",
-    "merged": false,
-    "auto_merge": false,
-    "checks_rollup": []
+  "reconciliation": {
+    "artifact": "reconciliations.json",
+    "status": "PASS",
+    "candidate_and_label_fields_checked": 26,
+    "source_backed_candidate_year_examples": 336,
+    "additive_selections_checked": 3896,
+    "unique_additive_input_groups": 272,
+    "housing_percentage_selections_checked": 83496,
+    "unique_housing_input_pairs": 7056,
+    "equal_geography_representations_checked": 9928,
+    "known_release_dependency_checks": 61740,
+    "external_independent_review": "Not performed; these are separate read-only native-source/Decimal checks, not an independent human review."
   },
-  "timing": {
-    "start": "2026-11-30T21:07:41+00:00",
-    "end": "2026-11-30T21:39:18+00:00",
-    "duration_minutes": 31.616667,
-    "notes": "One measured UTC clock-tool interval, whole-second precision: 2026-11-30T21:07:41+00:00 to 2026-11-30T21:39:18+00:00 = 1897 seconds / 60 = 31.616667 minutes. Includes development, corrected trial runs, all tool/network/automatic approval waits and full historical/repeat executions; waits not separately measured. Initial commentary excluded. Cutoff follows PR23 creation/verification OPEN, non-draft, MERGEABLE/CLEAN against main, no auto-merge, empty CI rollup. Final source revision: 377 tests pass; 125244 rows/142 months; repeated 11 output files byte-identical, 29 pinned inputs unchanged; 15 actual numerical/source reconciliations pass. PASS WITH CONDITIONS: three local source bundles unavailable, no complete all-source dataset or exact historical PIT claim. Final receipt/timing write, commit/push, remote verification and reporting excluded."
+  "fixes": [
+    "Explicit equal-value population geography-sheet resolution, retaining both native records and rejecting conflicts/alias coexistence.",
+    "Population measure concept separated from geography-vintage metadata for approved compatible-code annual growth.",
+    "Known annual period-release evidence constrains even retrospective proxies; UMB per-period current-revision release metadata retained without certifying it original.",
+    "Reusing one native stock observation as a level and ratio denominator is idempotent; duplicate provenance references fail validation."
+  ],
+  "remaining_missingness": {
+    "interpretation": "No missing source bundles. Reasons concern absent/unusable compatible observations or derived endpoints; not_yet_available means no eligible source period at that execution, not an absent bundle. Future labels are unobserved target months, not predictor imputation candidates.",
+    "remaining_nulls_by_field_and_reason": {
+      "earnings_gbp": {
+        "suppressed": 5523,
+        "unresolved_availability": 2043
+      },
+      "earnings_growth": {
+        "insufficient_compatible_history": 13245
+      },
+      "future_rent_gbp": {
+        "not_yet_available": 12348
+      },
+      "rent_growth_12m": {
+        "insufficient_compatible_history": 10584
+      },
+      "rent_growth_3m": {
+        "insufficient_compatible_history": 2646
+      },
+      "unemployment_rate": {
+        "non_numeric": 1725
+      }
+    },
+    "unavailable_source_bundles": 0
+  },
+  "limitations": [
+    "No unavailable source bundles remain. Missing source/annual earnings values, UMB unavailable cells, insufficient growth endpoints and unobserved future labels remain NULL without imputation/row removal.",
+    "Original historical release calendars/numerical vintages remain incomplete; historical reconstruction remains approximate and must not be described as exact PIT.",
+    "Source-provided quality/geography assumptions and independent external review remain model-development checkpoints."
+  ],
+  "checks": {
+    "all_approved_source_contracts_loaded": true,
+    "all_25_candidates_have_actual_numeric_values": true,
+    "zero_unavailable_source_bundles": true,
+    "actual_additive_arithmetic_and_rosters": true,
+    "all_selected_housing_percentages_reconciled": true,
+    "all_candidate_actual_source_examples": true,
+    "period_release_floors_enforced": true,
+    "no_nonadditive_imputation": true,
+    "same_882_row_cohort_per_month": true,
+    "option_b_unchanged": true,
+    "real_rebuild_byte_identical": true,
+    "source_originals_and_restored_copies_unchanged": true,
+    "executed_code_hashes_match": true,
+    "prior_task_archive_preserved": true,
+    "same_task_row_and_prior_other_rows_preserved": true,
+    "all_issue_statuses_preserved": true,
+    "markdown_links_anchors": true,
+    "public_suitability_review": true,
+    "source_ingestion_storage_lock_and_original_inputs_preserved": true,
+    "no_datasets_staged": true
   }
 }

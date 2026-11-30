@@ -46,6 +46,11 @@ class FeatureBuilder:
                      edition_ids=edition_ids, geography_methods=geo_methods,
                      availability_note="Retained actual edition dates; no backdating. " +
                          ("Period-only historical proxy, publication at cutoff unverified." if proxy else ""))
+        if sid in self.selections:
+            if self.selections[sid] != entry:
+                from processing.contracts import ContractError
+                raise ContractError("Conflicting selection identity")
+            return value, sid
         self.selections[sid] = entry
         for i, o in enumerate(observations):
             for oid in o.input_ids or (o.observation_id,):

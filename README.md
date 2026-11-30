@@ -355,3 +355,20 @@ Run automated integrity tests with `uv run pytest`. Audit `validation.json` for
 source missingness, per-feature first/last non-null execution dates, yearly
 missingness, temporal/vintage/geography classes and target coverage. Approval of
 model development requires a separate review of actual data and limitations.
+
+
+Task 016 continuation recovered the previously ingested UMB, population/migration
+and MHCLG housing processed snapshots from the sibling clean checkout. Registered
+files and manifests were copied byte-identically into the canonical project data
+root; no ingestion or download was repeated. A code worktree must point `--config`
+at that shared data root; its own empty `./data` is a different storage location.
+[Recovery evidence](reports/data_audits/016/source-recovery.json) records bundle
+identities/checksums. Use `--require-complete` for the full-source build.
+
+The adapter preserves both native population geography sheets where present.
+Equivalent same-edition/same-code values are resolved to one native locator with
+an explicit `equivalent_representations.parquet` audit; unequal values or alias
+coexistence still fail. Native geography vintage remains metadata rather than
+being conflated with the population measure definition. Known annual observation
+release dates in the inventory constrain even retrospective proxies; they do not
+replace actual numerical-edition dates or invent dates for unsupported periods.

@@ -77,6 +77,11 @@ def adapt(dataset, frame, bundle_id, manifest, cohort):
         # Native annual cover evidence is supplied via a pinned, explicit
         # edition-date map, never inferred from retrieval or observation year.
         pub = pub or manifest.get("edition_publications", {}).get(edition)
+        if dataset == "umb" and r.get("source_revision_released_raw"):
+            # The retained period-version release is not certified as the
+            # original first publication. Keep its actual date separately.
+            pub = day(r["source_revision_released_raw"])
+            edition = "period=" + r["period_code"] + ";revision=" + r["source_revision_released_raw"]
         eid = digest([dataset, bundle_id, edition])
         editions[eid] = dict(edition_id=eid, dataset=dataset, bundle_id=bundle_id,
                             native_edition=edition, published_on=pub,
@@ -149,7 +154,9 @@ def adapt(dataset, frame, bundle_id, manifest, cohort):
             end = f"{y}-06-30"
             start = f"{y-1}-07-01" if "_net" in r["measure"] else end
             measures = [(names[r["measure"]], r["value"])]
-            definition = "mid_year:" + str(r["source_geography_vintage"])
+            # Geography vintage stays in native metadata. It is not a change
+            # of the population concept for approved compatible modern codes.
+            definition = "mid_year:usual_residents"
         else:
             names = {"dwelling_stock_unrounded": "dwelling_stock",
                      "new_build_completions": "new_build_completions", "net_additional_dwellings": "net_additions"}
@@ -195,7 +202,8 @@ def adapt(dataset, frame, bundle_id, manifest, cohort):
                 vintage_order=str(r.get("source_updated_at") or pub or edition),
                 definition=definition, missing_reason=reason,
                 geography_method="approved_code_alias" if target != code else "direct",
-                metadata_json=canonical(meta)))
+                metadata_json=canonical(meta),
+                period_available_from=manifest.get("period_release_dates", {}).get(measure + ":" + key)))
     return records, list(editions.values()), rejected
 
 
@@ -231,10 +239,16 @@ def load_sources(root: Path, inventory: dict, cohort: dict):
                 hashes[path.relative_to(root).as_posix()] = expected
             hashes[manifest_path.relative_to(root).as_posix()] = checksum(manifest_path)
             # Date-map entries must carry an explicit evidence reference.
-            if entry.get("edition_publications") and not entry.get("publication_evidence"):
+            if (entry.get("edition_publications") or entry.get("period_release_dates")) and not entry.get("publication_evidence"):
                 raise ContractError("Edition publication overrides require evidence reference")
-            manifest = {**manifest, "edition_publications": entry.get("edition_publications", {})}
-            obs, ed, bad = adapt(dataset, pd.read_parquet(file), relative.as_posix(), manifest, cohort)
+            manifest = {**manifest, "edition_publications": entry.get("edition_publications", {}),
+                        "period_release_dates": entry.get("period_release_dates", {})}
+            frame = pd.read_parquet(file)
+            if dataset == "umb" and "periods.parquet" in checksums:
+                periods = pd.read_parquet(directory / "periods.parquet")
+                frame = frame.merge(periods[["period_code", "source_revision_released_raw", "source_annotations_json"]],
+                                    on="period_code", how="left", validate="many_to_one", sort=False)
+            obs, ed, bad = adapt(dataset, frame, relative.as_posix(), manifest, cohort)
             observations.extend(obs)
             editions.extend(ed)
             rejected.extend(bad)

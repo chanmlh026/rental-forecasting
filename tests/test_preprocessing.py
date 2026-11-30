@@ -11,7 +11,7 @@ from features.modelling import FeatureBuilder
 from processing.adapters import adapt, load_sources, SOURCES
 from processing.build import assemble, build, execution_months
 from processing.contracts import Observation, UNITS, ContractError, checksum
-from processing.selection import Selector, make_ledger, reconstruct
+from processing.selection import Selector, make_ledger, reconstruct, resolve_equivalent_representations
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,6 +85,15 @@ def test_invalid_supply_denominator_retains_null(denominator):
     assert FeatureBuilder(Selector(values)).derived("completion_rate", "E06000001", 0, run())[0] is None
 
 
+def test_reused_stock_as_level_and_denominator_has_one_native_reference():
+    stock = obs("dwelling_stock", "2013-03-31", 10000)
+    b = FeatureBuilder(Selector([stock]))
+    latest = b.base("dwelling_stock", "E06000001", 0, run())
+    endpoint = b.base("dwelling_stock", "E06000001", 0, run(), "2013-03-31")
+    assert latest[:2] == endpoint[:2]
+    assert len(b.inputs) == 1
+
+
 def test_edition_definition_mismatch_no_growth():
     a = obs("hpi_index", "2014-04-01", 100, definition="base2023")
     b = obs("hpi_index", "2015-04-01", 120, definition="base2015")
@@ -139,10 +148,37 @@ def test_all_approved_geography_aliases_preserve_values_and_originals(old_code, 
     assert values[0].value == 5
 
 
+def test_real_population_two_geography_sheet_contract_no_double_count():
+    native = native_fixtures()["population"][0]
+    frame = pd.DataFrame([{**native, "source_sheet": "2021 Geography", "source_geography_vintage": "2021"},
+                          {**native, "source_sheet": "2023 Geography", "source_geography_vintage": "2023"}])
+    originals, _, _ = adapt("population", frame, "population", {}, {})
+    candidates, audit = resolve_equivalent_representations(originals)
+    assert len(originals) == 2 and len(candidates) == 1 and len(audit) == 1
+    assert candidates[0].value == 1000
+    assert audit[0]["canonical_geography_vintage"] == "2023"
+    assert {audit[0]["canonical_observation_id"], audit[0]["equivalent_observation_id"]} == {o.observation_id for o in originals}
+    with pytest.raises(ContractError, match="Conflicting"):
+        resolve_equivalent_representations([originals[0], replace(originals[1], value=1001)])
+    with pytest.raises(ContractError, match="Conflicting"):
+        resolve_equivalent_representations([originals[0], replace(originals[1], source_code="E08000016")])
+
+
 def test_known_future_original_never_becomes_historical_proxy():
     future = obs(publication="2016-01-01")
     r = make_ledger([date(2015, 2, 1)], [future])[0]
     assert FeatureBuilder(Selector([future])).base("current_rent_gbp", "E06000001", 1, r)[0] is None
+
+
+def test_known_annual_period_release_constrains_even_retrospective_proxy():
+    population = obs("population", "2025-06-30", 1000, publication="2026-07-29",
+                     first_release=False, original_certified=False,
+                     period_available_from="2026-07-29")
+    early = make_ledger([date(2025, 7, 1)], [population])[0]
+    released = make_ledger([date(2026, 7, 1)], [population])[0]
+    selector = Selector([population])
+    assert selector.select("population", "E06000001", 0, early)[0] is None
+    assert selector.select("population", "E06000001", 0, released)[0] == population
 
 
 def test_density_genuinely_missing_derivation_and_compatible_units():
@@ -323,3 +359,18 @@ def test_full_882_build_rebuild_immutable_and_missing_inputs(tmp_path):
     (tmp_path / "processed/ashe/observations.parquet").write_bytes(b"corruption")
     with pytest.raises(ContractError, match="checksum"):
         build(*args, start="2015-05", end="2015-05")
+
+
+def test_umb_period_revision_release_is_retained_not_certified_original(tmp_path):
+    inventory = source_bundles(tmp_path)
+    directory = tmp_path / "processed/umb"
+    pd.DataFrame([dict(period_code="2014-12", source_revision_released_raw="2015-04-15 07:00:00",
+                       source_annotations_json='{"CurrentRevisionVersion": 0}')]).to_parquet(directory / "periods.parquet", index=False)
+    manifest = json.loads((directory / "manifest.json").read_text())
+    manifest["checksums"]["periods.parquet"] = checksum(directory / "periods.parquet")
+    (directory / "manifest.json").write_text(json.dumps(manifest))
+    observations, _, _, missing, _ = load_sources(tmp_path, json.loads(inventory.read_text()), {})
+    observation = next(o for o in observations if o.dataset == "umb")
+    assert not missing and observation.published_on == "2015-04-15"
+    assert not observation.original_certified and not observation.first_release
+    assert "source_revision_released_raw" in observation.metadata_json

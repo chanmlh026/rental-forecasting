@@ -1,26 +1,95 @@
 {
   "sources": {
-    "pipr": [{"path": "processed/ons_pipr/release=2026-10-21", "table": "rent_observations.parquet"}],
-    "inflation": [{"path": "processed/ons_inflation/snapshot=2026-11-21-task008"}],
-    "bank_rate": [{"path": "processed/bank_of_england/bank_rate/snapshot=2026-11-21-task007", "table": "events.parquet"}],
-    "iumzid4": [{"path": "processed/bank_of_england/iumzid4/snapshot=2026-11-21-task007", "table": "selected.parquet"}],
-    "hpi": [
-      {"path": "processed/uk_hpi/snapshot=2026-11-21-task008"},
-      {"path": "processed/uk_hpi/snapshot=2026-11-21-task008-hpi-2026-08"}
+    "pipr": [
+      {
+        "path": "processed/ons_pipr/release=2026-10-21",
+        "table": "rent_observations.parquet"
+      }
     ],
-    "ashe": [{"path": "processed/ons_ashe/snapshot=2026-11-21-task009-2"}],
-    "umb": [{"path": "processed/nomis_umb/snapshot=2026-11-22-task009-4"}],
-    "population": [{"path": "processed/ons_population/snapshot=2026-11-22-task010",
-      "edition_publications": {
-        "summary2025": "2026-07-29", "detail2025": "2026-07-29",
-        "summary2024": "2025-07-30", "detail2024": "2025-07-30",
-        "summary2023": "2024-07-15", "detail2023": "2024-07-15",
-        "summary2022_2023": "2024-07-15", "summary2022_2021": "2024-07-15",
-        "detail2022": "2024-07-15"
+    "inflation": [
+      {
+        "path": "processed/ons_inflation/snapshot=2026-11-21-task008"
+      }
+    ],
+    "bank_rate": [
+      {
+        "path": "processed/bank_of_england/bank_rate/snapshot=2026-11-21-task007",
+        "table": "events.parquet"
+      }
+    ],
+    "iumzid4": [
+      {
+        "path": "processed/bank_of_england/iumzid4/snapshot=2026-11-21-task007",
+        "table": "selected.parquet"
+      }
+    ],
+    "hpi": [
+      {
+        "path": "processed/uk_hpi/snapshot=2026-11-21-task008"
       },
-      "publication_evidence": "reports/data_audits/014.12/publication-evidence-matrix.json"}],
-    "housing": [{"path": "processed/mhclg_housing/snapshot=2026-11-22-task011",
-      "edition_publications": {"table123": "2025-11-20", "table125": "2026-05-21"},
-      "publication_evidence": "docs/data-architecture-and-dictionary.md#task-011-mhclg-production-ingestion-update---22-november-2026"}]
+      {
+        "path": "processed/uk_hpi/snapshot=2026-11-21-task008-hpi-2026-08"
+      }
+    ],
+    "ashe": [
+      {
+        "path": "processed/ons_ashe/snapshot=2026-11-21-task009-2"
+      }
+    ],
+    "umb": [
+      {
+        "path": "processed/nomis_umb/snapshot=2026-11-22-task009-4"
+      }
+    ],
+    "population": [
+      {
+        "path": "processed/ons_population/snapshot=2026-11-22-task010",
+        "edition_publications": {
+          "summary2025": "2026-07-29",
+          "detail2025": "2026-07-29",
+          "summary2024": "2025-07-30",
+          "detail2024": "2025-07-30",
+          "summary2023": "2024-07-15",
+          "detail2023": "2024-07-15",
+          "summary2022_2023": "2024-07-15",
+          "summary2022_2021": "2024-07-15",
+          "detail2022": "2024-07-15"
+        },
+        "publication_evidence": "reports/data_audits/014.12/publication-evidence-matrix.json",
+        "period_release_dates": {
+          "population:2022-06-30": "2023-11-23",
+          "population_density:2022-06-30": "2023-11-23",
+          "net_internal_migration:2022-06-30": "2023-11-23",
+          "net_international_migration:2022-06-30": "2023-11-23",
+          "population:2023-06-30": "2024-07-15",
+          "population_density:2023-06-30": "2024-07-15",
+          "net_internal_migration:2023-06-30": "2024-07-15",
+          "net_international_migration:2023-06-30": "2024-07-15",
+          "population:2024-06-30": "2025-07-30",
+          "population_density:2024-06-30": "2025-07-30",
+          "net_internal_migration:2024-06-30": "2025-07-30",
+          "net_international_migration:2024-06-30": "2025-07-30",
+          "population:2025-06-30": "2026-07-29",
+          "population_density:2025-06-30": "2026-07-29",
+          "net_internal_migration:2025-06-30": "2026-07-29",
+          "net_international_migration:2025-06-30": "2026-07-29"
+        }
+      }
+    ],
+    "housing": [
+      {
+        "path": "processed/mhclg_housing/snapshot=2026-11-22-task011",
+        "edition_publications": {
+          "table123": "2025-11-20",
+          "table125": "2026-05-21"
+        },
+        "publication_evidence": "docs/data-architecture-and-dictionary.md#task-011-mhclg-production-ingestion-update---22-november-2026",
+        "period_release_dates": {
+          "dwelling_stock:2025-03-31": "2026-05-21",
+          "new_build_completions:2025-03-31": "2025-11-20",
+          "net_additions:2025-03-31": "2025-11-20"
+        }
+      }
+    ]
   }
 }

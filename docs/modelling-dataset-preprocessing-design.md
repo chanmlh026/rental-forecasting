@@ -460,3 +460,28 @@ no scheduling is implemented. Default historical builds may report partial input
 `--require-complete` fails before publication if any pinned table/manifest is
 unavailable. Missing input filenames are listed, not silently substituted. This
 does not certify a complete dataset where source inputs are unavailable.
+
+
+### Task 016 continuation: recovered full-source contracts
+
+The original missing-bundle report described the original checkout only. The
+three retained snapshots were found in the sibling clean checkout and restored
+without byte changes; see the [recovery record](../reports/data_audits/016/source-recovery.json).
+No source regeneration or substitution is involved. The full-source quality report
+now separates missing inputs from genuine source/derived NULLs.
+
+Population `detail2022` contains both 2021- and 2023-geography sheets. Native
+observations are retained from both. Identical same-code/period/edition values
+can have an explicit equivalence resolution to a deterministic native locator;
+no arithmetic, imputation or alias conflict is hidden by that resolution. Different
+values and original-code/alias coexistence remain critical failures. The population
+measure definition remains usual-resident mid-year counts across approved compatible
+codes; geography vintage is preserved independently. Complete population predecessor
+sums still require a consistent native geography vintage.
+
+Verified annual period-release evidence is a separate field from edition publication.
+It constrains the retrospective selection path as well as exact selection: a known
+new annual period cannot enter before its evidenced release merely because a later
+retrospective numerical edition exists. Unsupported periods retain uncertainty rather
+than invented release dates. Reusing one source value as a current level and a growth/
+ratio endpoint must reuse its selection/native references without duplicate input rows.

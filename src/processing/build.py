@@ -15,7 +15,7 @@ from ingestion.ons_pipr import load_geography_reference
 from processing.adapters import load_sources
 from processing.contracts import (DERIVED, FEATURE_UNITS, VERSION, ContractError,
                                   canonical, checksum, digest, shift_month)
-from processing.selection import Selector, make_ledger, reconstruct
+from processing.selection import Selector, make_ledger, reconstruct, resolve_equivalent_representations
 
 NATIONAL = {"cpi_inflation", "cpih_inflation", "cpi_index", "cpih_index", "bank_rate", "btl_rate"}
 MONTHLY = {"current_rent_gbp", "hpi_index", "house_price_gbp"} | NATIONAL
@@ -46,7 +46,8 @@ def execution_months(observations, start=None, end=None):
 
 def assemble(observations, cohort, rosters=(), start=None, end=None, ledger=None, mode="historical"):
     months = execution_months(observations, start, end)
-    candidates = reconstruct(observations, rosters, cohort)
+    native_candidates, equivalent = resolve_equivalent_representations(observations)
+    candidates = reconstruct(native_candidates, rosters, cohort)
     selector = Selector(candidates)
     runs = make_ledger(months, candidates, ledger, mode)
     builder = FeatureBuilder(selector)
@@ -106,6 +107,10 @@ def assemble(observations, cohort, rosters=(), start=None, end=None, ledger=None
                  la_code=o.la_code, method=o.geography_method,
                  period_key=o.period_key, edition_id=o.edition_id)
             for o in candidates if o.la_code in cohort]),
+        "equivalent_representations": pd.DataFrame(equivalent, columns=[
+            "canonical_observation_id", "equivalent_observation_id", "measure", "la_code",
+            "period_key", "edition_id", "value", "reason", "canonical_geography_vintage",
+            "equivalent_geography_vintage"]),
     }
     report = validate(tables, cohort)
     report["source_observation_coverage"] = {
@@ -135,6 +140,8 @@ def validate(tables, cohort):
     if len(lineage) != len(f) * (len(FEATURE_UNITS) + 1):
         raise ContractError("Every numerical field must have lineage")
     native_ids = {o for o in tables["observations"].observation_id}
+    if tables["selection_inputs"].duplicated(["selection_id", "observation_id", "role"]).any():
+        raise ContractError("Duplicate native provenance reference")
     if not set(tables["selection_inputs"].observation_id) <= native_ids:
         raise ContractError("Selection references non-native/unknown observation")
     if selections.transformation_method.isin(["predecessor_mean", "regional_mean"]).any():
@@ -175,6 +182,7 @@ def validate(tables, cohort):
                 missingness_classifications=selections.missing_reason.value_counts().to_dict(),
                 geography_methods=tables["geography_mappings"].method.value_counts().to_dict(),
                 selected_transformation_counts=selections.transformation_method.value_counts().to_dict(),
+                equivalent_native_representations=len(tables["equivalent_representations"]),
                 validation="PASS", training_eligibility="Not selected; model-development responsibility",
                 temporal_limitations="Unresolved monthly schedules are interval-valued, never exact forecasts. "
                     "Period-only retrospective proxies do not certify historical publication eligibility.")

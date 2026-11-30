@@ -2,10 +2,49 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 from dataclasses import replace
 from datetime import date
 
 from processing.contracts import ADDITIVE, ContractError, digest
+
+
+def resolve_equivalent_representations(observations):
+    """Resolve equal population geography-sheet representations, retaining audit.
+
+    This selects a native locator for identical values, not a statistical
+    transformation. Different values, aliases or missingness remain errors.
+    """
+    groups = defaultdict(list)
+    for o in observations:
+        groups[(o.dataset, o.measure, o.la_code, o.bedroom, o.period_key, o.edition_id)].append(o)
+    candidates, resolutions = [], []
+    for values in groups.values():
+        if len(values) == 1:
+            candidates.append(values[0])
+            continue
+        metadata = {o.observation_id: json.loads(o.metadata_json) for o in values}
+        equal = len({(o.source_code, o.value, o.unit, o.period_start, o.period_end,
+                      o.published_on, o.definition, o.missing_reason) for o in values}) == 1
+        vintages = {m.get("source_geography_vintage") for m in metadata.values()}
+        sheets = {m.get("source_sheet") for m in metadata.values()}
+        if values[0].dataset != "population" or not equal or len(vintages) < 2 or len(sheets) < 2:
+            raise ContractError("Conflicting or duplicate native/alias candidates")
+        primary = max(values, key=lambda o: (
+            str(metadata[o.observation_id].get("source_geography_vintage")),
+            str(metadata[o.observation_id].get("source_sheet")), o.observation_id))
+        candidates.append(primary)
+        for other in values:
+            if other.observation_id != primary.observation_id:
+                resolutions.append(dict(canonical_observation_id=primary.observation_id,
+                                        equivalent_observation_id=other.observation_id,
+                                        measure=primary.measure, la_code=primary.la_code,
+                                        period_key=primary.period_key, edition_id=primary.edition_id,
+                                        value=primary.value,
+                                        reason="Identical same-edition compatible-code geography-sheet representations; no arithmetic",
+                                        canonical_geography_vintage=str(metadata[primary.observation_id]["source_geography_vintage"]),
+                                        equivalent_geography_vintage=str(metadata[other.observation_id]["source_geography_vintage"])))
+    return candidates, resolutions
 
 
 def reconstruct(observations, rosters, cohort):
@@ -44,14 +83,19 @@ def reconstruct(observations, rosters, cohort):
             # be reconstructed from arbitrary geographic levels or gross flows.
             if measure == "population" and not all("mid_year:" in o.definition for o in inputs):
                 continue
+            geography_vintages = {json.loads(o.metadata_json).get("source_geography_vintage") for o in inputs}
+            if measure == "population" and len(geography_vintages - {None}) > 1:
+                continue
             pub = max(o.published_on for o in inputs) if all(o.published_on for o in inputs) else None
+            floors = [o.period_available_from for o in inputs if o.period_available_from]
             generated.append(replace(
                 inputs[0], observation_id=digest(["sum", target, [o.observation_id for o in inputs]]),
                 source_code="+".join(codes), la_code=target,
                 value=sum(o.value for o in inputs), published_on=pub,
                 original_certified=all(o.original_certified for o in inputs),
                 first_release=all(o.first_release for o in inputs), missing_reason="none",
-                geography_method="predecessor_sum", input_ids=tuple(o.observation_id for o in inputs)))
+                geography_method="predecessor_sum", input_ids=tuple(o.observation_id for o in inputs),
+                period_available_from=max(floors) if floors else None))
     # Replace only a missing direct count in the same edition, never double join.
     replacements = {(o.measure, o.la_code, o.period_key, o.edition_id) for o in generated}
     return [o for o in observations if not (o.value is None and
@@ -88,6 +132,11 @@ class Selector:
                 continue
             if label:
                 return candidates[0], "label"
+            floors = [o.period_available_from for o in candidates if o.period_available_from]
+            if floors and max(floors) >= run["cutoff_upper_exclusive"]:
+                # Known original-period release evidence constrains even a
+                # retrospective numerical proxy. It is not an edition date.
+                continue
             original = candidates[0]
             if (original.first_release and original.published_on and
                     original.published_on >= run["cutoff_upper_exclusive"]):

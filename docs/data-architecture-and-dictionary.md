@@ -1844,3 +1844,28 @@ Incomplete schedules cannot support exact PIT claims; no fixed execution day is
 invented. All other D1-D7, Option B, geography, source precision and exclusion
 policies remain unchanged. Required unavailable local inputs must be reported;
 fixture validation is not a completed full-source historical build.
+
+
+### Task 016 continuation: recovered source inputs and actual validation
+
+The three bundles previously absent from the original checkout were located in
+the sibling clean checkout's configured storage. Registered processed files and
+manifests were copied byte-identically; no source regeneration or substitution.
+[Recovery](../reports/data_audits/016/source-recovery.json) and
+[current full-source audit](../reports/data_audits/016/README.md) supersede the
+partial-input execution summary. All 25 candidates now contain actual values;
+remaining source/availability/growth/target NULLs are not missing input bundles.
+
+Real-source validation required explicit handling of identical population
+geography-sheet representations and idempotent source provenance for reused
+stock inputs. Both native representations remain preserved; conflicts/alias
+coexistence fail. The population measure concept remains distinct from geography
+vintage under the approved compatibility assumption. UMB retained per-period
+revision-release evidence remains separate from certified original publication;
+known annual period-release dates constrain retrospective selection. No ASHE/UMB
+missing-value imputation, new predictor, source adjustment or model training.
+
+Actual predecessor sums and both 100-times-flow/beginning-FY-stock percentages
+were reconciled against original processed source rows and complete rosters.
+Historical release/vintage limitations remain; a complete source integration is
+not a certification of exact point-in-time reconstruction or training readiness.

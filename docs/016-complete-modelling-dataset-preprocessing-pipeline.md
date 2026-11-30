@@ -727,3 +727,22 @@ are absent; their adapters/calculations are validated with reproducible fixtures
   final receipt/timing write, commit/push, remote verification and reporting
   excluded. Source restoration/full-source review remain prerequisites to claiming
   a complete all-source dataset or authorising model development.
+
+
+## Owner continuation - 30 November 2026 (verbatim)
+
+Continue Task 016 on the existing PR #23 branch. Do not start a new implementation task.
+
+The current build is incomplete because the UMB, population/migration and MHCLG housing processed source bundles were not found.
+
+1. Locate the previously ingested outputs from Tasks 009.4, 010 and 011. Check the configured storage root, snapshot paths and existing manifests before considering any regeneration.
+2. Restore or correctly reference those immutable source bundles without changing their original contents.
+3. Execute the full integrated preprocessing pipeline with all approved sources.
+4. Validate all candidate variables against actual source data, including additive geographical reconstruction and both housing-supply percentages.
+5. Report remaining genuine missing values separately from unavailable source bundles.
+6. Perform independent numerical reconciliations and preserve historical leakage and provenance checks.
+7. Rerun automated tests, reproducibility and source-immutability checks.
+
+If the files cannot be recovered, identify the exact blocker. Do not fabricate data, silently substitute a source or claim the complete dataset is ready.
+
+Update PR #23 with the results. Do not merge automatically.

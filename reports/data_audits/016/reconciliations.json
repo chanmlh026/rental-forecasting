@@ -1,172 +1,693 @@
 {
   "status": "PASS",
+  "structural_rows": 125244,
   "samples": [
     {
       "feature": "bank_rate",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "0.5",
       "actual": 0.5,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "bank_rate",
+      "execution_month": "2026-11-01",
+      "expected": "4.0",
+      "actual": 4.0,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "btl_rate",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "3.61",
       "actual": 3.61,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "btl_rate",
+      "execution_month": "2026-11-01",
+      "expected": "4.52",
+      "actual": 4.52,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "completion_rate",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "0.4909017960397441646409100564",
+      "actual": 0.49090179603974415,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "completion_rate",
+      "execution_month": "2026-11-01",
+      "expected": "0.4680386771511343541893976448",
+      "actual": 0.46803867715113434,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "cpi_index",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "99.3",
       "actual": 99.3,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpi_index",
+      "execution_month": "2026-11-01",
+      "expected": "144.9",
+      "actual": 144.9,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "cpi_inflation",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "0.3",
       "actual": 0.3,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpi_inflation",
+      "execution_month": "2026-11-01",
+      "expected": "3.6",
+      "actual": 3.6,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "cpih_index",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "99.2",
       "actual": 99.2,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpih_index",
+      "execution_month": "2026-11-01",
+      "expected": "144.6",
+      "actual": 144.6,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "cpih_inflation",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "0.5",
       "actual": 0.5,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "cpih_inflation",
+      "execution_month": "2026-11-01",
+      "expected": "3.7",
+      "actual": 3.7,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "current_rent_gbp",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "334.0",
       "actual": 334.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "current_rent_gbp",
+      "execution_month": "2026-11-01",
+      "expected": "3912.0",
+      "actual": 3912.0,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "dwelling_stock",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "42420.0",
+      "actual": 42420.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "dwelling_stock",
+      "execution_month": "2026-11-01",
+      "expected": "133518.0",
+      "actual": 133518.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "earnings_gbp",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "20925.0",
       "actual": 20925.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "earnings_gbp",
+      "execution_month": "2026-11-01",
+      "expected": "57609.8",
+      "actual": 57609.8,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "earnings_growth",
-      "inputs": [
-        "20925.0",
-        "20852.0"
-      ],
+      "execution_month": "2015-02-01",
       "expected": "0.3500863226549012085171686169",
       "actual": 0.3500863226548967,
       "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
-      "feature": "future_rent_gbp",
+      "feature": "earnings_growth",
+      "execution_month": "2026-11-01",
+      "expected": "27.53431329141946338439741433",
+      "actual": 27.534313291419465,
       "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "future_rent_gbp",
+      "execution_month": "2015-02-01",
       "expected": "328.0",
       "actual": 328.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "future_rent_gbp",
+      "execution_month": "2025-09-01",
+      "expected": "3912.0",
+      "actual": 3912.0,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "house_price_gbp",
-      "raw_source_endpoints_verified": true,
+      "execution_month": "2015-02-01",
       "expected": "92968.0",
       "actual": 92968.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "house_price_gbp",
+      "execution_month": "2026-11-01",
+      "expected": "861130.0",
+      "actual": 861130.0,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "hpi_growth_12m",
-      "inputs": [
-        "72.7",
-        "69.0"
-      ],
+      "execution_month": "2015-02-01",
       "expected": "5.362318840579710144927536232",
       "actual": 5.362318840579716,
       "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
-      "feature": "hpi_index",
+      "feature": "hpi_growth_12m",
+      "execution_month": "2026-11-01",
+      "expected": "-18.44547563805104408352668213",
+      "actual": -18.445475638051047,
       "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "hpi_index",
+      "execution_month": "2015-02-01",
       "expected": "72.7",
       "actual": 72.7,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "hpi_index",
+      "execution_month": "2026-11-01",
+      "expected": "70.3",
+      "actual": 70.3,
+      "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
       "feature": "net_additions",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "49.0",
+      "actual": 49.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "net_additions",
+      "execution_month": "2026-11-01",
+      "expected": "623.0",
+      "actual": 623.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "net_additions_rate",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "0.1156451346439781926317528498",
+      "actual": 0.11564513464397819,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "net_additions_rate",
+      "execution_month": "2026-11-01",
+      "expected": "0.4687911509086120621543323677",
+      "actual": 0.46879115090861206,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "net_internal_migration",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "-328.0",
+      "actual": -328.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "net_internal_migration",
+      "execution_month": "2026-11-01",
+      "expected": "-3865.0",
+      "actual": -3865.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "net_international_migration",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "68.0",
+      "actual": 68.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "net_international_migration",
+      "execution_month": "2026-11-01",
+      "expected": "-289.0",
+      "actual": -289.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "new_build_completions",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "208.0",
+      "actual": 208.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "new_build_completions",
+      "execution_month": "2026-11-01",
+      "expected": "622.0",
+      "actual": 622.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "population",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "92358.0",
+      "actual": 92358.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "population",
+      "execution_month": "2026-11-01",
+      "expected": "212367.0",
+      "actual": 212367.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "population_density",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "985.0",
+      "actual": 985.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "population_density",
+      "execution_month": "2026-11-01",
+      "expected": "9886.0",
+      "actual": 9886.0,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "population_growth",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "-0.1157194614178337749418698967",
+      "actual": -0.11571946141782918,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "population_growth",
+      "execution_month": "2026-11-01",
+      "expected": "1.129069125126192879864378369",
+      "actual": 1.129069125126203,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     },
     {
       "feature": "rent_growth_12m",
-      "inputs": [
-        "328.0",
-        "334.0"
-      ],
+      "execution_month": "2016-02-01",
       "expected": "-1.796407185628742514970059880",
       "actual": -1.7964071856287456,
       "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
+      "feature": "rent_growth_12m",
+      "execution_month": "2026-11-01",
+      "expected": "-0.1786169941311559071191630518",
+      "actual": -0.17861699413115328,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
       "feature": "rent_growth_3m",
-      "inputs": [
-        "333.0",
-        "334.0"
-      ],
+      "execution_month": "2015-05-01",
       "expected": "-0.2994011976047904191616766467",
       "actual": -0.29940119760478723,
       "raw_source_endpoints_verified": true,
       "status": "PASS"
     },
     {
+      "feature": "rent_growth_3m",
+      "execution_month": "2026-11-01",
+      "expected": "1.425978739953331604874254602",
+      "actual": 1.4259787399533375,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
       "feature": "unemployment_rate",
-      "status": "No available non-null local result; fixture-tested"
+      "execution_month": "2015-02-01",
+      "expected": "11.3",
+      "actual": 11.3,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
+    },
+    {
+      "feature": "unemployment_rate",
+      "execution_month": "2026-11-01",
+      "expected": "4.2",
+      "actual": 4.2,
+      "raw_source_endpoints_verified": true,
+      "status": "PASS"
     }
   ],
-  "structural_rows": 125244,
-  "scope": "Separate persisted source/lineage and Decimal arithmetic checks; not external independent review"
+  "per_feature_checks": {
+    "bank_rate": 13,
+    "btl_rate": 13,
+    "completion_rate": 13,
+    "cpi_index": 13,
+    "cpi_inflation": 13,
+    "cpih_index": 13,
+    "cpih_inflation": 13,
+    "current_rent_gbp": 13,
+    "dwelling_stock": 13,
+    "earnings_gbp": 13,
+    "earnings_growth": 13,
+    "future_rent_gbp": 12,
+    "house_price_gbp": 13,
+    "hpi_growth_12m": 13,
+    "hpi_index": 13,
+    "net_additions": 13,
+    "net_additions_rate": 13,
+    "net_internal_migration": 13,
+    "net_international_migration": 13,
+    "new_build_completions": 13,
+    "population": 13,
+    "population_density": 13,
+    "population_growth": 13,
+    "rent_growth_12m": 12,
+    "rent_growth_3m": 13,
+    "unemployment_rate": 13
+  },
+  "additive_reconstruction": {
+    "selected_checks": 3896,
+    "unique_input_groups": 272,
+    "samples": [
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000058",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E06000028",
+          "E07000048",
+          "E06000029"
+        ],
+        "values": [
+          "86964.46",
+          "23411.77",
+          "67070.47"
+        ],
+        "expected": "177446.70",
+        "status": "PASS"
+      },
+      {
+        "measure": "new_build_completions",
+        "la_code": "E06000058",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E06000028",
+          "E07000048",
+          "E06000029"
+        ],
+        "values": [
+          "340.0",
+          "128.0",
+          "176.0"
+        ],
+        "expected": "644.0",
+        "status": "PASS"
+      },
+      {
+        "measure": "net_additions",
+        "la_code": "E06000058",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E06000028",
+          "E07000048",
+          "E06000029"
+        ],
+        "values": [
+          "392.48766620004",
+          "147.59026826272034",
+          "175.82206553723967"
+        ],
+        "expected": "715.90000000000001",
+        "status": "PASS"
+      },
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000058",
+        "period": "2013-03-31",
+        "predecessor_codes": [
+          "E06000028",
+          "E07000048",
+          "E06000029"
+        ],
+        "values": [
+          "86571.98",
+          "23264.18",
+          "66894.64"
+        ],
+        "expected": "176730.80",
+        "status": "PASS"
+      },
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000059",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000049",
+          "E07000050",
+          "E07000051",
+          "E07000052",
+          "E07000053"
+        ],
+        "values": [
+          "39255.89",
+          "31148.16",
+          "22390.48",
+          "50336.99",
+          "31554.28"
+        ],
+        "expected": "174685.80",
+        "status": "PASS"
+      },
+      {
+        "measure": "new_build_completions",
+        "la_code": "E06000059",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000049",
+          "E07000050",
+          "E07000051",
+          "E07000052",
+          "E07000053"
+        ],
+        "values": [
+          "207.0",
+          "224.0",
+          "85.0",
+          "270.0",
+          "159.0"
+        ],
+        "expected": "945.0",
+        "status": "PASS"
+      },
+      {
+        "measure": "net_additions",
+        "la_code": "E06000059",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000049",
+          "E07000050",
+          "E07000051",
+          "E07000052",
+          "E07000053"
+        ],
+        "values": [
+          "155.63108513957116",
+          "228.05227341512816",
+          "73.49405396596279",
+          "279.32980467022094",
+          "141.09278280911695"
+        ],
+        "expected": "877.60000000000000",
+        "status": "PASS"
+      },
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000059",
+        "period": "2013-03-31",
+        "predecessor_codes": [
+          "E07000049",
+          "E07000050",
+          "E07000051",
+          "E07000052",
+          "E07000053"
+        ],
+        "values": [
+          "39100.26",
+          "30920.1",
+          "22316.99",
+          "50057.66",
+          "31413.19"
+        ],
+        "expected": "173808.20",
+        "status": "PASS"
+      },
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000060",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000004",
+          "E07000005",
+          "E07000006",
+          "E07000007"
+        ],
+        "values": [
+          "74959.6",
+          "38959.95",
+          "28224.51",
+          "71141.34"
+        ],
+        "expected": "213285.40",
+        "status": "PASS"
+      },
+      {
+        "measure": "new_build_completions",
+        "la_code": "E06000060",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000004",
+          "E07000005",
+          "E07000006",
+          "E07000007"
+        ],
+        "values": [
+          "979.0",
+          "146.0",
+          "57.0",
+          "265.0"
+        ],
+        "expected": "1447.0",
+        "status": "PASS"
+      },
+      {
+        "measure": "net_additions",
+        "la_code": "E06000060",
+        "period": "2014-03-31",
+        "predecessor_codes": [
+          "E07000004",
+          "E07000005",
+          "E07000006",
+          "E07000007"
+        ],
+        "values": [
+          "1006.8676148985892",
+          "167.98418779992883",
+          "148.5020205225854",
+          "285.44617677889653"
+        ],
+        "expected": "1608.79999999999996",
+        "status": "PASS"
+      },
+      {
+        "measure": "dwelling_stock",
+        "la_code": "E06000060",
+        "period": "2013-03-31",
+        "predecessor_codes": [
+          "E07000004",
+          "E07000005",
+          "E07000006",
+          "E07000007"
+        ],
+        "values": [
+          "73952.74",
+          "38791.97",
+          "28076.0",
+          "70855.89"
+        ],
+        "expected": "211676.60",
+        "status": "PASS"
+      }
+    ]
+  },
+  "housing_percentages": {
+    "selected_checks": 83496,
+    "unique_input_pairs": 7056,
+    "formula": "100 * flow / compatible beginning-FY stock",
+    "status": "PASS"
+  },
+  "equivalent_representations_checked": 9928,
+  "period_release_floor_dependency_checks": 61740,
+  "scope": "Separate persisted native-source and Decimal checks; not independent external review"
 }

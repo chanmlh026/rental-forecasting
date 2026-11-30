@@ -516,3 +516,33 @@ dependencies and measured timing remain in their existing shared records.
   CONDITIONS: three local bundles missing, historical PIT approximate, external
   independent review outstanding. Task Completed with 31.616667 measured minutes;
   final receipt operations excluded. No model-development authorisation inferred.
+
+
+- **30 November 2026 Task 016 continuation:** Human requested recovery of the three
+  previously ingested bundles and full-source validation on the same PR #23 branch.
+  Codex checked the migration record/storage roots and found all three in the sibling
+  clean checkout. Verified and copied 23 registered files/manifests unchanged; no
+  regeneration/download or source-content change. The previous search was limited
+  to the original checkout's root; that missing-input finding is now superseded.
+- **Actual-data validation findings:** Population detail2022 carries 2021/2023 geography
+  sheets; overlapping values were independently compared and found identical. Codex
+  retained both native records and added explicit equivalence resolutions, preserving
+  conflict/alias failures and separate geography metadata. Enforced known annual
+  period-release evidence even for retrospective proxies. An independent arithmetic
+  check exposed duplicate native stock references when a source was reused as a level
+  and denominator; numerical values were unaffected. Fixed idempotent provenance and
+  added a uniqueness gate/regression test. Full-source execution/reconciliation and
+  repeatability outcomes follow in the same Task 016 audit and receipt.
+
+
+- **Full-source validation outcome:** 381 tests passed. The full 125,244-row,
+  142-month panel has all 25 candidates with values and zero unavailable bundles.
+  A separate read-only source/Decimal audit passed 336 candidate/year examples,
+  3,896 additive selections (272 distinct input groups), all 83,496 housing
+  percentages (7,056 distinct input pairs), 9,928 equivalence checks and 61,740
+  known-release dependency checks. Full repeat produced 12 byte-identical files;
+  all 52 active inputs and 23 original/recovered files remain unchanged. UMB
+  per-period revision release metadata was retained without inventing original
+  publication dates; genuinely blank early release dates remain unknown.
+  Source coverage is complete; genuine NULLs and approximate historical PIT
+  limitations remain distinct. External independent review not performed.
