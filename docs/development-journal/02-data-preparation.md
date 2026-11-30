@@ -417,3 +417,11 @@ dependencies and measured timing remain in their existing shared records.
   Task 015 is Blocked, with measured cutoff/limitations in CSV and task receipt.
   ISS-020 remains Open; current visibility observation added without inferring
   who changed visibility or authorisation. No implementation began.
+
+
+- **30 November 2026 resumption:** Human explicitly confirmed owner-approved,
+  intentional Public visibility and instructed public suitability checks,
+  receipt push and PR submission without repeating design or merging. Codex
+  resumed the existing branch and archived the instruction verbatim; public
+  visibility no longer blocks submission. Existing ISS-020 historical exposure
+  evidence gaps remain distinct from the approved visibility decision.

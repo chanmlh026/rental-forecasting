@@ -16,7 +16,12 @@
     "sixteen_future_validation_requirements": true,
     "no_conflict_markers": true,
     "diff_check": true,
-    "git_connectivity": true
+    "git_connectivity": true,
+    "owner_resumption_archived": true,
+    "historical_timing_rows_preserved": true,
+    "changed_markdown_links_anchors": true,
+    "sensitive_pattern_scan_no_findings": true,
+    "manual_public_suitability_review": true
   },
   "link_errors": [],
   "prompt_sha256": "60272a3fc58d49f91289dcb10b878c13528a12ba9b97ffc4f341e6f83ccd3efb",
@@ -25,18 +30,33 @@
   "conditions": "Seven owner decision groups D1-D7; separate implementation authorisation required. All existing issue statuses preserved.",
   "git_connectivity_notes": "git fsck --connectivity-only passed; existing dangling objects retained.",
   "repository_visibility_observed": "PUBLIC on 2026-11-30 via gh repo view; ISS-020 evidence note updated; no visibility change or historical-object access test.",
-  "task_status": "Blocked: PR creation rejected by automatic approval review",
+  "task_status": "In Progress: owner-approved PR submission",
   "submission": {
     "branch": "design/015-modelling-dataset",
     "design_commit": "e92bfce2d00b66fd61d9dc996c2d87659c8747d7",
     "branch_pushed": true,
     "pr_created": false,
-    "reason": "Public disclosure of internal design/governance requires explicit owner approval per connector auto-review."
+    "reason": "Previous submission hold superseded by explicit owner approval on resumption."
   },
   "timing": {
     "start": "2026-11-30T20:06:59+00:00",
     "end": "2026-11-30T20:13:24+00:00",
     "duration_minutes": 6.416667,
     "notes": "Measured UTC clock-tool interval, whole-second precision: 385 seconds / 60 = 6.416667 minutes. One session; initial commentary excluded. Tool/network/approval waits included, not separately measured. Cutoff follows documentation validation and rejected PR creation. Design verified; branch pushed at e92bfce. GitHub connector auto-review rejected public PR disclosure of design/governance information; explicit public-disclosure approval pending. No PR created or merge. Final receipt/timing write, commit/push, read-back and reporting excluded."
+  },
+  "public_suitability_review": {
+    "scope": "All added lines in complete proposed main-to-branch diff, including prior local receipt commit and resumption records; existing main content not newly disclosed by this diff.",
+    "pattern_findings": {
+      "private_key": 0,
+      "provider_token": 0,
+      "bearer_value": 0,
+      "assigned_secret": 0,
+      "email": 0,
+      "personal_machine_path": 0,
+      "credential_url": 0,
+      "jwt": 0
+    },
+    "manual_review": "Reviewed added design, task prompt/receipts, journal, issue notes, CSV timing row and JSON receipt. Contains project methodology, public institutional/geography names and GitHub repository/commit references; no credentials, secret values, private contact details, personal machine paths, individual-level source data or unrelated private material identified. Owner explicitly approved intentional Public visibility and submission.",
+    "limitations": "Pattern/manual review, not proof of historical repository sanitisation; no historical-object access or session-invalidation claim."
   }
 }

@@ -391,3 +391,16 @@ Conclude with a recommended implementation sequence, but **do not begin implemen
   geography/arithmetic fixtures; temporal/vintage selector; approved transforms
   and assembly/separate labels; reproducibility/leakage/parity checks; owner
   review before scheduling/modelling. Do not begin implementation under this task.
+
+
+## Owner resumption instructions - 30 November 2026 (verbatim)
+
+The repository's Public visibility is intentional and explicitly approved by the project owner. Do not treat public visibility itself as a blocker.
+
+Resume Task 015 from the existing branch `design/015-modelling-dataset`.
+
+Before submitting, check that the proposed changes contain no credentials, secrets, personal information or other material unsuitable for public disclosure.
+
+Complete the outstanding validation and push the local receipt commit. Create a PR against `main` without repeating the completed design work.
+
+Do not merge automatically. Report the final PR status, commit and validation results.

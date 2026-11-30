@@ -331,3 +331,13 @@ required. This check does not establish current accessibility of affected
 historical objects or resolve prior exposure. Task 015 publishes only the
 requested non-sensitive design documentation from current main, with no history
 migration or upload of the unrelated dirty checkout.
+
+
+Task 015 owner clarification, 30 November 2026: Public visibility is intentional
+and explicitly approved by the project owner. The owner authorised resumption,
+public suitability checks, receipt push and a PR against main, with no merge.
+This supersedes the Task 015 visibility-authorisation uncertainty and submission
+hold; public visibility itself is not a blocker. ISS-020 remains Open only for
+its concrete historical exposure/remediation evidence gaps; intentional visibility
+is not evidence of historical-object erasure or session invalidation. No new
+history/access investigation or security remediation is part of Task 015.

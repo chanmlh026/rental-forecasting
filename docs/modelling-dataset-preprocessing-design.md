@@ -354,9 +354,10 @@ Proceed with documented limitations for this design: ISS-003/004/005/009/011/012
 validation. ISS-010/017 stay Deferred and excluded from initial modelling;
 ISS-022 blocks affected new automated ONS acquisition, not offline design.
 ISS-020 remains a public-release checkpoint; this task does not change visibility.
-A read-only Task 015 check reports the repository currently PUBLIC, contrary to
-the earlier private-containment record; owner security review remains outstanding.
-No new historical-object accessibility assessment was performed.
+A read-only Task 015 check reports the repository currently PUBLIC. On resumption
+the owner explicitly confirmed this is intentional and approved; public visibility
+itself is not a submission blocker. Historical exposure/remediation evidence gaps
+under ISS-020 remain Open. No new historical-object accessibility assessment was performed.
 No issue is resolved by writing a design. No new overlapping issue is necessary:
 D1-D7 fit existing register scopes. An unforeseen contradictory mapping must be
 registered/referred to owner, never silently repaired with a new method.
