@@ -1,7 +1,7 @@
 {
   "task_id": "016",
   "status": "PASS WITH CONDITIONS",
-  "task_status": "Completed with documented historical-PIT/review conditions",
+  "task_status": "Remediation validation complete; submission and focused independent re-review pending",
   "base_main": "4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc",
   "previous_partial_build": {
     "commit": "fa68724a7785fe1916525bc6e35070b79703ec8c",
@@ -28,13 +28,18 @@
   },
   "tests": {
     "command": "uv run --offline --no-sync pytest -q",
-    "passed": 381,
+    "passed": 415,
     "failed": 0,
-    "seconds": 47.07
+    "seconds": 48.83,
+    "initial_focused_tests": {
+      "passed": 71,
+      "seconds": 8.57
+    },
+    "scope": "Implementation-agent regression validation; not independent review"
   },
   "dataset": {
-    "relative_path": "data/processed/modelling/build=dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
-    "build_id": "dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+    "relative_path": "data/processed/modelling/build=4d6e6283fa85e7c79cdc80376c699827a76546c97b621df9b87ce74dc1f0e354",
+    "build_id": "4d6e6283fa85e7c79cdc80376c699827a76546c97b621df9b87ce74dc1f0e354",
     "rows": 125244,
     "months": 142,
     "first_execution_month": "2015-02-01",
@@ -110,20 +115,24 @@
   "repeat_build": {
     "status": "PASS",
     "same_build_id": true,
-    "byte_identical_output_files": 12,
-    "unchanged_input_files": 52,
+    "byte_identical_output_files": 13,
+    "unchanged_source_inputs": 52,
+    "prior_build_files_unchanged": 12,
+    "recovered_original_copy_pairs_unchanged": 23,
+    "executed_code_hashes_match": true,
     "output_hashes": {
       "editions.parquet": "91e490509d98b8fd5f97c9a4d0a18bab2a9d49331ac4aa3509a47915b20f1a3d",
       "equivalent_representations.parquet": "dd7697367d8e26d61a96b4033a2806b74fe63de85a49d336a72dfd465788bd14",
-      "geography_mappings.parquet": "1c9a8abe4a0144e4eea50aeb6449ff713b0dc78aee3426e8155b3d813e2f519d",
-      "manifest.json": "cae88e66916b1f16c5f51440b8e4ff7bc45a3f8ab8d9c409dc5ca78ade83930d",
+      "geography_mappings.parquet": "2bab169bf9ceebc3993b5775e5426ffd82572e26a6c39e2cd708e24823860454",
+      "manifest.json": "79391a69f896ef46c67f9285f448f80c9cea7e5602d8b4d48a470fbca0e30966",
       "modelling_rows.parquet": "b7ab9269ce21701072e1cc8901f7f12943fb8abbcae9e6248c0112178b447087",
       "observations.parquet": "35ebb9a74b0eeda69fdb6c27bc0f80ac0bae2399d50f456145d3953a190dee5c",
+      "reconstructed_candidates.parquet": "c9c1fcebaafaf945c80a126925b35ab599b96a1f0e6233ad596ce6c4a894201b",
       "rejected_observations.parquet": "c789a5501a7ea298bb3f32717b65544ccea59a0bc58597fbaa766b467199d708",
       "row_lineage.parquet": "672c54d129eb007cf7ca8265ca88d38c7b6fa8d933bbf360d5813cdbbaa3fc1f",
       "run_ledger.parquet": "56d369c6a9a0985601faa67c31a1082f1e97536efae3345130e65dd65e7c5d0b",
       "selection_inputs.parquet": "af9a84f17e5eed968356fa8f3b85d830c84b2d44e4d8e96f808c52ba87aa6458",
-      "validation.json": "70dfb256fefb8e55d5a94f30445fd91ac27cc209f082fa3514fc3ea8a0c2b2d0",
+      "validation.json": "950543002ec25e0dcaf497753a03b0795ddb06faf9354309b895fd35ebc8b2d9",
       "value_selections.parquet": "abe84ff01279ebc30aa2ce5b0903474f57614a602ea6e625df12c9c8a8b3cd3b"
     }
   },
@@ -138,13 +147,18 @@
     "unique_housing_input_pairs": 7056,
     "equal_geography_representations_checked": 9928,
     "known_release_dependency_checks": 61740,
-    "external_independent_review": "Not performed; these are separate read-only native-source/Decimal checks, not an independent human review."
+    "external_independent_review": "Original Task016.R AI review preserved. Focused independent re-review after remediation is pending; these repeated source/Decimal and failure-probe checks are implementation-agent evidence.",
+    "generated_candidates_checked": 466,
+    "native_candidate_contributors_checked": 1783
   },
   "fixes": [
     "Explicit equal-value population geography-sheet resolution, retaining both native records and rejecting conflicts/alias coexistence.",
     "Population measure concept separated from geography-vintage metadata for approved compatible-code annual growth.",
     "Known annual period-release evidence constrains even retrospective proxies; UMB per-period current-revision release metadata retained without certifying it original.",
-    "Reusing one native stock observation as a level and ratio denominator is idempotent; duplicate provenance references fail validation."
+    "Reusing one native stock observation as a level and ratio denominator is idempotent; duplicate provenance references fail validation.",
+    "016.1 ISS-023: actual-cutoff/conservative-boundary Bank Rate effectivity and known announcement eligibility, independent validator gate for exact/approximate recorded-cutoff inputs; preserve unresolved historical proxies.",
+    "016.1 ISS-024: safe registered basenames and resolved root/bundle containment; parse main/auxiliary tables from exactly the verified byte buffers.",
+    "016.1 ISS-003: native-only observations plus explicit reconstructed candidates; contributor mapping FKs, complete rosters, identities/contracts/arithmetic and selection-input agreement validated."
   ],
   "remaining_missingness": {
     "interpretation": "No missing source bundles. Reasons concern absent/unusable compatible observations or derived endpoints; not_yet_available means no eligible source period at that execution, not an absent bundle. Future labels are unobserved target months, not predictor imputation candidates.",
@@ -174,7 +188,8 @@
   "limitations": [
     "No unavailable source bundles remain. Missing source/annual earnings values, UMB unavailable cells, insufficient growth endpoints and unobserved future labels remain NULL without imputation/row removal.",
     "Original historical release calendars/numerical vintages remain incomplete; historical reconstruction remains approximate and must not be described as exact PIT.",
-    "Source-provided quality/geography assumptions and independent external review remain model-development checkpoints."
+    "Source-provided quality/geography assumptions and independent external review remain model-development checkpoints.",
+    "Task016.1 fixes are regression-validated implementation changes. Focused independent re-review and owner merge approval remain pending; no automatic merge or new methodology approval inferred."
   ],
   "checks": {
     "all_approved_source_contracts_loaded": true,
@@ -192,11 +207,22 @@
     "executed_code_hashes_match": true,
     "prior_task_archive_preserved": true,
     "same_task_row_and_prior_other_rows_preserved": true,
-    "all_issue_statuses_preserved": true,
     "markdown_links_anchors": true,
     "public_suitability_review": true,
     "source_ingestion_storage_lock_and_original_inputs_preserved": true,
-    "no_datasets_staged": true
+    "no_datasets_staged": true,
+    "actual_cutoff_bank_rate_regressions": true,
+    "validator_rejects_future_bank_input_even_if_approximate": true,
+    "original_table_path_bypass_rejected": true,
+    "actual_filesystem_link_escape_rejected": true,
+    "same_verified_bytes_are_parsed": true,
+    "all_generated_candidates_trace_to_native_contributors": true,
+    "actual_all_candidate_source_arithmetic": true,
+    "no_orphan_candidate_native_references": true,
+    "previous_build_immutable": true,
+    "numerical_missingness_and_classification_comparison": true,
+    "issue_history_and_authorised_status_updates": true,
+    "original_independent_review_artifacts_preserved": true
   },
   "submission": {
     "branch": "feature/016-preprocessing",
@@ -208,7 +234,9 @@
     "merge_state": "CLEAN",
     "merged": false,
     "auto_merge": false,
-    "checks_rollup": []
+    "checks_rollup": [],
+    "review_evidence_commit": "caf3fe7",
+    "remediation_push_pending": true
   },
   "timing": {
     "first_start": "2026-11-30T21:07:41+00:00",
@@ -219,5 +247,123 @@
     ],
     "duration_minutes": 80.45,
     "notes": "Two measured UTC clock-tool intervals, whole-second precision: original 2026-11-30T21:07:41+00:00 to 2026-11-30T21:39:18+00:00 = 1897 seconds (31.616667 minutes); continuation 2026-11-30T21:47:09+00:00 to 2026-11-30T22:35:59+00:00 = 2930 seconds (48.833333 minutes). Total 4827 seconds / 60 = 80.45 minutes. Inter-session gap excluded; tool/network/automatic approval waits and trial/final/repeat executions included, not separately measured. Same Task016/PR23, no new task. Cutoff after complete-source numerical/reproducibility checks, PR update/push verification and final handoff preparation. 381 tests pass, 336 actual source examples, 3896 additive states, 83496 percentages; 12 byte-identical outputs, 52 active inputs and 23 recovered originals/copies unchanged. Source integration complete; genuine NULLs and historical PIT uncertainty preserved. Final receipt/timing write, final commit/push, remote read-back and response excluded."
+  },
+  "latest_task_id": "016.1",
+  "schema_version": "modelling-v3",
+  "previous_full_source_build": {
+    "reviewed_commit": "5a65779b9cdd2da135e6ea28467602dcd5a72864",
+    "build_id": "dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+    "dataset": {
+      "relative_path": "data/processed/modelling/build=dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+      "build_id": "dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+      "rows": 125244,
+      "months": 142,
+      "first_execution_month": "2015-02-01",
+      "last_execution_month": "2026-11-01",
+      "candidate_columns": 25,
+      "candidates_with_numeric_values": 25,
+      "complete_all_source_dataset": true,
+      "unavailable_source_bundles": 0,
+      "target_non_null_rows": 112896
+    },
+    "tests": {
+      "command": "uv run --offline --no-sync pytest -q",
+      "passed": 381,
+      "failed": 0,
+      "seconds": 47.07
+    },
+    "repeat_build": {
+      "status": "PASS",
+      "same_build_id": true,
+      "byte_identical_output_files": 12,
+      "unchanged_input_files": 52,
+      "output_hashes": {
+        "editions.parquet": "91e490509d98b8fd5f97c9a4d0a18bab2a9d49331ac4aa3509a47915b20f1a3d",
+        "equivalent_representations.parquet": "dd7697367d8e26d61a96b4033a2806b74fe63de85a49d336a72dfd465788bd14",
+        "geography_mappings.parquet": "1c9a8abe4a0144e4eea50aeb6449ff713b0dc78aee3426e8155b3d813e2f519d",
+        "manifest.json": "cae88e66916b1f16c5f51440b8e4ff7bc45a3f8ab8d9c409dc5ca78ade83930d",
+        "modelling_rows.parquet": "b7ab9269ce21701072e1cc8901f7f12943fb8abbcae9e6248c0112178b447087",
+        "observations.parquet": "35ebb9a74b0eeda69fdb6c27bc0f80ac0bae2399d50f456145d3953a190dee5c",
+        "rejected_observations.parquet": "c789a5501a7ea298bb3f32717b65544ccea59a0bc58597fbaa766b467199d708",
+        "row_lineage.parquet": "672c54d129eb007cf7ca8265ca88d38c7b6fa8d933bbf360d5813cdbbaa3fc1f",
+        "run_ledger.parquet": "56d369c6a9a0985601faa67c31a1082f1e97536efae3345130e65dd65e7c5d0b",
+        "selection_inputs.parquet": "af9a84f17e5eed968356fa8f3b85d830c84b2d44e4d8e96f808c52ba87aa6458",
+        "validation.json": "70dfb256fefb8e55d5a94f30445fd91ac27cc209f082fa3514fc3ea8a0c2b2d0",
+        "value_selections.parquet": "abe84ff01279ebc30aa2ce5b0903474f57614a602ea6e625df12c9c8a8b3cd3b"
+      }
+    },
+    "receipt_at_reviewed_commit": "reports/data_audits/016/validation-receipt.json",
+    "original_task016_timing": {
+      "first_start": "2026-11-30T21:07:41+00:00",
+      "latest_stop": "2026-11-30T22:35:59+00:00",
+      "session_seconds": [
+        1897,
+        2930
+      ],
+      "duration_minutes": 80.45,
+      "notes": "Two measured UTC clock-tool intervals, whole-second precision: original 2026-11-30T21:07:41+00:00 to 2026-11-30T21:39:18+00:00 = 1897 seconds (31.616667 minutes); continuation 2026-11-30T21:47:09+00:00 to 2026-11-30T22:35:59+00:00 = 2930 seconds (48.833333 minutes). Total 4827 seconds / 60 = 80.45 minutes. Inter-session gap excluded; tool/network/automatic approval waits and trial/final/repeat executions included, not separately measured. Same Task016/PR23, no new task. Cutoff after complete-source numerical/reproducibility checks, PR update/push verification and final handoff preparation. 381 tests pass, 336 actual source examples, 3896 additive states, 83496 percentages; 12 byte-identical outputs, 52 active inputs and 23 recovered originals/copies unchanged. Source integration complete; genuine NULLs and historical PIT uncertainty preserved. Final receipt/timing write, final commit/push, remote read-back and response excluded."
+    }
+  },
+  "remediation": {
+    "evidence": "../016.1/remediation-checks.json",
+    "review_evidence_commit": "caf3fe7",
+    "original_review": "../../../docs/016.r-independent-data-integrity-review.md",
+    "old_new_comparison": {
+      "numerical_or_classification_changes": {},
+      "unchanged_files": [
+        "editions.parquet",
+        "equivalent_representations.parquet",
+        "modelling_rows.parquet",
+        "observations.parquet",
+        "rejected_observations.parquet",
+        "row_lineage.parquet",
+        "run_ledger.parquet",
+        "selection_inputs.parquet",
+        "value_selections.parquet"
+      ],
+      "changed_files": [
+        "geography_mappings.parquet",
+        "manifest.json",
+        "validation.json"
+      ],
+      "added_files": [
+        "reconstructed_candidates.parquet"
+      ]
+    },
+    "generated_candidate_contract": {
+      "candidate_table": "reconstructed_candidates.parquet",
+      "candidates": 466,
+      "native_contributor_relationships": 1783,
+      "candidate_measures": {
+        "population": 40,
+        "net_additions": 98,
+        "dwelling_stock": 230,
+        "new_build_completions": 98
+      },
+      "orphan_references": 0,
+      "native_records_not_synthetic": true
+    },
+    "original_failure_probes": {
+      "temporal": {
+        "expected_rate": 0.5,
+        "actual_rate": 0.5,
+        "pit_status": "exact",
+        "validation": "PASS",
+        "cutoff_at": "2015-05-20T12:00:00Z",
+        "future_fixture_effective_date": "2015-05-23"
+      },
+      "source_pinning": {
+        "status": "rejected_safely",
+        "error": "Source artifact must be a safe registered basename"
+      },
+      "old_build_geography_identifiers": 466,
+      "geography_note": "Original hardcoded old-build probe retained; corrected-build anti-join and explicit candidate/native relationships validated separately."
+    },
+    "issue_statuses": {
+      "ISS-023": "In Progress: correction validated, focused re-review pending",
+      "ISS-024": "In Progress: correction validated, focused re-review pending",
+      "ISS-003": "Open: R3 auditability corrected; broader approved historical assumptions/limitations remain"
+    },
+    "independent_review_status": "Pending focused independent re-validation before owner merge decision"
   }
 }

@@ -689,5 +689,7 @@
   },
   "equivalent_representations_checked": 9928,
   "period_release_floor_dependency_checks": 61740,
-  "scope": "Separate persisted native-source and Decimal checks; not independent external review"
+  "scope": "Separate persisted native-source and Decimal checks; not independent external review",
+  "build_id": "4d6e6283fa85e7c79cdc80376c699827a76546c97b621df9b87ce74dc1f0e354",
+  "latest_task_id": "016.1"
 }

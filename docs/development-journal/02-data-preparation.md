@@ -580,3 +580,37 @@ dependencies and measured timing remain in their existing shared records.
   [fresh checks](../../reports/data_audits/016.r/review_checks.py),
   [failure reproductions](../../reports/data_audits/016.r/failure_probes.py),
   shared execution CSV.
+
+
+### 30 November 2026 - Task 016.1 remediation of Task 016.R
+
+- **Event/trigger; initiated by Human:** Owner authorised focused correction of
+  ISS-023, ISS-024 and ISS-003 R3 on the existing PR #23 branch, requiring original
+  review preservation, full-source rebuild/reconciliation, immutability and
+  reproducibility checks. No new PR, method change or automatic merge.
+- **Human actions:** Defined the corrections/regressions and retained the final
+  merge decision after focused independent re-validation. No later acceptance
+  or methodology decision is inferred.
+- **AI actions:** Codex committed the original Task 016.R report/probes/results
+  unchanged, implemented cutoff/effectivity certainty, verified-buffer source
+  reads and explicit reconstructed-candidate/native-contributor provenance.
+  Added adversarial regression tests and full-build comparison/native-source
+  checks. The final full suite passed 415 tests in 48.83 seconds; final full-source
+  build and numerical reconciliation passed, with unchanged historical numerical
+  values/classifications and 466 candidates / 1,783 contributor links. Original
+  failure functions return the correct Bank Rate or reject the unsafe path; the
+  corrected geography relationships resolve completely. The old hardcoded
+  geography probe still inspects the unchanged old build, explicitly retained.
+- **Decision and rationale:** Apply the approved existing methodology and repair
+  the three integrity defects; no artificial monthly Bank Rate lag, ASHE/UMB
+  imputation, source edits/substitution or model development. These are
+  implementation-agent checks, not independent review sign-off. ISS-023/024
+  remain In Progress pending focused re-review; broader ISS-003 stays Open.
+- **Outcome/status:** Numerical/source/provenance checks passed. Complete repeat
+  produced 13 byte-identical outputs; 52 active inputs, 23 recovered original/copy
+  pairs and 12 prior-build files are unchanged. Final submission/timing receipt
+  follows; owner focused re-review/merge pending.
+- **Evidence:** [Task 016.1 prompt/receipt](../016.1-remediate-data-integrity-review-findings.md),
+  [current audit](../../reports/data_audits/016/README.md),
+  [focused checks](../../reports/data_audits/016.1/remediation-checks.json),
+  [preserved review](../016.r-independent-data-integrity-review.md), shared CSV.

@@ -6,7 +6,8 @@ import json
 from dataclasses import replace
 from datetime import date
 
-from processing.contracts import ADDITIVE, ContractError, digest
+from processing.contracts import (ADDITIVE, ContractError, digest,
+                                  cutoff_timestamp, effective_cutoff_date)
 
 
 def resolve_equivalent_representations(observations):
@@ -145,10 +146,13 @@ class Selector:
                 continue
             # Distinct source observation period and edition publication. No
             # fabricated historical release date is assigned to a later edition.
-            eligible_before = run["cutoff_lower"] if run["schedule_verified"] else run["cutoff_upper_exclusive"]
+            actual_cutoff = cutoff_timestamp(run.get("cutoff_at"))
+            eligible_before = (effective_cutoff_date(run) if run["schedule_verified"] or actual_cutoff
+                               else run["cutoff_upper_exclusive"])
             available = [o for o in candidates if o.published_on and
                          o.published_on < eligible_before and
-                         o.period_end < run["cutoff_upper_exclusive"]]
+                         o.period_end < run["cutoff_upper_exclusive"] and
+                         (measure != "bank_rate" or o.period_end <= effective_cutoff_date(run))]
             # IUMZID4's earliest-recorded policy must not silently change to a
             # later revision to make eligibility appear exact.
             if measure == "btl_rate":
@@ -164,6 +168,9 @@ class Selector:
                 proxy_bound = (run["cutoff_upper_exclusive"] if measure == "bank_rate"
                                else run["execution_month"])
                 prior = [o for o in candidates if o.period_end < proxy_bound]
+                if measure == "bank_rate" and (actual_cutoff or run["schedule_verified"]):
+                    prior = [o for o in prior if o.period_end <= effective_cutoff_date(run) and
+                             (not o.published_on or o.published_on < eligible_before)]
                 if measure in {"house_price_gbp", "hpi_index"}:
                     # Only the unresolved approximation branch uses the normal
                     # two-month HPI expectation. Verified actual releases above
@@ -210,6 +217,11 @@ def make_ledger(months, observations, explicit=None, mode="historical"):
             if not (lower <= lo < hi <= upper) or not entry.get("evidence_refs"):
                 raise ContractError("Explicit cutoff interval outside month or without evidence")
             row.update(entry)
+            instant = cutoff_timestamp(entry.get("cutoff_at"))
+            if instant:
+                if not (lo <= instant.isoformat() < hi):
+                    raise ContractError("Cutoff timestamp outside its date bounds")
+                row["cutoff_at"] = instant.isoformat()
             row["timing_precision"] = entry.get("timing_precision", "evidenced_date_interval")
             row["execution_month"], row["cutoff_id"] = lower, lower[:7]
             # Certified means explicit schedule evidence and a sufficiently
@@ -226,7 +238,7 @@ def make_ledger(months, observations, explicit=None, mode="historical"):
                     raise ContractError("Exceptional predictor delay requires owner proceed/wait decision")
                 row["allow_retrospective"] = False
         # Evidence/interval ordering must be after all declared relevant releases.
-        if any(d > row["cutoff_lower"] for d in row.get("relevant_release_dates", [])):
+        if any(d > effective_cutoff_date(row) for d in row.get("relevant_release_dates", [])):
             raise ContractError("Cutoff precedes a declared relevant release/MPC")
         result.append(row)
     return result

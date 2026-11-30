@@ -4,7 +4,8 @@ from __future__ import annotations
 import math
 from datetime import date, timedelta
 
-from processing.contracts import DERIVED, FEATURE_UNITS, UNITS, digest, shift_month
+from processing.contracts import (DERIVED, FEATURE_UNITS, UNITS, digest, shift_month,
+                                  effective_cutoff_date)
 
 
 class FeatureBuilder:
@@ -18,7 +19,9 @@ class FeatureBuilder:
               observations=(), statuses=(), dependencies=()):
         exact = (run["schedule_verified"] and observations and
                  all(o.original_certified and o.published_on and
-                     o.published_on < run["cutoff_lower"] for o in observations) and
+                     o.published_on < effective_cutoff_date(run) and
+                     (o.measure != "bank_rate" or o.period_end <= effective_cutoff_date(run))
+                     for o in observations) and
                  all(s == "eligible" for s in statuses))
         if dependencies:
             exact = all(self.selections[d]["pit_status"] == "exact" for d in dependencies)

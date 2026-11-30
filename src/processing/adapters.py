@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import calendar
+import hashlib
+import io
 import json
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pandas as pd
 
@@ -207,6 +209,18 @@ def adapt(dataset, frame, bundle_id, manifest, cohort):
     return records, list(editions.values()), rejected
 
 
+def bundle_artifact(directory, name):
+    """Only registered basenames resolving inside this exact bundle are valid."""
+    if (not isinstance(name, str) or not name or name in {".", ".."} or
+            Path(name).name != name or PureWindowsPath(name).drive or
+            any(c in name for c in ("/", "\\", ":"))):
+        raise ContractError("Source artifact must be a safe registered basename")
+    path = directory / name
+    if path.resolve().parent != directory.resolve():
+        raise ContractError("Source artifact resolves outside its intended bundle")
+    return path
+
+
 def load_sources(root: Path, inventory: dict, cohort: dict):
     """Read only explicitly pinned source directories; report missing inputs."""
     if set(inventory["sources"]) != SOURCES:
@@ -220,32 +234,43 @@ def load_sources(root: Path, inventory: dict, cohort: dict):
             if relative.is_absolute() or ".." in relative.parts:
                 raise ContractError("Source paths must remain under configured storage root")
             directory = root / relative
-            file = directory / entry.get("table", "observations.parquet")
-            manifest_path = directory / "manifest.json"
+            if not directory.resolve().is_relative_to(root.resolve()):
+                raise ContractError("Source bundle resolves outside configured storage root")
+            file = bundle_artifact(directory, entry.get("table", "observations.parquet"))
+            manifest_path = bundle_artifact(directory, "manifest.json")
             if not file.exists() or not manifest_path.exists():
                 missing.append(dict(dataset=dataset, table=file.relative_to(root).as_posix(),
                                     manifest=manifest_path.relative_to(root).as_posix()))
                 continue
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest_bytes = manifest_path.read_bytes()
+            manifest = json.loads(manifest_bytes.decode("utf-8"))
             checksums = manifest.get("checksums", {})
             if dataset == "pipr":
                 checksums = {file.name: manifest["processed_parquet_sha256"]}
             if file.name not in checksums:
                 raise ContractError(f"Unregistered input artifact {file}")
+            consumed = {}
             for name, expected in checksums.items():
-                path = directory / name
-                if Path(name).name != name or checksum(path) != expected:
+                path = bundle_artifact(directory, name)
+                if name == file.name or (dataset == "umb" and name == "periods.parquet"):
+                    # Hash the same immutable byte buffer passed to the parser;
+                    # no second path resolution or unchecked read supplies data.
+                    consumed[name] = path.read_bytes()
+                    actual = hashlib.sha256(consumed[name]).hexdigest()
+                else:
+                    actual = checksum(path)
+                if actual != expected:
                     raise ContractError(f"Immutable bundle checksum mismatch: {directory}/{name}")
                 hashes[path.relative_to(root).as_posix()] = expected
-            hashes[manifest_path.relative_to(root).as_posix()] = checksum(manifest_path)
+            hashes[manifest_path.relative_to(root).as_posix()] = hashlib.sha256(manifest_bytes).hexdigest()
             # Date-map entries must carry an explicit evidence reference.
             if (entry.get("edition_publications") or entry.get("period_release_dates")) and not entry.get("publication_evidence"):
                 raise ContractError("Edition publication overrides require evidence reference")
             manifest = {**manifest, "edition_publications": entry.get("edition_publications", {}),
                         "period_release_dates": entry.get("period_release_dates", {})}
-            frame = pd.read_parquet(file)
+            frame = pd.read_parquet(io.BytesIO(consumed[file.name]))
             if dataset == "umb" and "periods.parquet" in checksums:
-                periods = pd.read_parquet(directory / "periods.parquet")
+                periods = pd.read_parquet(io.BytesIO(consumed["periods.parquet"]))
                 frame = frame.merge(periods[["period_code", "source_revision_released_raw", "source_annotations_json"]],
                                     on="period_code", how="left", validate="many_to_one", sort=False)
             obs, ed, bad = adapt(dataset, frame, relative.as_posix(), manifest, cohort)

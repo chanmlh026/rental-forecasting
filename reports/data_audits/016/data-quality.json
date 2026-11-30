@@ -5,6 +5,7 @@
     2,
     3
   ],
+  "build_id": "4d6e6283fa85e7c79cdc80376c699827a76546c97b621df9b87ce74dc1f0e354",
   "complete_all_source_dataset": true,
   "equivalent_native_representations": 9928,
   "feature_coverage": {
@@ -559,9 +560,10 @@
   "geography_methods": {
     "approved_code_alias": 918,
     "direct": 705187,
-    "predecessor_sum": 466
+    "predecessor_sum": 1783
   },
   "last_execution_month": "2026-11-01",
+  "latest_task_id": "016.1",
   "missing_inputs": [],
   "missingness_classifications": {
     "insufficient_compatible_history": 17645,
@@ -601,6 +603,8 @@
     "approximate": 1536447,
     "unresolved": 45738
   },
+  "reconstructed_candidates": 466,
+  "reconstructed_contributor_relationships": 1783,
   "rejected_observations": {
     "by_reason": {
       "area_reference_period_unresolved": 1801
@@ -671,6 +675,7 @@
     "total": 1801
   },
   "rows": 125244,
+  "schema_version": "modelling-v3",
   "selected_transformation_counts": {
     "approved_code_alias": 3354,
     "direct": 990463,

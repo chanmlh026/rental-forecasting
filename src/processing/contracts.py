@@ -5,9 +5,9 @@ import hashlib
 import json
 import math
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, datetime, timezone
 
-VERSION = "modelling-v2"
+VERSION = "modelling-v3"
 UNITS = {
     "current_rent_gbp": "GBP/month", "cpi_inflation": "%", "cpih_inflation": "%",
     "cpi_index": "index", "cpih_index": "index", "bank_rate": "%", "btl_rate": "%",
@@ -52,6 +52,29 @@ def checksum(path):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def cutoff_timestamp(value):
+    """Parse an evidenced instant; never assign a timezone to a naive value."""
+    if value is None or str(value) == "NaT":
+        return None
+    try:
+        instant = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if instant.utcoffset() is None:
+            raise ValueError("Timezone required")
+        return instant.astimezone(timezone.utc)
+    except (ValueError, TypeError) as exc:
+        raise ContractError("Cutoff timestamp must be timezone-aware ISO 8601") from exc
+
+
+def effective_cutoff_date(run):
+    """Date-grained effectivity at an actual UTC cutoff or earliest window bound.
+
+    Bank Rate retains its approved effective-date grain, not an invented
+    announcement instant or an artificial monthly lag.
+    """
+    instant = cutoff_timestamp(run.get("cutoff_at"))
+    return instant.date().isoformat() if instant else run["cutoff_lower"]
 
 
 def shift_month(day: date, months: int) -> date:

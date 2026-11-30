@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "review_status": "Focused independent re-review pending; this is implementation validation",
+  "build_id": "4d6e6283fa85e7c79cdc80376c699827a76546c97b621df9b87ce74dc1f0e354",
+  "previous_build_id": "dff84a7a02ef621e66ad5f45cde0e0c171033a305fa915842ae7064e66fdf6ef",
+  "rows": 125244,
+  "months": 142,
+  "candidates": 25,
+  "numeric_or_row_classification_changes": {},
+  "unchanged_files": [
+    "editions.parquet",
+    "equivalent_representations.parquet",
+    "modelling_rows.parquet",
+    "observations.parquet",
+    "rejected_observations.parquet",
+    "row_lineage.parquet",
+    "run_ledger.parquet",
+    "selection_inputs.parquet",
+    "value_selections.parquet"
+  ],
+  "changed_files": [
+    "geography_mappings.parquet",
+    "manifest.json",
+    "validation.json"
+  ],
+  "added_files": [
+    "reconstructed_candidates.parquet"
+  ],
+  "reconstructed_candidates": 466,
+  "native_contributor_relationships": 1783,
+  "native_contributors_checked": 1783,
+  "reconstructed_measures": {
+    "population": 40,
+    "net_additions": 98,
+    "dwelling_stock": 230,
+    "new_build_completions": 98
+  },
+  "corrected_unresolvable_geography_identifiers": 0,
+  "original_probes": {
+    "temporal": {
+      "expected_rate": 0.5,
+      "actual_rate": 0.5,
+      "pit_status": "exact",
+      "validation": "PASS",
+      "cutoff_at": "2015-05-20T12:00:00Z",
+      "future_fixture_effective_date": "2015-05-23"
+    },
+    "source_pinning": {
+      "status": "rejected_safely",
+      "error": "Source artifact must be a safe registered basename"
+    },
+    "old_build_geography_identifiers": 466,
+    "geography_note": "Original hardcoded old-build probe retained; corrected-build anti-join and explicit candidate/native relationships validated separately."
+  },
+  "active_inputs_unchanged": 52,
+  "nulls": {
+    "earnings_gbp": 7566,
+    "earnings_growth": 13245,
+    "rent_growth_12m": 10584,
+    "rent_growth_3m": 2646,
+    "unemployment_rate": 1725,
+    "future_rent_gbp": 12348
+  },
+  "classifications": {
+    "approximate": 1536447,
+    "unresolved": 45738
+  },
+  "reproducibility": {
+    "same_build_id": true,
+    "byte_identical_output_files": 13,
+    "unchanged_source_inputs": 52,
+    "prior_build_files_unchanged": 12,
+    "recovered_original_copy_pairs_unchanged": 23,
+    "executed_code_hashes_match": true,
+    "output_hashes": {
+      "editions.parquet": "91e490509d98b8fd5f97c9a4d0a18bab2a9d49331ac4aa3509a47915b20f1a3d",
+      "equivalent_representations.parquet": "dd7697367d8e26d61a96b4033a2806b74fe63de85a49d336a72dfd465788bd14",
+      "geography_mappings.parquet": "2bab169bf9ceebc3993b5775e5426ffd82572e26a6c39e2cd708e24823860454",
+      "manifest.json": "79391a69f896ef46c67f9285f448f80c9cea7e5602d8b4d48a470fbca0e30966",
+      "modelling_rows.parquet": "b7ab9269ce21701072e1cc8901f7f12943fb8abbcae9e6248c0112178b447087",
+      "observations.parquet": "35ebb9a74b0eeda69fdb6c27bc0f80ac0bae2399d50f456145d3953a190dee5c",
+      "reconstructed_candidates.parquet": "c9c1fcebaafaf945c80a126925b35ab599b96a1f0e6233ad596ce6c4a894201b",
+      "rejected_observations.parquet": "c789a5501a7ea298bb3f32717b65544ccea59a0bc58597fbaa766b467199d708",
+      "row_lineage.parquet": "672c54d129eb007cf7ca8265ca88d38c7b6fa8d933bbf360d5813cdbbaa3fc1f",
+      "run_ledger.parquet": "56d369c6a9a0985601faa67c31a1082f1e97536efae3345130e65dd65e7c5d0b",
+      "selection_inputs.parquet": "af9a84f17e5eed968356fa8f3b85d830c84b2d44e4d8e96f808c52ba87aa6458",
+      "validation.json": "950543002ec25e0dcaf497753a03b0795ddb06faf9354309b895fd35ebc8b2d9",
+      "value_selections.parquet": "abe84ff01279ebc30aa2ce5b0903474f57614a602ea6e625df12c9c8a8b3cd3b"
+    }
+  }
+}

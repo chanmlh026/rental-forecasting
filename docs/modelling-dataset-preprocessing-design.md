@@ -485,3 +485,36 @@ new annual period cannot enter before its evidenced release merely because a lat
 retrospective numerical edition exists. Unsupported periods retain uncertainty rather
 than invented release dates. Reusing one source value as a current level and a growth/
 ratio endpoint must reuse its selection/native references without duplicate input rows.
+
+
+### Task 016.1 integrity remediation contract
+
+Schema `modelling-v3` preserves the 25 numerical candidates and approved
+methodology. Bank Rate eligibility additionally enforces its date-grained
+effectivity at an evidenced actual UTC cutoff, or the conservative earliest
+interval bound for verified eligibility. Date-only announcement evidence must
+precede that boundary; no intraday release time is invented. Unresolved monthly
+retrospective proxies retain their existing approximate classification and the
+approved same-month T3 treatment. An explicit cutoff timestamp must be aware and
+within its declared UTC date bounds; exact validation independently checks
+effectivity.
+
+Configured source table paths must be registered basenames, resolving inside
+their intended bundle. Every consumed main/auxiliary source table is parsed from
+the same byte buffer whose checksum was verified. Immutable inputs are rechecked
+before publication as before.
+
+`observations` remains exclusively native. New `reconstructed_candidates` has
+`candidate_id`, explicit `record_kind=reconstructed`, source dataset/edition,
+measure/unit/period, target, method, value and expected contributor count, with
+availability/certification metadata. `geography_mappings` now has a unique
+`mapping_id`, native `observation_id`, nullable `candidate_id`, explicit record
+kind, measure/unit and contributor order. Native direct/alias mappings have no
+candidate ID; reconstructed mappings have one row per native contributor. Both
+FK paths, complete disjoint roster membership, source identities/contracts,
+arithmetic and agreement with selected native inputs are validated. Generated
+candidates are never presented as ingested observations. This repairs provenance
+and changes mapping-row counts; it does not alter approved additive arithmetic.
+
+See [Task 016.1](016.1-remediate-data-integrity-review-findings.md) and the preserved
+[Task 016.R findings](016.r-independent-data-integrity-review.md).
