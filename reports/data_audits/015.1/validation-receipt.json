@@ -1,0 +1,28 @@
+{
+  "task_id": "015.1",
+  "base_main": "586bc8fb807c2d6eceb71fb45c8ff5b65d521319",
+  "status": "PASS",
+  "checks": {
+    "documentation_only_scope": true,
+    "base_contains_merged_pr21": true,
+    "diff_check": true,
+    "verbatim_prompt_archive": true,
+    "csv_seven_columns_unique_text_ids": true,
+    "prior_task_timing_unchanged": true,
+    "all_22_issue_statuses_preserved": true,
+    "historical_journal_preserved": true,
+    "D1_D7_recorded_approved": true,
+    "all_candidate_formulas_retained": true,
+    "imputation_stage_refinement": true,
+    "production_rental_explicit_approval": true,
+    "precision_and_start": true,
+    "no_conflict_markers": true,
+    "changed_markdown_links_anchors": true,
+    "public_suitability_pattern_scan": true
+  },
+  "link_errors": [],
+  "prompt_sha256": "20049fe4b2612e2ee5c590e00b95068d238d0244d6339078ad3148aafb3c7bb0",
+  "manual_review": "Approved D1-D7 reconciled with active specification, canonical dictionary and issue dependencies. Earlier task archives/audit artifacts and source evidence unchanged; prior dated dictionary approvals preserved with explicit stage/precision supersession notes. No sensitive additions identified by pattern scan and manual review.",
+  "not_run": "Production tests, source-data revalidation and future V1-V17 preprocessing tests not run: documentation-only change, no code/data/configuration changes or dataset generation. No PIPR coverage reinvestigation.",
+  "limitations": "Historical publication/vintage/geography evidence gaps and implementation validation remain; final sample/feature/missingness decisions deferred to model development, production exceptions owner-decided. No new or resolved issue; all 22 statuses unchanged."
+}

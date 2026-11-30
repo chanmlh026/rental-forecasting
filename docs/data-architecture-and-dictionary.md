@@ -1,5 +1,13 @@
 # 004. Rental Forecasting Data Architecture & Data Dictionary
 
+**Current preprocessing authority (30 November 2026):**
+[Task 015.1 approved D1-D7](#task-0151-approved-preprocessing-decisions---30-november-2026)
+supersede earlier Task 015 proposals and refine the execution stage of
+Tasks 014.10/014.13. Initial preparation builds comprehensive candidate features,
+keeps precision and NULLs; ASHE/UMB averaging executes only in later model
+development. Dated prior decision records below remain historical evidence.
+
+
 **Status:** Living design and source assessment; current modelling-scope decisions
 updated through Task 014.10 on 22 November 2026. Sections 2 and 4-6 retain the proposed architecture and confirmed
 forecasting decisions; Section 3 records source evidence and its limits. The
@@ -461,21 +469,21 @@ open questions. Coverage means observations, not historical availability.
 | Local Authority | P0; pinned GSS code and authority name | 294 English LAs | April 2025 reference; rent observations Jan 2015-Sep 2026 | V; structural identifier, no encoding performed |
 | Bedroom Category | P0; integer 1, 2, or 3 | LA by bedroom | Jan 2015-Sep 2026 | V; structural category |
 | Current Rent | P0; average monthly private rent, GBP/month | LA by bedroom | Jan 2015-Sep 2026 | V; establish eligibility at each cutoff |
-| 3-month Rental Growth | P0; proposed `100 * (rent[t] / rent[t-3] - 1)`, percent | LA by bedroom | Endpoints structurally possible Apr 2015-Sep 2026 in audited vintage | D; definition proposed, same-vintage eligible observations required |
-| 12-month Rental Growth | P0; proposed `100 * (rent[t] / rent[t-12] - 1)`, percent | LA by bedroom | Endpoints structurally possible Jan 2016-Sep 2026 | D; no growth feature generated |
+| 3-month Rental Growth | P0; proposed `100 * (rent[t] / rent[t-3] - 1)`, percent | LA by bedroom | Endpoints structurally possible Apr 2015-Sep 2026 in audited vintage | D; candidate approved in Task 015.1 D6, same-vintage eligible observations required |
+| 12-month Rental Growth | P0; proposed `100 * (rent[t] / rent[t-12] - 1)`, percent | LA by bedroom | Endpoints structurally possible Jan 2016-Sep 2026 | D; candidate approved in Task 015.1 D6; no growth feature generated |
 | BoE Bank Rate | B1; official policy rate, percent | UK national | Inspected change-date page spans 20 Jan 1975-5 Nov 2026; earlier history not established | V; Task 014.10 approves latest publicly announced and effective cutoff rate, carried until change; no artificial monthly lag |
 | 2-year 75% LTV BTL Mortgage Rate (IUMZID4) | B2; quoted sterling mortgage rate, percent, not seasonally adjusted | UK national | Measured Jan 2012-Oct 2026, 178 consecutive months | V; historical release vintages remain P |
 | Median Earnings | E1; approved gross annual median employee-job earnings, Table 8.7a All D; GBP/year; all sexes and full-/part-time | LA residence | Verified in 37 advertised editions, 2002–2026; historical cohort varies | Task 009.2 ingestion implemented; all editions/source rows retained. Annual guide: adult-rate jobs held over a year; tax year ending 5 April. Two source-note conflicts flagged |
-| Earnings Growth | E1; proposed percentage change in consistent annual median earnings | LA residence | First usable pair unresolved; no continuous 2002-2026 LA panel assumed | D/P; annual pay definition approved in Task 009.1; growth unimplemented, geography and vintages must agree |
+| Earnings Growth | E1; proposed percentage change in consistent annual median earnings | LA residence | First usable pair unresolved; no continuous 2002-2026 LA panel assumed | D/P; annual pay definition approved in Task 009.1; growth candidate approved in Task 015.1 D6, unimplemented; geography and vintages must agree |
 | Unemployment Rate | U1; owner-approved UMB-first published model-based rate, ITEM 2 / MEASURES 20100; percent of economically active residents 16+ | LA residence; native source geography preserved | API: 87 rolling annual periods, Jan–Dec 2004 to Jul 2025–Jun 2026; separate M01 archive 1996/97–2003/04 verified | Production ingestion validated in Task 009.4; original geography and rolling-year semantics retained. Latest 292 exact cohort matches, 292 numeric rates/273 confidence margins; two code discrepancies |
 | Population Density | D1 MYE5; population per square kilometre, supplied area denominator | LA | Inspected workbook mid-2011-mid-2025 | Task 010: source ingestion validated offline; 292/294 on 2023 geography, 288 on 2021 geography; no density calculation or mapping |
-| Population Growth | D1 MYE4; proposed percentage change between comparable annual mid-year populations | LA | Population mid-2011-mid-2025; annual pairs possible from 2012 on matched codes | D; revised population vintage and boundary policy required |
+| Population Growth | D1 MYE4; proposed percentage change between comparable annual mid-year populations | LA | Population mid-2011-mid-2025; annual pairs possible from 2012 on matched codes | D; candidate approved in Task 015.1 D6; compatible population vintages/boundaries required |
 | Household Growth | H1/H2; historical proposal: change in number of households, not dwellings | LA | APS estimates 2020-2022; admin-based estimates 2021-2023; projections base 2022 through 2047 | **Excluded from Current Modelling Scope** (Task 013.1); consistent, timely observed annual 2015–2026 coverage for the required LA population not established. Estimate/projection concepts remain distinct; future reconsideration requires evidence and owner approval |
 | Net Internal Migration | D1 MYE3; internal inflow minus outflow, persons in year to mid-year | LA | Task 010: verified detailed editions cover years to mid-2012 through mid-2025 separately by vintage | Task 010 source-level history validated offline; no ratio/feature or model-input vintage selected |
 | Net International Migration | D1 MYE3; international inflow minus outflow, persons in year to mid-year | LA | Task 010: same verified detailed 2012-2025 history and native vintage/geography preservation as internal migration | Task 010 source-level inputs validated; complete historical vintages/PIT remain unresolved |
 | Student Population Share | S1; historical proposal: possible Census TS068 student count / compatible population denominator, percent | LA residence / term-time residence | 21 March 2021 snapshot verified; no annual panel established | **Excluded from Current Modelling Scope** (Task 013.1); annual LA panel for the modelling period not established. TS068 includes schoolchildren aged 5+, not a direct higher-education concentration measure; future reconsideration requires evidence and owner approval |
 | Average House Price / HPI | M1; UK HPI average price in GBP or index (retain series base) | LA, also regional/national | Publisher documents England/Wales transactions from Jan 1995; current inspected release describes Aug 2026 | P for exact 294-LA history; dataset/measure V |
-| 12-month House-price Growth | M1; published annual change or proposed same-vintage index ratio, percent | LA | Earliest usable LA year-on-year pair unmeasured; no complete history inferred from 1995 source start | D/P; do not mix property definitions or vintages |
+| 12-month House-price Growth | M1; published annual change or proposed same-vintage index ratio, percent | LA | Earliest usable LA year-on-year pair unmeasured; no complete history inferred from 1995 source start | D/P; growth candidate approved in Task 015.1 D6; do not mix property definitions or vintages |
 | Housing Completions | M2 Table 123 `New build`, dwellings completed in financial year | English LA district | Inspected sheets 2012-13 through 2024-25 | Task 011 source ingestion validated; annual net-supply component, distinct from quarterly housebuilding return |
 | Net Additional Dwellings | M2 Table 123; net stock flow, dwellings per financial year | English LA district | Inspected 2012-13 through 2024-25; modelling history begins in 2015 | Task 011.1 approved exclusive modelling flow source; Table 122 retained only for reconciliation/auditing; negative net additions preserved |
 | Planning Approvals | M3 PS2; granted major/minor residential application decisions, counts | Local planning authority (LPA) | Task 012 verified PS2 1979 Q2-2026 Q2; PS1 1996 Q2-2026 Q2 | **Excluded from initial modelling (Task 014.7)**; application activity is not homes permitted. Phase 1 ingestion retained unchanged for audit; no further LPA/LAD harmonisation for this excluded predictor |
@@ -656,13 +664,14 @@ auditing. See the [approved source policy](#task-0111-approved-mhclg-modelling-s
 
 The investigated denominator is **Table 125 all-dwelling stock**, including
 vacants, at 31 March. It is neither households, private rental stock, nor
-council-owned dwellings. These are construction proposals, not implemented
-features or final operating definitions.
+council-owned dwellings. Task 015.1 D6 now approves the two in-scope ratio constructions below with
+compatible beginning-of-financial-year stock. They remain unimplemented candidate
+features; final ML predictor selection is deferred.
 
 | Proposed standardised predictor | Numerator / compatible denominator | Evidence / outstanding decision |
 |---|---|---|
-| New-build completions per 1,000 existing dwellings | Table 123 `New build` in financial year Y/Y+1 / Table 125 unrounded all-dwelling stock at chosen 31 March, multiplied by 1,000 | Same publisher/dwelling concept support investigation. Consider start-year 31 March Y stock, subject to approval; do not silently pick end-year or mean stock. |
-| Net additional dwellings as a percentage of existing dwelling stock | Table 123 net additions in Y/Y+1 / same explicitly dated stock, multiplied by 100 | Includes conversions, change of use, other changes and demolitions. Census calibration/revisions mean simple stock difference need not equal reported flow. Negative net changes can be valid. |
+| New-build completions per 1,000 existing dwellings | Table 123 `New build` in financial year Y/Y+1 / Table 125 unrounded all-dwelling stock at chosen 31 March, multiplied by 1,000 | Same publisher/dwelling concept support investigation. Task 015.1 D6 approves beginning-year 31 March Y stock, not end-year or mean stock. |
+| Net additional dwellings as a percentage of existing dwelling stock | Table 123 net additions in Y/Y+1 / same beginning-year 31 March Y stock (Task 015.1 D6), multiplied by 100 | Includes conversions, change of use, other changes and demolitions. Census calibration/revisions mean simple stock difference need not equal reported flow. Negative net changes can be valid. |
 | Approved residential units per 1,000 existing dwellings | Actual units granted by compatible LA and period / matched all-dwelling stock, multiplied by 1,000 | **Deferred to a future development phase (Task 014.7); numerator remains unverified.** PS2 counts decisions, not units. Glenigan's England rolling-annual table cannot supply local units or be differenced into quarterly units. No source investigation or construction in the initial modelling phase. |
 
 The [planning technical notes](https://www.gov.uk/government/statistics/planning-applications-in-england-april-to-june-2026/planning-applications-in-england-april-to-june-2026-technical-notes)
@@ -777,9 +786,10 @@ Proposed target/audit grain, not an implemented schema:
   official monthly publication calendar, after required releases and successful
   ingestion/validation. Record the exact timezone-aware cutoff. Detailed operating
   timezone, exceptional scheduling and cutoff conventions remain unresolved.
-  Task 014.13 T7-B permits a delayed monthly source update to use its previous
-  published valid observation if essential validation passes; record delay/edition.
-  This permission does not require automatic cancellation solely for source delay.
+  Task 015.1 D2 refines T7-B: production delayed ONS rent must be reported to
+  the owner, who decides wait or explicitly authorises using the previous rental
+  observation. No automatic rental fallback. D3 requires reporting delayed or
+  unusually old predictors and owner proceed/wait decisions for exceptional delays.
 - Use only observations published and eligible at that cutoff. Preserve each
   series' actual observation month; do not shift target dates to match delayed inputs.
 - Keep GSS identifiers, native codes/names, source/geography vintages and provenance.
@@ -916,7 +926,11 @@ automatically the value a historical model could have observed.
 
 ### As-of feature selection - approved principles
 
-**Current authority:** [Task 014.13 owner decisions T1-T7](014.13-consolidate-temporal-alignment-and-ashe-decisions.md).
+**Current authority:** [Task 015.1 D1-D7](015.1-incorporate-approved-preprocessing-decisions.md)
+refine [Task 014.13 T1-T7](014.13-consolidate-temporal-alignment-and-ashe-decisions.md)
+by stage: initial preparation excludes non-additive ASHE/UMB missing-value
+estimation, production rental fallback requires explicit owner approval, and
+comprehensive candidate construction preserves original numerical precision.
 These are approved policies for future implementation; this task performs no
 preprocessing, feature engineering, training or production scheduling.
 
@@ -961,13 +975,15 @@ rules or newly verified historical calendars:
 | HPI house prices | 2 months |
 | BTL mortgage rate (IUMZID4) | 1 month |
 
-Monthly execution remains adaptive to relevant releases and successful essential
-validation. Under T7-B, a delayed expected monthly source update does not by
-itself cancel the forecast: proceed using the latest previously published valid
-observation only when essential data validation requirements are satisfied.
-Record the delayed update and actual source edition used. Detailed essential-input
-rules, acceptable staleness thresholds, timezone/cutoff conventions and exceptional
-scheduling remain future design decisions (ISS-014/015); no thresholds invented.
+Monthly historical reconstruction follows relevant scheduled releases and MPC
+announcements within execution month, using verified dates and flagging incomplete
+evidence. No exact historical timestamp or fixed day is invented. T7-B remains
+historical context; Task 015.1 D2/D3 governs production: report delayed ONS rent
+to the owner, who decides wait or explicitly authorises older rental observations.
+There is no automatic rental fallback. Report delayed/unusually old predictors
+and obtain owner proceed/wait decisions for exceptional delays. No arbitrary
+maximum ages or unapproved timezone/exceptional-date assumptions are introduced
+(ISS-014/015); record actual source editions and provenance.
 This delayed-source permission does not authorise target-label imputation or
 change Option B's target month.
 
@@ -1012,9 +1028,10 @@ an incompatible source or geography.
 **Nomis UMB (T7-A):** select the latest eligible quarterly update at each historical
 forecast cutoff using T2. Preserve its original overlapping annual reference
 period and approved published unemployment-rate definition; do not reinterpret it
-as a statistic measured over a single quarter. Retain same-quarter, same-region
-imputation for identified missing LA rates with cutoff-eligible donors only,
-without future information. Empty donor-pool fallback remains unresolved.
+as a statistic measured over a single quarter. Under Task 015.1 D4, initial
+preparation keeps missing rates NULL without regional imputation. The prior
+same-region, same-period mean remains a documented model-development candidate
+with cutoff-eligible donors only; an empty suitable pool retains NULL.
 
 **Interpretability decision:** predictor-age variables such as
 `feature_age_months` remain excluded. Publication dates, source availability,
@@ -1101,8 +1118,9 @@ completeness and implementation evidence remain distinct from approved methods.
    annual LA coverage, compatible definitions/geography and owner approval.
    Keep observed estimates distinct from projection scenarios and schoolchildren
    distinct from higher-education students; no annual student panel is established.
-4. **Supply standardisation:** approve start-year/end-year/other denominator
-   timing and treatment of revised/Census-adjusted inputs. Find an accessible,
+4. **Supply standardisation validation:** Task 015.1 D6 approves beginning-FY
+   stock denominators; validate compatible vintages and revised/Census-adjusted
+   inputs without reopening that choice. Find an accessible,
    licensed LA dwelling-units-granted measure only on future owner-authorised
    reconsideration: Task 014.7 defers that predictor and excludes application
    counts. No initial-phase source investigation or substitution is authorised.
@@ -1122,9 +1140,11 @@ completeness and implementation evidence remain distinct from approved methods.
    Small samples and published ranges must not become invented completeness statistics.
 7. **Remaining operating detail:** monthly adaptive execution and Option B
    are approved in Task 014.10. Task 014.13 now approves T1-T7 vintage/target
-   preferences and delayed monthly release carry-forward. Specific timezone/cutoff
-   conventions, essential-input/staleness rules, common-run completeness and
-   exceptional MPC/late-month scheduling remain future design. Canonical primary
+   preferences. Task 015.1 D1-D3 now governs evidenced in-month post-release
+   reconstruction, preserved construction rows and owner-approved production
+   exceptions; no automatic older-rent fallback. Specific operational timezone
+   and exceptional MPC/month-end evidence remain implementation limitations, not
+   unapproved D1-D7 policies. Canonical primary
    target vintage policy is approved; its evidence/application validation remains.
    No fixed fallback month or maximum age is approved.
 8. **Task 006.1 source limitation:** the original prompt is restored and linked
@@ -1326,6 +1346,12 @@ restriction was not extended to GOV.UK without evidence. No ONS requests occurre
 
 
 ### Task 011.1 approved MHCLG modelling source policy - 22 November 2026
+
+**Subsequent refinement, Task 015.1:** Table 123/Table 125 roles remain approved.
+2015 is supporting history; 2016 is the provisional modelling start. Initial
+preparation preserves fractional precision without rounding (D7), and D6 selects
+compatible beginning-of-financial-year stock for supply ratios. The original
+2015-start/whole-count instructions below are historical, superseded in those respects.
 
 The project owner approved **Table 123 as the exclusive modelling source for all
 housing supply flow variables**, including net additional dwellings, new-build
@@ -1592,6 +1618,13 @@ below. Planning authority geography remains a separate case with the Task
 
 ### Variable-specific transformations and missing values
 
+**Task 015.1 stage refinement:** The ASHE/UMB averaging methods below remain
+documented but their execution is deferred to model development; initial
+preparation retains missing medians/rates NULL. Valid additive counts and
+approved candidate growth/ratios are constructed during authorised preprocessing.
+Population aggregation requires valid non-overlapping geography, temporal and
+source contracts. D5 rejects incompatible Dorset observations without replacement.
+
 | Variable | Approved policy for future preprocessing | Required preservation/validation |
 |---|---|---|
 | ASHE earnings | Task 014.13 T5 supersedes the complete-input requirement: unweighted arithmetic mean of available numeric, geographically appropriate predecessor medians within the same 24 identified LA-years; one numeric median is used directly, none leaves missing | Flag partial estimates; retain expected/available counts, contributors, original medians/markers/CVs, geography, period and vintage; never claim an exact combined-area median |
@@ -1744,3 +1777,42 @@ arrangements, late-month conflicts, essential-input/staleness rules, empty UMB
 donor pools, edition correspondence and source-specific evidence validation.
 ISS-022 access restrictions remain unchanged. Historical Task 014.12 decision
 recommendations are not current requests to approve these settled choices.
+
+
+## Task 015.1 approved preprocessing decisions - 30 November 2026
+
+Authority: [verbatim owner instructions](015.1-incorporate-approved-preprocessing-decisions.md).
+The [current specification](modelling-dataset-preprocessing-design.md) translates
+these approved decisions into contracts and future acceptance evidence. No code,
+transformed data, acquisition or modelling is authorised by this documentation task.
+
+| Decision | Current approved requirement |
+|---|---|
+| D1 | Reconstruct monthly historical cutoffs after relevant scheduled releases/MPC within execution month, prefer verified dates, flag incomplete-evidence approximations, invent neither timestamps nor fixed forecast dates. Option B target remains execution month + 12 months. |
+| D2 | Retain every expected LA-bedroom-month row and missing predictors; perform only authorised valid additive reconstruction, otherwise NULL. Existing historical PIPR coverage is validated; no reinvestigation without new evidence. For delayed production ONS rent, report to owner, wait or obtain explicit authorisation for the previous observation; no automatic fallback. |
+| D3 | Historical latest eligible published observations with source dates/evidence/provenance. Production delays/unusually old predictors are reported; exceptional proceed/wait is the owner's decision. No arbitrary maximum-age thresholds. |
+| D4 | Missing UMB stays NULL in initial preparation. Regional averaging is deferred to model development; same-region/same-period candidate remains documented and empty suitable donor pools retain NULL. |
+| D5 | Accept only compatible authorised ASHE observations; reject known Dorset incompatibility, preserve unavailable earnings NULL, no replacement estimates during initial preparation. |
+| D6 | Comprehensive numerical measures plus agreed candidates: current rent and 3-/12-month growth; CPI/CPIH; Bank Rate/BTL; earnings/growth; UMB; HPI GBP price/index/growth; population/growth/density; net internal/international migration; dwelling stock, completions, net additions and both supply-to-stock ratios. Use compatible beginning-FY stock; retain underlying measures. 2015 supports features; provisional modelling start 2016 depends on actual eligibility/availability. No complete-case row exclusion; final predictors, remaining missing-value treatment and training-sample eligibility belong to model development. |
+| D7 | Preserve original numerical precision/fractions and valid negative net additions. No automatic preparation-stage rounding; any model-specific rounding is deferred until needed. |
+
+Tasks 014.10/014.13 retain their historical approvals and source evidence. Task
+015.1 refines **when** non-additive estimates execute: ASHE available-numeric
+predecessor means within the existing 24 LA-years and UMB regional means remain
+recorded methodologies, but execution is deferred to model development. Initial
+preparation performs valid complete compatible non-overlapping count aggregation;
+population counts can be combined only where source/temporal/geographical contracts
+support it. Otherwise NULL. Growth/ratio construction from valid eligible inputs
+is feature calculation, not missing-value imputation. Published source imputation
+flags remain provenance, distinct from newly performed project imputation.
+
+Supply ratios use Table 123 flows Y/Y+1 divided by compatible Table 125 stock
+at 31 March Y, the beginning of that financial year; both publication vintages
+must be eligible, even when the stock publication comes later. Table 122 remains
+audit-only. See the specification's formula/lineage contract for growth endpoints,
+units, zero/missing denominators and temporal/geographical validation.
+
+Planning application counts, household growth and student share remain excluded;
+new homes permitted remains Deferred. No predictor-age or automatic missingness
+features added. Unresolved evidence/implementation validation is retained in the
+issue register rather than misrepresented as pending D1-D7 approval.

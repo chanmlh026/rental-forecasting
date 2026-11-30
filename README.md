@@ -14,9 +14,13 @@ eligible input observations, not that target. Monthly execution follows the
 relevant official publication calendar and successful ingestion/validation.
 This policy is documented; preprocessing and modelling are not implemented.
 
-The current approved [temporal and ASHE methodology](docs/data-architecture-and-dictionary.md#task-01413-approved-temporal-alignment-and-ashe-decisions---22-november-2026)
-is recorded by Task 014.13. These policies await separately authorised
-preprocessing; ingestion retains original data and source vintages.
+The [temporal and ASHE methodology](docs/data-architecture-and-dictionary.md#task-01413-approved-temporal-alignment-and-ashe-decisions---22-november-2026)
+is recorded by Task 014.13, refined by the approved
+[Task 015.1 preprocessing decisions](docs/data-architecture-and-dictionary.md#task-0151-approved-preprocessing-decisions---30-november-2026).
+Initial preparation will build comprehensive candidate measures/growth/ratios,
+preserve precision and NULLs, and defer ASHE/UMB imputation and final predictor
+selection to model development. Production older-rental fallback needs explicit
+owner approval. These policies await separate implementation authorisation.
 
 ## Project layout
 
@@ -295,5 +299,6 @@ No Phase 2 mapping, preprocessing or model features are implemented.
 ## Phase 2 preprocessing design
 
 Task 015's [modelling dataset preprocessing design](docs/modelling-dataset-preprocessing-design.md)
-specifies proposed contracts and remaining owner decisions. It does not implement
-preprocessing or authorise model development.
+now incorporates Task 015.1 approved D1-D7 and distinguishes preprocessing, model
+development and production exceptions. It does not implement preprocessing or
+authorise model development.
