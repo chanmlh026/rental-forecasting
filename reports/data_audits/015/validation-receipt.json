@@ -1,0 +1,76 @@
+{
+  "task_id": "015",
+  "status": "PASS WITH CONDITIONS",
+  "base_main": "43f84a15ce558f37ba294c744305d8a3d81abed3",
+  "checks": {
+    "prompt_verbatim": true,
+    "prior_content_preserved:README.md": true,
+    "prior_content_preserved:docs/issue-register.md": true,
+    "prior_content_preserved:docs/development-journal/02-data-preparation.md": true,
+    "prior_content_preserved:docs/task-execution-log.csv": true,
+    "seven_column_csv_unique_text_ids": true,
+    "documentation_only_allowlist": true,
+    "all_22_issue_statuses_unchanged": true,
+    "design_and_readme_relative_links_anchors": true,
+    "seven_owner_decision_groups": true,
+    "sixteen_future_validation_requirements": true,
+    "no_conflict_markers": true,
+    "diff_check": true,
+    "git_connectivity": true,
+    "owner_resumption_archived": true,
+    "historical_timing_rows_preserved": true,
+    "changed_markdown_links_anchors": true,
+    "sensitive_pattern_scan_no_findings": true,
+    "manual_public_suitability_review": true
+  },
+  "link_errors": [],
+  "prompt_sha256": "60272a3fc58d49f91289dcb10b878c13528a12ba9b97ffc4f341e6f83ccd3efb",
+  "review": "Manual source-by-source review against dictionary Sections 4/6, Tasks 014.10/014.13, 014.12 evidence and implemented ingestion modules. Proposed defaults explicitly unapproved.",
+  "not_run": "Production tests, source-data reconciliation and future V1-V16 tests: documentation-only change; no preprocessing implementation or data generated. No claim of independent source validation.",
+  "conditions": "Seven owner decision groups D1-D7; separate implementation authorisation required. All existing issue statuses preserved.",
+  "git_connectivity_notes": "git fsck --connectivity-only passed; existing dangling objects retained.",
+  "repository_visibility_observed": "PUBLIC; intentional and explicitly owner-approved on resumption. No visibility change or historical-object access test.",
+  "task_status": "Completed",
+  "submission": {
+    "branch": "design/015-modelling-dataset",
+    "design_commit": "e92bfce2d00b66fd61d9dc996c2d87659c8747d7",
+    "branch_pushed": true,
+    "pr_created": true,
+    "reason": "Explicit owner approval superseded previous auto-review hold; public suitability checks passed.",
+    "pr_url": "https://github.com/chanmlh026/rental-forecasting/pull/21",
+    "state": "OPEN",
+    "draft": false,
+    "base": "main",
+    "verified_head": "16512a374112df7c5c864f0e67bc45ef4e62257b",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN",
+    "auto_merge": false,
+    "merged": false,
+    "checks_rollup": []
+  },
+  "timing": {
+    "start": "2026-11-30T20:06:59+00:00",
+    "end": "2026-11-30T20:18:15+00:00",
+    "duration_minutes": 7.8,
+    "session_seconds": [
+      385,
+      83
+    ],
+    "notes": "Two measured UTC clock-tool sessions, whole-second precision: 2026-11-30T20:06:59+00:00 to 2026-11-30T20:13:24+00:00 = 385 seconds; resumed 2026-11-30T20:16:52+00:00 to 2026-11-30T20:18:15+00:00 = 83 seconds. Total 468 seconds / 60 = 7.8 minutes; inter-session gap excluded. First stop was Blocked after public PR auto-review rejection; owner explicitly approved intentional Public visibility and submission on resumption. Pattern/manual public-suitability and documentation checks passed. PR21 verified OPEN, non-draft, MERGEABLE/CLEAN against main, no auto-merge, empty check rollup. Includes tool/network/review waits within intervals, not separately measured. Initial commentary and post-cutoff receipt/timing writes, final commit/push, verification and reporting excluded."
+  },
+  "public_suitability_review": {
+    "scope": "All added lines in complete proposed main-to-branch diff, including prior local receipt commit and resumption records; existing main content not newly disclosed by this diff.",
+    "pattern_findings": {
+      "private_key": 0,
+      "provider_token": 0,
+      "bearer_value": 0,
+      "assigned_secret": 0,
+      "email": 0,
+      "personal_machine_path": 0,
+      "credential_url": 0,
+      "jwt": 0
+    },
+    "manual_review": "Reviewed added design, task prompt/receipts, journal, issue notes, CSV timing row and JSON receipt. Contains project methodology, public institutional/geography names and GitHub repository/commit references; no credentials, secret values, private contact details, personal machine paths, individual-level source data or unrelated private material identified. Owner explicitly approved intentional Public visibility and submission.",
+    "limitations": "Pattern/manual review, not proof of historical repository sanitisation; no historical-object access or session-invalidation claim."
+  }
+}

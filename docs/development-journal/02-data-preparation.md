@@ -384,3 +384,53 @@ dependencies and measured timing remain in their existing shared records.
   superseded complete-input ASHE policy. Remaining operational/evidence work is
   recorded without invented decisions. Completed row sums two measured sessions
   and excludes the gap/final reporting cutoff; see shared CSV and task receipt.
+
+
+### 30 November 2026 - Task 015: modelling dataset preprocessing design
+
+- **Event/trigger:** Owner requested a production-ready design after merged PR #20,
+  with a focused PR and no preprocessing implementation or automatic merge.
+- **Initiated by:** Human. **Human actions:** Supplied dataset, temporal/geography,
+  missingness, validation and owner-decision requirements; retained T1-T7/Option B.
+- **AI actions (Codex):** Preserved unrelated dirty checkout in an isolated worktree;
+  fetched main `43f84a1`, verified PR #20 merged, reviewed ingestion contracts,
+  dictionary, Phase 2 decisions and issue dependencies. Specified 882 monthly
+  construction rows, shared audit lineage, native-period selection, separate labels,
+  approved arithmetic and future acceptance tests. No data acquisition or processing.
+- **Decision/outcome:** Design prepared with seven Proposed - Not Approved decision
+  groups: cutoff/exceptions, essential inputs, delayed-source staleness, empty UMB
+  donors, affected Dorset ASHE use, feature/sample eligibility and count rounding.
+  No new owner approval inferred. Existing Open/Deferred issues remain unchanged;
+  affected implementation waits for decisions and separate task authorisation.
+- **Evidence:** [Design](../modelling-dataset-preprocessing-design.md),
+  [verbatim prompt and execution receipt](../015-modelling-dataset-preprocessing-design.md),
+  [issue register](../issue-register.md), shared execution CSV. Documentation
+  validation and PR outcome are recorded in the task receipt; no source-data or
+  production test execution is implied by the future validation specification.
+
+
+- **Submission stop:** Design checks passed and branch was pushed at `e92bfce`.
+  GitHub connector automatic approval review then rejected non-draft PR creation
+  because design/governance would be disclosed in the currently PUBLIC repository;
+  explicit public-disclosure approval remains required. No PR or merge. Branch
+  documents were already uploaded before rejection; not represented as private.
+  Task 015 is Blocked, with measured cutoff/limitations in CSV and task receipt.
+  ISS-020 remains Open; current visibility observation added without inferring
+  who changed visibility or authorisation. No implementation began.
+
+
+- **30 November 2026 resumption:** Human explicitly confirmed owner-approved,
+  intentional Public visibility and instructed public suitability checks,
+  receipt push and PR submission without repeating design or merging. Codex
+  resumed the existing branch and archived the instruction verbatim; public
+  visibility no longer blocks submission. Existing ISS-020 historical exposure
+  evidence gaps remain distinct from the approved visibility decision.
+
+
+- **Resumed submission outcome:** Public-suitability pattern scan/manual review
+  and documentation checks passed. Pushed the prior local receipt and owner
+  clarification; created [PR #21](https://github.com/chanmlh026/rental-forecasting/pull/21)
+  against main, verified OPEN/non-draft/MERGEABLE with no auto-merge and no CI
+  checks in rollup. Task completed with seven unapproved implementation decision
+  groups retained. Shared CSV sums 385 + 83 measured seconds (7.8 minutes), gap
+  excluded; final receipt operations outside cutoff. No merge/implementation.
