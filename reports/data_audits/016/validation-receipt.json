@@ -1,7 +1,7 @@
 {
   "task_id": "016",
   "status": "PASS WITH CONDITIONS",
-  "task_status": "Remediation validation complete; submission and focused independent re-review pending",
+  "task_status": "Task016.1 Completed with documented historical-PIT and focused independent re-review conditions",
   "base_main": "4e5cdaca322716bb1580aa0eb00d84fa10bbb7dc",
   "previous_partial_build": {
     "commit": "fa68724a7785fe1916525bc6e35070b79703ec8c",
@@ -236,7 +236,9 @@
     "auto_merge": false,
     "checks_rollup": [],
     "review_evidence_commit": "caf3fe7",
-    "remediation_push_pending": true
+    "remediation_push_pending": false,
+    "remediation_commit": "f0f6802cc9d60bdcbe0cd93ece4e1b19ca2d6127",
+    "head_at_validation_cutoff": "f0f6802cc9d60bdcbe0cd93ece4e1b19ca2d6127"
   },
   "timing": {
     "first_start": "2026-11-30T21:07:41+00:00",
@@ -365,5 +367,14 @@
       "ISS-003": "Open: R3 auditability corrected; broader approved historical assumptions/limitations remain"
     },
     "independent_review_status": "Pending focused independent re-validation before owner merge decision"
+  },
+  "remediation_timing": {
+    "task_id": "016.1",
+    "start": "2026-11-30T22:56:14+00:00",
+    "end": "2026-11-30T23:23:07+00:00",
+    "seconds": 1613,
+    "duration_minutes": 26.883333333333333,
+    "status": "Completed",
+    "notes": "One continuous UTC clock-tool interval 2026-11-30T22:56:14+00:00 to 2026-11-30T23:23:07+00:00 = 1613 seconds / 60 = 26.883333 minutes, whole-second precision. Initial commentary before first clock excluded. Includes original review preservation, implementation, initial focused/full tests, strengthened final 415-test suite, trial/final/repeat full-source builds, native-source reconciliations, filesystem probes, docs/governance, code commit/push, TLS-backend retry and PR update/read-back. Tool/network/automatic-review waits included, not separately measured; no user-input wait. Final cut follows pushed f0f6802 verification and OPEN/MERGEABLE/CLEAN/no-auto-merge confirmation. All three corrections validated; PASS WITH CONDITIONS for historical PIT and focused independent re-review/owner merge decision. Final receipt/timing write, documentation-only receipt commit/push, last remote read-back and final reporting excluded. Source/data/methodology unchanged; no merge."
   }
 }
