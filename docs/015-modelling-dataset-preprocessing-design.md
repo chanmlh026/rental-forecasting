@@ -348,3 +348,46 @@ Return:
 - Actual task duration in minutes.
 
 Conclude with a recommended implementation sequence, but **do not begin implementation without separate authorisation**.
+
+## Execution receipt - 30 November 2026
+
+**PASS WITH CONDITIONS for the design; task Blocked at PR creation.**
+
+- Base: latest main `43f84a15ce558f37ba294c744305d8a3d81abed3`, merged PR #20.
+- Design: [specification](modelling-dataset-preprocessing-design.md); README,
+  Phase 2 journal and issue register updated; no production/config/data changes.
+- Architecture: immutable builds, 882 monthly skeleton rows, shared audit tables,
+  cutoff-aware source selection, separate target-label path, identical historical
+  and inference feature projection. V1-V16 specify future acceptance evidence.
+- Seven Proposed - Not Approved owner decision groups D1-D7; no settled T1-T7
+  policy reopened. Remaining affected implementation waits for approval and
+  separate authorisation. Dorset contradiction retained. ISS-020 evidence updated
+  because read-only GitHub verification reports PUBLIC, contrary to earlier
+  private-containment history; actor/date/authorisation of that change unknown.
+- Validation passed: verbatim attachment, preserved prior documentation/CSV rows
+  and all 22 issue statuses, seven-column unique-ID CSV, relative links/anchors,
+  documentation-only scope, conflict scan, git diff --check, Git connectivity.
+  Existing dangling Git objects retained. [Evidence](../reports/data_audits/015/validation-receipt.json).
+  Production/source-data tests and future preprocessing tests not run: this task
+  changes only documentation. No source acquisition, transformed data or models.
+- Branch: `design/015-modelling-dataset`; design commit `e92bfce2d00b66fd61d9dc996c2d87659c8747d7`
+  pushed to origin. Unrelated dirty outer checkout preserved. No PR link exists.
+- PR creation through the GitHub connector was rejected by automatic approval
+  review: a non-draft PR would disclose design/internal governance information
+  to the currently public repository, and review required explicit approval for
+  this public disclosure/destination. No retry/workaround, PR or merge. The
+  documentation branch had already been pushed before that rejection; this
+  receipt does not imply the documents remain private. Explicit owner approval
+  of public disclosure is required to finish PR submission.
+- Task 015: start 2026-11-30T20:06:59+00:00, stop 2026-11-30T20:13:24+00:00;
+  385 measured seconds / 60 = **6.416667 minutes**, status **Blocked**. UTC clock
+  tool, whole-second precision; one session, waits included/not separately
+  measured. Initial commentary and final receipt/timing write, commit/push,
+  verification and final response are outside the cutoff. See shared CSV.
+- Issue summary: ISS-003/004/005/009/011/012/013/014/015/016 reviewed and retained
+  Open with design dependencies; ISS-020 evidence updated/Open. ISS-022 remains
+  an acquisition checkpoint; ISS-010/017 Deferred. No new/resolved issue.
+- Recommended implementation sequence: owner decisions; adapters/contracts;
+  geography/arithmetic fixtures; temporal/vintage selector; approved transforms
+  and assembly/separate labels; reproducibility/leakage/parity checks; owner
+  review before scheduling/modelling. Do not begin implementation under this task.

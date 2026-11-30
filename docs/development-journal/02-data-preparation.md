@@ -407,3 +407,13 @@ dependencies and measured timing remain in their existing shared records.
   [issue register](../issue-register.md), shared execution CSV. Documentation
   validation and PR outcome are recorded in the task receipt; no source-data or
   production test execution is implied by the future validation specification.
+
+
+- **Submission stop:** Design checks passed and branch was pushed at `e92bfce`.
+  GitHub connector automatic approval review then rejected non-draft PR creation
+  because design/governance would be disclosed in the currently PUBLIC repository;
+  explicit public-disclosure approval remains required. No PR or merge. Branch
+  documents were already uploaded before rejection; not represented as private.
+  Task 015 is Blocked, with measured cutoff/limitations in CSV and task receipt.
+  ISS-020 remains Open; current visibility observation added without inferring
+  who changed visibility or authorisation. No implementation began.
