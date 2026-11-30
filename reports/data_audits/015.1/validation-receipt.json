@@ -1,0 +1,73 @@
+{
+  "task_id": "015.1",
+  "base_main": "586bc8fb807c2d6eceb71fb45c8ff5b65d521319",
+  "status": "PASS",
+  "checks": {
+    "documentation_only_scope": true,
+    "base_contains_merged_pr21": true,
+    "diff_check": true,
+    "verbatim_prompt_archive": true,
+    "csv_seven_columns_unique_text_ids": true,
+    "prior_task_timing_unchanged": true,
+    "all_22_issue_statuses_preserved": true,
+    "historical_journal_preserved": true,
+    "D1_D7_recorded_approved": true,
+    "all_candidate_formulas_retained": true,
+    "imputation_stage_refinement": true,
+    "production_rental_explicit_approval": true,
+    "precision_and_start": true,
+    "no_conflict_markers": true,
+    "changed_markdown_links_anchors": true,
+    "public_suitability_pattern_scan": true,
+    "git_connectivity": true
+  },
+  "link_errors": [],
+  "prompt_sha256": "20049fe4b2612e2ee5c590e00b95068d238d0244d6339078ad3148aafb3c7bb0",
+  "manual_review": "Approved D1-D7 reconciled with active specification, canonical dictionary and issue dependencies. Earlier task archives/audit artifacts and source evidence unchanged; prior dated dictionary approvals preserved with explicit stage/precision supersession notes. No sensitive additions identified by pattern scan and manual review.",
+  "not_run": "Production tests, source-data revalidation and future V1-V17 preprocessing tests not run: documentation-only change, no code/data/configuration changes or dataset generation. No PIPR coverage reinvestigation.",
+  "limitations": "Historical publication/vintage/geography evidence gaps and implementation validation remain; final sample/feature/missingness decisions deferred to model development, production exceptions owner-decided. No new or resolved issue; all 22 statuses unchanged.",
+  "task_status": "Completed",
+  "submission": {
+    "branch": "docs/015-1-approved-preprocessing",
+    "substantive_commit": "2ab79b99aaec3fa681f3fd895ea9a704943bc100",
+    "pr_url": "https://github.com/chanmlh026/rental-forecasting/pull/22",
+    "state": "OPEN",
+    "draft": false,
+    "base": "main",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN",
+    "merged": false,
+    "auto_merge": false,
+    "checks_rollup": []
+  },
+  "timing": {
+    "start": "2026-11-30T20:50:17+00:00",
+    "end": "2026-11-30T20:58:11+00:00",
+    "duration_minutes": 5.066667,
+    "session_seconds": [
+      258,
+      46
+    ],
+    "notes": "Two measured UTC clock-tool intervals, whole-second precision: original 2026-11-30T20:50:17+00:00 to 2026-11-30T20:54:35+00:00 = 258 seconds (4.3 minutes); owner correction resumed 2026-11-30T20:57:25+00:00 to 2026-11-30T20:58:11+00:00 = 46 seconds. Sum 304 seconds / 60 = 5.066667 minutes; inter-session gap excluded. Original cutoff followed PR22 creation/verification; correction cutoff follows percentage-formula/preservation checks before final receipt commit/push. In-session tool/network/review waits included, not separately measured. Initial commentary and post-cutoff receipt writes, commits/pushes, remote verification and reporting excluded. Production tests not run: documentation only."
+  },
+  "percentage_correction": {
+    "base_commit": "9f029dd2e4ed87577933b130699feeb2c9a912d9",
+    "checks": {
+      "completion_formula_percentage": true,
+      "dictionary_completion_percentage": true,
+      "net_additions_unchanged_specification": true,
+      "net_additions_unchanged_dictionary": true,
+      "all_other_specification_and_dictionary_content_unchanged": true,
+      "no_old_completion_units": true,
+      "unit_regression_example": true,
+      "csv_structure": true,
+      "diff_check": true,
+      "issue_register_unchanged": true,
+      "minor_documentation_only_scope": true
+    },
+    "regression_example": "50 annual completions / 10000 compatible beginning-FY dwellings * 100 = 0.5%; no source data processed.",
+    "scope": "Only completions formula/unit, its V17 expectation and canonical D6 percentage wording changed in technical docs; net additions and all other technical content unchanged.",
+    "production_tests": "Not run: minor documentation correction only.",
+    "status": "PASS"
+  }
+}

@@ -434,3 +434,47 @@ dependencies and measured timing remain in their existing shared records.
   checks in rollup. Task completed with seven unapproved implementation decision
   groups retained. Shared CSV sums 385 + 83 measured seconds (7.8 minutes), gap
   excluded; final receipt operations outside cutoff. No merge/implementation.
+
+
+### 30 November 2026 - Task 015.1: approved preprocessing stage decisions
+
+- **Event/trigger:** Owner supplied final D1-D7 after merged PR #21 and requested
+  documentation-only incorporation with a focused PR, no automatic merge.
+- **Initiated by:** Human. **Human actions:** Approved comprehensive candidate
+  construction, beginning-FY stock ratios, supporting 2015/provisional 2016 start,
+  preservation of all rows/NULLs and fractional precision. Deferred ASHE/UMB
+  averaging execution, final predictors, remaining missingness and sample
+  eligibility to model development. Required owner approval for older-rental
+  production fallback and exceptional predictor-delay proceed/wait decisions.
+- **AI actions (Codex):** Based isolated branch on main `586bc8f` containing merged
+  PR #21, archived prompt verbatim, updated the active specification, dictionary,
+  README and existing issue dependencies. Preserved earlier decisions/evidence as
+  historical records, explicitly reconciling Task 014.10/014.13 stage refinement
+  and superseding initial-preparation rounding from Task 011.1.
+- **Decision/outcome:** D1-D7 are approved policy, not pending proposals. Valid
+  authorised additive reconstruction differs from deferred non-additive missing
+  estimates; no new replacement for incompatible Dorset ASHE. Historical PIT and
+  source compatibility limitations remain. No code/data/model changes or new
+  source/PIPR coverage investigation. Issue statuses unchanged; none newly closed.
+- **Evidence:** [Task archive and receipt](../015.1-incorporate-approved-preprocessing-decisions.md),
+  [current specification](../modelling-dataset-preprocessing-design.md),
+  [canonical approvals](../data-architecture-and-dictionary.md#task-0151-approved-preprocessing-decisions---30-november-2026),
+  [issue register](../issue-register.md), shared execution CSV. Validation/submission
+  results and timing cutoff are recorded in the task receipt.
+
+
+- **Submission outcome:** Documentation/preservation/public-suitability checks
+  passed; [PR #22](https://github.com/chanmlh026/rental-forecasting/pull/22)
+  opened against main, verified non-draft/OPEN/MERGEABLE/CLEAN, no auto-merge,
+  empty CI rollup. No merge or implementation. Task Completed with measured
+  258-second interval (4.3 minutes); final receipt operations outside cutoff.
+  Earlier source evidence and issue statuses preserved; limitations retained.
+
+
+- **30 November 2026 owner correction:** Human clarified D6 expresses both
+  housing-supply ratios as percentages and requested correction in existing PR
+  #22 with no merge. Codex changed the completions rate to 100 times annual
+  completions / compatible beginning-FY stock in the specification/dictionary
+  and made V17's percentage-unit expectation explicit. Net additions and all
+  other approved decisions remain unchanged; targeted validation is recorded
+  in the same Task 015.1 receipt. No code/data changes.
