@@ -425,3 +425,12 @@ dependencies and measured timing remain in their existing shared records.
   resumed the existing branch and archived the instruction verbatim; public
   visibility no longer blocks submission. Existing ISS-020 historical exposure
   evidence gaps remain distinct from the approved visibility decision.
+
+
+- **Resumed submission outcome:** Public-suitability pattern scan/manual review
+  and documentation checks passed. Pushed the prior local receipt and owner
+  clarification; created [PR #21](https://github.com/chanmlh026/rental-forecasting/pull/21)
+  against main, verified OPEN/non-draft/MERGEABLE with no auto-merge and no CI
+  checks in rollup. Task completed with seven unapproved implementation decision
+  groups retained. Shared CSV sums 385 + 83 measured seconds (7.8 minutes), gap
+  excluded; final receipt operations outside cutoff. No merge/implementation.

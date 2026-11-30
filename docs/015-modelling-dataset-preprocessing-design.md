@@ -404,3 +404,36 @@ Before submitting, check that the proposed changes contain no credentials, secre
 Complete the outstanding validation and push the local receipt commit. Create a PR against `main` without repeating the completed design work.
 
 Do not merge automatically. Report the final PR status, commit and validation results.
+
+
+## Resumption and final submission receipt - 30 November 2026
+
+**PASS WITH CONDITIONS; Task 015 Completed.** The owner explicitly confirmed
+intentional approved Public visibility and authorised checks/push/PR creation.
+The prior submission blocker is superseded; no new implementation was performed.
+
+- Reviewed all proposed additions for public suitability: no credential values,
+  secrets, private contact details, personal machine paths, individual-level data
+  or unrelated private material identified by pattern scanning and manual review.
+  This is a review of this PR, not certification of historical repository erasure.
+- Revalidated documentation-only scope, verbatim original prompt and archived
+  resumption, preserved prior records/all 22 issue statuses, CSV structure and
+  unique IDs, all changed Markdown links/anchors, conflict markers and diff
+  whitespace. All passed; details in the existing validation receipt.
+- Pushed local receipt commit `8f80f48` and resumption commit
+  `16512a374112df7c5c864f0e67bc45ef4e62257b` on the same design branch.
+- Created [PR #21](https://github.com/chanmlh026/rental-forecasting/pull/21)
+  against `main`; verified OPEN, non-draft, MERGEABLE/CLEAN, unmerged, auto-merge
+  disabled. Check rollup is empty: no CI result is claimed. Final receipt commit
+  follows this verification. Production/data tests remain unrun because no code
+  or dataset changed. Seven proposed implementation decision groups remain.
+- Timing: first start 2026-11-30T20:06:59+00:00; latest stop
+  2026-11-30T20:18:15+00:00. Session 1 = 385 seconds; session 2
+  (20:16:52 to 20:18:15 UTC) = 83 seconds; total 468 / 60 = **7.8 minutes**.
+  UTC clock-tool whole-second precision; gap excluded, in-session waits included
+  and not separately measured. Final receipt/timing write, commit/push, final
+  verification and reporting excluded. Shared CSV now Completed.
+- No issue closed or new issue created. ISS-020 owner-visibility authorisation
+  clarified without claiming historical exposure remediation. No merge and no
+  preprocessing implementation. Recommended implementation sequence in the design
+  remains subject to separate owner authorisation.
