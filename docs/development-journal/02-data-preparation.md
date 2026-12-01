@@ -478,3 +478,146 @@ dependencies and measured timing remain in their existing shared records.
   and made V17's percentage-unit expectation explicit. Net additions and all
   other approved decisions remain unchanged; targeted validation is recorded
   in the same Task 015.1 receipt. No code/data changes.
+
+
+### 30 November 2026 - Task 016: integrated preprocessing implementation
+
+- **Event/trigger:** Owner authorised complete preprocessing implementation,
+  execution, automated validation and a single PR after merged PR #22, no merge.
+- **Initiated by:** Human. **Human actions:** Required all approved candidate
+  measures/growth/percentages, full monthly cohort, no fixed 2016 start, no
+  completeness-based row exclusion, no non-additive ASHE/UMB imputation and no
+  ML training/scheduler. Explicitly deferred final training start/eligibility.
+- **AI actions (Codex):** Created isolated worktree from merged main `4e5cdac`,
+  archived the prompt and reviewed native ingestion schemas/manifests. Implemented
+  offline adapters, approved geography/additive methods, temporal/vintage selection,
+  shared feature construction, immutable builds, lineage and quality reporting.
+  Ran repository tests and available-source builds; exact results, numerical
+  reconciliation and repeatability evidence are in the task audit/receipt.
+- **Decision/outcome:** Historical rows before 2016 are retained even with NULL
+  growth. Unverified schedules retain unresolved intervals and NULL timestamps;
+  later histories remain flagged proxies. Local UMB/population/housing processed
+  bundles are absent; adapters are fixture-tested, but a complete all-source
+  modelling dataset and real-data reconciliation of those sources are not claimed.
+  No source acquisition/modification, non-additive missing-value estimation,
+  training or independent external data-integrity review performed.
+- **Evidence:** [Prompt and execution receipt](../016-complete-modelling-dataset-preprocessing-pipeline.md),
+  [audit](../../reports/data_audits/016/README.md), [current specification](../modelling-dataset-preprocessing-design.md),
+  [issue register](../issue-register.md), shared execution CSV. Source/vintage and
+  missing-input limitations retained; no issue automatically resolved.
+
+
+- **Submission outcome:** [PR #23](https://github.com/chanmlh026/rental-forecasting/pull/23)
+  open/non-draft/MERGEABLE/CLEAN against main, no auto-merge, empty CI rollup;
+  no merge. Final available-input dataset has 125,244 rows/142 execution months
+  (February 2015-November 2026), 25 candidates (14 with values), 112,896 labels.
+  377 tests, 15 persisted source/arithmetic samples and a full repeated build
+  pass; 11 output files byte-identical and 29 input files unchanged. PASS WITH
+  CONDITIONS: three local bundles missing, historical PIT approximate, external
+  independent review outstanding. Task Completed with 31.616667 measured minutes;
+  final receipt operations excluded. No model-development authorisation inferred.
+
+
+- **30 November 2026 Task 016 continuation:** Human requested recovery of the three
+  previously ingested bundles and full-source validation on the same PR #23 branch.
+  Codex checked the migration record/storage roots and found all three in the sibling
+  clean checkout. Verified and copied 23 registered files/manifests unchanged; no
+  regeneration/download or source-content change. The previous search was limited
+  to the original checkout's root; that missing-input finding is now superseded.
+- **Actual-data validation findings:** Population detail2022 carries 2021/2023 geography
+  sheets; overlapping values were independently compared and found identical. Codex
+  retained both native records and added explicit equivalence resolutions, preserving
+  conflict/alias failures and separate geography metadata. Enforced known annual
+  period-release evidence even for retrospective proxies. An independent arithmetic
+  check exposed duplicate native stock references when a source was reused as a level
+  and denominator; numerical values were unaffected. Fixed idempotent provenance and
+  added a uniqueness gate/regression test. Full-source execution/reconciliation and
+  repeatability outcomes follow in the same Task 016 audit and receipt.
+
+
+- **Full-source validation outcome:** 381 tests passed. The full 125,244-row,
+  142-month panel has all 25 candidates with values and zero unavailable bundles.
+  A separate read-only source/Decimal audit passed 336 candidate/year examples,
+  3,896 additive selections (272 distinct input groups), all 83,496 housing
+  percentages (7,056 distinct input pairs), 9,928 equivalence checks and 61,740
+  known-release dependency checks. Full repeat produced 12 byte-identical files;
+  all 52 active inputs and 23 original/recovered files remain unchanged. UMB
+  per-period revision release metadata was retained without inventing original
+  publication dates; genuinely blank early release dates remain unknown.
+  Source coverage is complete; genuine NULLs and approximate historical PIT
+  limitations remain distinct. External independent review not performed.
+
+
+- **Continuation submission:** Updated the same PR #23 with full-source results
+  and recovery fixes at `aad4e1b`, OPEN/MERGEABLE/CLEAN, no merge/auto-merge.
+  Source-file availability blocker resolved; genuine NULLs and approximate PIT
+  limitations remain. Same Task 016 row now sums measured 1,897 + 2,930 seconds
+  (80.45 minutes), gap excluded; final receipt operations outside cutoff.
+  No independent external review or model-development authorisation inferred.
+
+
+### 30 November 2026 - Task 016.R review of PR #23
+
+- **Event/trigger; initiated by Human:** Owner requested a review-only assessment
+  of the latest PR #23 against main, including fresh native-source numerical
+  checks and failure scenarios. No implementation, dataset or method changes
+  and no merge authorised.
+- **Human actions:** Defined scope, independence requirements and severity/merge
+  assessment; retained final merge decision. No approval of findings or fixes
+  inferred.
+- **AI actions:** Codex examined approved T1-T7/D1-D7, actual code, manifests,
+  native observations and existing output; wrote fresh review checks without
+  production arithmetic imports; ran automated tests and synthetic failure
+  probes. Prior implementation reconciliations were not represented as fresh
+  independent review. This is an AI review, not external human sign-off.
+- **Outcome/status:** Current panel checks passed, but a future-effective Bank
+  Rate can be labelled exact at an earlier recorded cutoff (High); a table-path
+  checksum bypass and unresolvable generated geography IDs are Medium findings.
+  Recommendation FAIL / remediate before merge. ISS-023/024 added, ISS-003
+  auditability evidence updated; known historical PIT limitations remain
+  separate. No code/data fix or PR merge made; reviewed head 5a65779 unchanged.
+- **Evidence:** [Task 016.R prompt/report](../016.r-independent-data-integrity-review.md),
+  [fresh checks](../../reports/data_audits/016.r/review_checks.py),
+  [failure reproductions](../../reports/data_audits/016.r/failure_probes.py),
+  shared execution CSV.
+
+
+### 30 November 2026 - Task 016.1 remediation of Task 016.R
+
+- **Event/trigger; initiated by Human:** Owner authorised focused correction of
+  ISS-023, ISS-024 and ISS-003 R3 on the existing PR #23 branch, requiring original
+  review preservation, full-source rebuild/reconciliation, immutability and
+  reproducibility checks. No new PR, method change or automatic merge.
+- **Human actions:** Defined the corrections/regressions and retained the final
+  merge decision after focused independent re-validation. No later acceptance
+  or methodology decision is inferred.
+- **AI actions:** Codex committed the original Task 016.R report/probes/results
+  unchanged, implemented cutoff/effectivity certainty, verified-buffer source
+  reads and explicit reconstructed-candidate/native-contributor provenance.
+  Added adversarial regression tests and full-build comparison/native-source
+  checks. The final full suite passed 415 tests in 48.83 seconds; final full-source
+  build and numerical reconciliation passed, with unchanged historical numerical
+  values/classifications and 466 candidates / 1,783 contributor links. Original
+  failure functions return the correct Bank Rate or reject the unsafe path; the
+  corrected geography relationships resolve completely. The old hardcoded
+  geography probe still inspects the unchanged old build, explicitly retained.
+- **Decision and rationale:** Apply the approved existing methodology and repair
+  the three integrity defects; no artificial monthly Bank Rate lag, ASHE/UMB
+  imputation, source edits/substitution or model development. These are
+  implementation-agent checks, not independent review sign-off. ISS-023/024
+  remain In Progress pending focused re-review; broader ISS-003 stays Open.
+- **Outcome/status:** Numerical/source/provenance checks passed. Complete repeat
+  produced 13 byte-identical outputs; 52 active inputs, 23 recovered original/copy
+  pairs and 12 prior-build files are unchanged. Final submission/timing receipt
+  follows; owner focused re-review/merge pending.
+- **Evidence:** [Task 016.1 prompt/receipt](../016.1-remediate-data-integrity-review-findings.md),
+  [current audit](../../reports/data_audits/016/README.md),
+  [focused checks](../../reports/data_audits/016.1/remediation-checks.json),
+  [preserved review](../016.r-independent-data-integrity-review.md), shared CSV.
+
+- **Task 016.1 submission update:** Implementation `f0f6802` pushed and PR #23
+  updated OPEN/MERGEABLE/CLEAN, no automatic merge. Initial TLS-store push failure
+  recovered using Schannel with verification retained. PASS WITH CONDITIONS;
+  focused independent re-review/owner merge decision pending. Measured session
+  `2026-11-30T22:56:14+00:00` to `2026-11-30T23:23:07+00:00` = 1613 seconds / 60 =
+  26.883333 minutes; final receipt operations outside cutoff.

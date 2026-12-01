@@ -1,0 +1,316 @@
+{
+  "status": "PASS",
+  "source_location": "Sibling clean checkout, configured local ./data root",
+  "destination_location": "Original checkout, configured local ./data root",
+  "method": "Registered immutable processed bundle files copied without regeneration or edits",
+  "bundles": [
+    {
+      "dataset": "nomis_umb",
+      "path": "processed/nomis_umb/snapshot=2026-11-22-task009-4",
+      "identity": {
+        "contract_sha256": "0d35b4ac50120480b64a218d62b5639bbf3b399212db9897280fb55b7fbe868c",
+        "dataset": "nomis_umb",
+        "geography_reference_sha256": "120f51b8bfb9bed7f5fec4d20488263e3c62831f18b0a7e2937b5c2904edb70a",
+        "snapshot_id": "2026-11-22-task009-4",
+        "transformation_version": "nomis-umb-v1"
+      },
+      "file_hashes": {
+        "coverage.parquet": "86c17b5f69e2071bdb522546d0657ddf37b04696cb36882e99c542120347a9d6",
+        "geography_audit.parquet": "2f4f5f69476e905cdec9ce6d8b76c6bbaa2e9bf2f756d07d802a271d2f59ff5c",
+        "metadata.parquet": "d664024e3620f30a6dc15a53d4a09ff949dfc7877acaf932f35e83a6c12eaa95",
+        "observations.parquet": "048c711829d8c0964b2d46eae45ad196224781643acb55336983bcb5651c9d19",
+        "periods.parquet": "fa7e3d8e54285afaa89d8bd1e3d2bcf8435ef4ada8b696c30d8313444ab70f4f",
+        "rates.parquet": "ebe2d287101348c0cc07a1e30f0d8601dda314a306a46575192f9583e4a85ccc",
+        "revisions.parquet": "5aa6019c425c5695e53038a9af9b1c6335ebddf1e7538f2755b0c630e5a93b3e",
+        "manifest.json": "59f9e6c88c0ec8ae7eb5678b044bec20e5b0d6a4ccb8e745527ce1ed98189e5f"
+      },
+      "files": 8,
+      "original_and_restored_bytes_identical": true,
+      "native_contract_profile": {
+        "native_rows": 51504,
+        "measures": [
+          {
+            "measure": "20100",
+            "rows": 25752,
+            "numeric": 24988
+          },
+          {
+            "measure": "20701",
+            "rows": 25752,
+            "numeric": 23940
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "ons_population",
+      "path": "processed/ons_population/snapshot=2026-11-22-task010",
+      "identity": {
+        "dataset": "ons_population",
+        "geography_reference_sha256": "120f51b8bfb9bed7f5fec4d20488263e3c62831f18b0a7e2937b5c2904edb70a",
+        "inventory_sha256": "8798cdedc0cfbd2927e53fb34401f592ab92f6a79fc169aa5c3cdd1d7b26bb87",
+        "snapshot_id": "2026-11-22-task010",
+        "transformation_version": "ons-population-v1"
+      },
+      "file_hashes": {
+        "coverage.parquet": "f3619f4f590e20940b4a6309a6f22e9cdf26822102cd90f134269b05523ae9b8",
+        "documents.parquet": "b069e3f9c0ca0abece5c8ddadfac2562539e34e4bb62b79c750eabe217a7e0b8",
+        "geography_audit.parquet": "707b79102cd0f894e05c4fc1708747164ce931b258495f77250fe767be103ab5",
+        "notes.parquet": "ec344fd48f96ea19ba16e5677e9088c9d11da0f25dcebdc9a66dc8dddb3cc167",
+        "observations.parquet": "572a3a0bc870dc205ca44e45e7d14e1a32693d625e99e4891231a3031f0200d7",
+        "schema.parquet": "af012a67908ceb0bede5fb21011ddabca058fe5cd4056a8b54633aa3fb09f221",
+        "manifest.json": "d4335c2db0fc27d96eed07af0372681d0ba648c8de9b9503224e5f2d8b812277"
+      },
+      "files": 7,
+      "original_and_restored_bytes_identical": true,
+      "native_contract_profile": {
+        "native_rows": 198505,
+        "measures": [
+          {
+            "measure": "internal_inflow",
+            "rows": 21342,
+            "numeric": 21304
+          },
+          {
+            "measure": "internal_net",
+            "rows": 21342,
+            "numeric": 21342
+          },
+          {
+            "measure": "internal_outflow",
+            "rows": 21342,
+            "numeric": 21304
+          },
+          {
+            "measure": "international_inflow",
+            "rows": 21342,
+            "numeric": 21342
+          },
+          {
+            "measure": "international_net",
+            "rows": 21342,
+            "numeric": 21342
+          },
+          {
+            "measure": "international_outflow",
+            "rows": 21342,
+            "numeric": 21342
+          },
+          {
+            "measure": "land_area",
+            "rows": 1801,
+            "numeric": 1801
+          },
+          {
+            "measure": "population",
+            "rows": 44898,
+            "numeric": 44898
+          },
+          {
+            "measure": "published_density",
+            "rows": 23754,
+            "numeric": 23754
+          }
+        ],
+        "native_units": [
+          "persons",
+          "persons_per_square_kilometre",
+          "square_kilometres"
+        ],
+        "edition_ids": [
+          "detail2022",
+          "detail2023",
+          "detail2024",
+          "detail2025",
+          "summary2022_2021",
+          "summary2022_2023",
+          "summary2023",
+          "summary2024",
+          "summary2025"
+        ]
+      }
+    },
+    {
+      "dataset": "mhclg_housing",
+      "path": "processed/mhclg_housing/snapshot=2026-11-22-task011",
+      "identity": {
+        "dataset": "mhclg_housing",
+        "geography_reference_sha256": "120f51b8bfb9bed7f5fec4d20488263e3c62831f18b0a7e2937b5c2904edb70a",
+        "inventory_sha256": "2762df53b4d21e178df66b71657f4a02170d5e572209359ad7344229077e3fec",
+        "snapshot_id": "2026-11-22-task011",
+        "transformation_version": "mhclg-housing-v1"
+      },
+      "file_hashes": {
+        "coverage.parquet": "169665d810b4c2a1b30adaf5334114d5596415e6f4c620f946a83e617959120d",
+        "documents.parquet": "ed146e60f1b70e1ff2795cf33543c22ccaf97c1177095105b0453b344238e21d",
+        "geography_audit.parquet": "cb9b2c913b138aac69cd8cea4bf35e2743cfd07cab54e70c55367102ddde7885",
+        "notes.parquet": "239f616973d7aec2c43ae0ba4ddd20764c3fd84525f021adb331025b51e0d258",
+        "observations.parquet": "32cfbd05d630dfafcaff909e1275a65aeccf4951c5d7dab86f8c51f1d81c3371",
+        "schema.parquet": "62319ea29c3519bd4c151540ecb786052313ae54e0312e66f77fa254fe7767cb",
+        "styles.parquet": "1084e40517220e354c9eb3fa4c0d728892a8e7164d77c61c20322f11bfb0e65c",
+        "manifest.json": "9188c67a393f54b75aee39b963d77bcdfa477bd024beb5eb413508d11430788c"
+      },
+      "files": 8,
+      "original_and_restored_bytes_identical": true,
+      "native_contract_profile": {
+        "native_rows": 102000,
+        "measures": [
+          {
+            "measure": "census_2021_adjustment",
+            "rows": 3252,
+            "numeric": 3252
+          },
+          {
+            "measure": "demolitions",
+            "rows": 4596,
+            "numeric": 4596
+          },
+          {
+            "measure": "dwelling_stock_rounded",
+            "rows": 10675,
+            "numeric": 9470
+          },
+          {
+            "measure": "dwelling_stock_unrounded",
+            "rows": 10675,
+            "numeric": 9470
+          },
+          {
+            "measure": "net_additional_dwellings",
+            "rows": 14700,
+            "numeric": 13476
+          },
+          {
+            "measure": "net_change_of_use",
+            "rows": 4596,
+            "numeric": 4596
+          },
+          {
+            "measure": "net_conversions",
+            "rows": 4596,
+            "numeric": 4596
+          },
+          {
+            "measure": "net_other_gains_and_losses",
+            "rows": 4596,
+            "numeric": 4596
+          },
+          {
+            "measure": "new_build_completions",
+            "rows": 4596,
+            "numeric": 4596
+          },
+          {
+            "measure": "of_which_under_pdr_agricultural_to_residential",
+            "rows": 3504,
+            "numeric": 3504
+          },
+          {
+            "measure": "of_which_under_pdr_any_other_to_residential",
+            "rows": 3504,
+            "numeric": 3504
+          },
+          {
+            "measure": "of_which_under_pdr_building_upwards_to_create_dwelling_houses_on_commercial_or_mixed_use_buildings_in_a_terrace",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_building_upwards_to_create_dwelling_houses_on_detached_blocks_of_flats",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_building_upwards_to_create_dwelling_houses_on_detached_commercial_or_mixed_use_buildings",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_building_upwards_to_create_dwelling_houses_on_detached_dwelling_houses",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_building_upwards_to_create_dwelling_houses_on_dwelling_houses_in_a_terrace",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_commercial_business_and_service_to_residential",
+            "rows": 1000,
+            "numeric": 1000
+          },
+          {
+            "measure": "of_which_under_pdr_demolition_of_buildings_and_construction_of_dwelling_houses",
+            "rows": 1694,
+            "numeric": 1694
+          },
+          {
+            "measure": "of_which_under_pdr_demolitions",
+            "rows": 1000,
+            "numeric": 1000
+          },
+          {
+            "measure": "of_which_under_pdr_light_industrial_use_to_residential",
+            "rows": 2776,
+            "numeric": 2776
+          },
+          {
+            "measure": "of_which_under_pdr_office_to_residential",
+            "rows": 3504,
+            "numeric": 3504
+          },
+          {
+            "measure": "of_which_under_pdr_storage_to_residential",
+            "rows": 3176,
+            "numeric": 3176
+          },
+          {
+            "measure": "of_which_under_pdr_total",
+            "rows": 694,
+            "numeric": 694
+          },
+          {
+            "measure": "of_which_under_pdr_total_new_build",
+            "rows": 1000,
+            "numeric": 1000
+          },
+          {
+            "measure": "of_which_under_pdr_total_to_residential",
+            "rows": 3504,
+            "numeric": 3504
+          },
+          {
+            "measure": "of_which_under_pdr_unspecified",
+            "rows": 694,
+            "numeric": 694
+          },
+          {
+            "measure": "of_which_under_pdr_unspecified_new_build",
+            "rows": 1000,
+            "numeric": 1000
+          },
+          {
+            "measure": "of_which_under_pdr_unspecified_source_label",
+            "rows": 694,
+            "numeric": 694
+          },
+          {
+            "measure": "of_which_under_pdr_unspecified_to_residential",
+            "rows": 3504,
+            "numeric": 3504
+          }
+        ],
+        "native_units": [
+          "dwellings"
+        ],
+        "edition_ids": [
+          "table122",
+          "table123",
+          "table125"
+        ]
+      }
+    }
+  ],
+  "original_and_restored_files_unchanged_after_full_rebuild": true
+}

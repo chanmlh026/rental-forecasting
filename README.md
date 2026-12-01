@@ -12,15 +12,17 @@ The approved methodology is consolidated in the
 The execution month fixes the target month; publication delays change the latest
 eligible input observations, not that target. Monthly execution follows the
 relevant official publication calendar and successful ingestion/validation.
-This policy is documented; preprocessing and modelling are not implemented.
+Task 016 implements offline preprocessing; model development and production
+scheduling remain unimplemented.
 
 The [temporal and ASHE methodology](docs/data-architecture-and-dictionary.md#task-01413-approved-temporal-alignment-and-ashe-decisions---22-november-2026)
 is recorded by Task 014.13, refined by the approved
 [Task 015.1 preprocessing decisions](docs/data-architecture-and-dictionary.md#task-0151-approved-preprocessing-decisions---30-november-2026).
-Initial preparation will build comprehensive candidate measures/growth/ratios,
+Initial preparation builds comprehensive candidate measures/growth/ratios,
 preserve precision and NULLs, and defer ASHE/UMB imputation and final predictor
 selection to model development. Production older-rental fallback needs explicit
-owner approval. These policies await separate implementation authorisation.
+owner approval. Task 016 authorises the preprocessing implementation below;
+model development still requires separate review and authorisation.
 
 ## Project layout
 
@@ -300,5 +302,73 @@ No Phase 2 mapping, preprocessing or model features are implemented.
 
 Task 015's [modelling dataset preprocessing design](docs/modelling-dataset-preprocessing-design.md)
 now incorporates Task 015.1 approved D1-D7 and distinguishes preprocessing, model
-development and production exceptions. It does not implement preprocessing or
-authorise model development.
+development and production exceptions. Task 016 implements the pipeline below;
+model development remains separately authorised.
+
+
+## Modelling dataset preprocessing (Task 016)
+
+Run from the repository root with the project uv environment:
+
+```powershell
+uv run python -m pipelines.preprocess
+```
+
+`configs/storage.toml` selects the storage root. The explicit source inventory
+`configs/preprocessing_sources.json` pins ingested directories and source-specific
+Parquet names. Update that non-secret inventory to the approved retained snapshot
+IDs in your environment; no downloading occurs. `--inputs FILE` selects another
+inventory; `--config FILE` reuses the storage contract. A missing pinned table or
+manifest is reported with its exact relative path and all associated features
+remain NULL. `--require-complete` instead fails before publication. Do not describe
+a partial-input execution as the complete all-source modelling dataset.
+
+Default history has no fixed 2016 start: it retains execution months after the
+earliest PIPR observation period through the latest evidenced approved source-edition month, preserving
+NULL features and earlier supporting observations. The earliest candidate month
+is only approximate when original releases cannot be verified. Optional `--start
+YYYY-MM` / `--end YYYY-MM` constrain an explicitly requested operational window;
+they are not model-training filters. Final training eligibility is deferred.
+
+Outputs under `data/processed/modelling/build={content_hash}/` include
+`modelling_rows.parquet`, `run_ledger`, native `observations`, `editions`,
+`geography_mappings`, `value_selections`, `selection_inputs`, `row_lineage`, rejected
+observations, `manifest.json` and `validation.json`. Each month has 882 LA-bedroom
+rows, Option B targets and all candidate measures/growth/percentages. Fractional
+and negative valid housing counts are retained. No ASHE/UMB missing-value estimates,
+ML fitting or final feature selection are performed. Output and source snapshots
+are verified by checksum; conflicting outputs are never replaced.
+
+Historical runs without verified release/MPC schedules preserve unresolved month
+windows and NULL execution timestamps; later numerical editions remain flagged
+retrospective approximations, not exact information known at invented dates.
+Explicit ledger JSON via `--ledger FILE` maps `YYYY-MM` to date-only
+`cutoff_lower`, `cutoff_upper_exclusive`, `schedule_verified`, `evidence_refs` and
+optional `relevant_release_dates` (including MPC). The interval must stay within
+the execution month. Date-only input publication must precede a verified lower
+bound. `--mode production` requires that ledger and `rental_release_status`
+(`on_time`/`delayed`); delayed older-rent use needs `older_rent_authorisation`, and
+`exceptional_predictor_delay` needs `proceed_authorisation`. These are explicit
+owner evidence references, not a production scheduler or automatic fallback.
+
+Run automated integrity tests with `uv run pytest`. Audit `validation.json` for
+source missingness, per-feature first/last non-null execution dates, yearly
+missingness, temporal/vintage/geography classes and target coverage. Approval of
+model development requires a separate review of actual data and limitations.
+
+
+Task 016 continuation recovered the previously ingested UMB, population/migration
+and MHCLG housing processed snapshots from the sibling clean checkout. Registered
+files and manifests were copied byte-identically into the canonical project data
+root; no ingestion or download was repeated. A code worktree must point `--config`
+at that shared data root; its own empty `./data` is a different storage location.
+[Recovery evidence](reports/data_audits/016/source-recovery.json) records bundle
+identities/checksums. Use `--require-complete` for the full-source build.
+
+The adapter preserves both native population geography sheets where present.
+Equivalent same-edition/same-code values are resolved to one native locator with
+an explicit `equivalent_representations.parquet` audit; unequal values or alias
+coexistence still fail. Native geography vintage remains metadata rather than
+being conflated with the population measure definition. Known annual observation
+release dates in the inventory constrain even retrospective proxies; they do not
+replace actual numerical-edition dates or invent dates for unsupported periods.

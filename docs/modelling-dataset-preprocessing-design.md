@@ -1,7 +1,7 @@
 # Modelling dataset preprocessing specification
 
 Task 015 design, updated by owner-approved Task 015.1, 30 November 2026.
-**Documentation only; preprocessing implementation is not authorised.**
+**Task 016 authorises implementation of this specification.** No ML training or production scheduler is authorised.
 Baseline: `586bc8fb807c2d6eceb71fb45c8ff5b65d521319`, main including merged PR #21.
 Requirements: [Task 015](015-modelling-dataset-preprocessing-design.md) and
 [Task 015.1 approved decisions](015.1-incorporate-approved-preprocessing-decisions.md).
@@ -13,8 +13,11 @@ Authority: [dictionary](data-architecture-and-dictionary.md#task-0151-approved-p
 ## 1. Boundary and existing interfaces
 
 The initial dataset covers the pinned 294 English LAs and bedrooms 1/2/3, using
-2015 supporting observations and a **provisional 2016 start for modelling
-observations**, through 2026 where information exists. Publication
+all earlier supporting source observations needed for eligible features.
+**Task 016 supersedes the provisional 2016 modelling start: there is no fixed
+start date.** Retain the maximum supportable execution-month history, including
+rows with NULL growth features; final training eligibility is model-development
+work. Publication
 eligibility, label maturity and coverage are separate from that requested window.
 City of London and Isles of Scilly remain excluded. Do not extend the window
 automatically or infer availability from a source's long retrospective history.
@@ -27,8 +30,9 @@ retain native observations, metadata and source flags through `publish_tables`.
 Adapters must inspect each pinned manifest/schema rather than glob every snapshot
 and concatenate. `source_io.storage_root` already reads `configs/storage.toml`;
 its implemented backend is local. No new cloud adapter is required here.
-`processing`, `features` and `pipelines` are currently package placeholders;
-all stages described below are proposed functionality, not existing APIs.
+At the Task 015 baseline, `processing`, `features` and `pipelines` were package
+placeholders. Task 016 implements the pipeline under those packages; the execution
+guide distinguishes verified behavior from retained evidence limitations.
 
 Use existing pandas/pyarrow and JSON/TOML, with no new dependencies or service.
 Keep production transformations in `src/processing/`, feature projection in
@@ -39,7 +43,7 @@ scaling, training-sample eligibility and splits belong to model development.
 
 ## 2. Dataset contracts
 
-Proposed storage: `data/processed/modelling/build={build_id}/`, ignored by Git.
+Implemented storage: `data/processed/modelling/build={build_id}/`, ignored by Git.
 One immutable build contains Parquet tables, a JSON manifest and validation report.
 `build_id` identifies the pinned input/config/code/schema combination; reruns must
 verify existing content, never overwrite a conflicting build. Operational receipt
@@ -171,9 +175,10 @@ carry-forward values or automatic row exclusion. Store endpoint selection IDs,
 raw measures, formula version, units, periods and availability in lineage. These
 calculations are candidate-feature construction, not missing-value imputation.
 
-2015 observations support lags/growth; **2016 is the provisional modelling start**,
-subject to actual feature availability/temporal eligibility, not guaranteed complete
-features in January 2016. Preserve every expected row for requested months even
+Task 016 retains all supportable earlier execution months and sufficient supporting
+observations, without a fixed 2016 start or a common non-null-feature start.
+Earliest source periods differ from earliest supportable execution months;
+unverified retrospective histories are explicitly approximate, never backdated. Preserve every expected row for requested months even
 when derived candidates remain NULL. Model development decides training eligibility,
 remaining missingness treatment and final predictors. Household growth, student
 share and residential planning counts remain excluded; new homes permitted deferred.
@@ -323,7 +328,7 @@ investigation absent new evidence. Routine structural checks are still required.
 one missing predictor; no new fill, winsorisation, missingness features or
 numerical quality thresholds are introduced. Never carry forward target labels.
 
-## 7. Proposed execution stages
+## 7. Execution stages (implemented in Task 016)
 
 ```mermaid
 flowchart LR
@@ -399,7 +404,7 @@ half-away-from-zero rounding is approved by the earlier proposal.
 | D3 | Historical latest eligible published observations with dates/evidence/provenance | Report production delays/unusually old predictors; owner decides exceptional proceed/wait; no arbitrary maximum age |
 | D4 | Initial missing unemployment stays NULL; imputation deferred to model development | Same-region/same-period mean retained as candidate methodology; empty eligible pool stays NULL |
 | D5 | Only compatible authorised Dorset ASHE observations; reject known incompatible candidates and preserve unavailable earnings NULL | No replacement estimates in initial preparation |
-| D6 | Comprehensive underlying measures plus agreed growth/ratios, beginning-FY stock denominator; supporting 2015 and provisional 2016 modelling start | Final predictors, remaining missingness treatment and training-sample eligibility deferred to model development; exclusions unchanged |
+| D6 | Comprehensive underlying measures plus agreed growth/ratios, beginning-FY stock denominator; maximum supportable history without a fixed start (Task 016 supersedes provisional 2016) | Final predictors, remaining missingness treatment and training-sample eligibility deferred to model development; exclusions unchanged |
 | D7 | Preserve original numerical precision including fractions and valid negative net additions | Supersedes initial-preparation rounding requirement; model-specific rounding deferred until needed |
 
 Stage boundaries: ingestion retains immutable source values. Preprocessing performs
@@ -428,4 +433,88 @@ ledger; validate geography/additive reconstruction; implement vintage-safe candi
 formulas and full row assembly with separate labels; prove leakage, preservation,
 precision and historical/production schema parity. Then model development chooses
 predictors, missing-value treatment and eligible training samples; production
-execution reports exceptions for owner action. **Do not implement under Task 015.1.**
+execution reports exceptions for owner action. Task 016 separately authorises implementation; model development still requires owner review.
+
+
+## Task 016 implementation and historical-coverage clarification
+
+Latest authority: [Task 016](016-complete-modelling-dataset-preprocessing-pipeline.md).
+Ingestion remains immutable. The implementation uses explicit source inventory
+`configs/preprocessing_sources.json`, native-schema adapters, shared selection/
+feature logic and immutable hash-addressed build outputs. See [execution guide](../README.md#modelling-dataset-preprocessing-task-016).
+
+No default January 2016 restriction: default candidate historical range begins
+after the earliest retained complete PIPR observation period and ends at the latest evidenced approved source-edition month. This earliest candidate month is an **approximation** where
+original release dates are unverified, not proof a PIPR forecast was possible then.
+No source-observation date is rewritten as publication date. Unknown monthly
+release/MPC schedules retain NULL `cutoff_at` and an unresolved execution-month
+interval. Month bounds are mathematical interval bounds, never actual execution
+timestamps. Values from those runs cannot be labelled exact. Numerical vintage
+and actual edition publication remain separate. Unknown history uses expressly
+flagged retrospective proxies; ordinary HPI lag is only an approximation diagnostic/
+selection safeguard, never a replacement for verified eligible releases.
+
+Production mode requires an explicit evidenced cutoff ledger, verified schedule,
+rental release status and owner exception approval when delayed older rent is used;
+no scheduling is implemented. Default historical builds may report partial inputs;
+`--require-complete` fails before publication if any pinned table/manifest is
+unavailable. Missing input filenames are listed, not silently substituted. This
+does not certify a complete dataset where source inputs are unavailable.
+
+
+### Task 016 continuation: recovered full-source contracts
+
+The original missing-bundle report described the original checkout only. The
+three retained snapshots were found in the sibling clean checkout and restored
+without byte changes; see the [recovery record](../reports/data_audits/016/source-recovery.json).
+No source regeneration or substitution is involved. The full-source quality report
+now separates missing inputs from genuine source/derived NULLs.
+
+Population `detail2022` contains both 2021- and 2023-geography sheets. Native
+observations are retained from both. Identical same-code/period/edition values
+can have an explicit equivalence resolution to a deterministic native locator;
+no arithmetic, imputation or alias conflict is hidden by that resolution. Different
+values and original-code/alias coexistence remain critical failures. The population
+measure definition remains usual-resident mid-year counts across approved compatible
+codes; geography vintage is preserved independently. Complete population predecessor
+sums still require a consistent native geography vintage.
+
+Verified annual period-release evidence is a separate field from edition publication.
+It constrains the retrospective selection path as well as exact selection: a known
+new annual period cannot enter before its evidenced release merely because a later
+retrospective numerical edition exists. Unsupported periods retain uncertainty rather
+than invented release dates. Reusing one source value as a current level and a growth/
+ratio endpoint must reuse its selection/native references without duplicate input rows.
+
+
+### Task 016.1 integrity remediation contract
+
+Schema `modelling-v3` preserves the 25 numerical candidates and approved
+methodology. Bank Rate eligibility additionally enforces its date-grained
+effectivity at an evidenced actual UTC cutoff, or the conservative earliest
+interval bound for verified eligibility. Date-only announcement evidence must
+precede that boundary; no intraday release time is invented. Unresolved monthly
+retrospective proxies retain their existing approximate classification and the
+approved same-month T3 treatment. An explicit cutoff timestamp must be aware and
+within its declared UTC date bounds; exact validation independently checks
+effectivity.
+
+Configured source table paths must be registered basenames, resolving inside
+their intended bundle. Every consumed main/auxiliary source table is parsed from
+the same byte buffer whose checksum was verified. Immutable inputs are rechecked
+before publication as before.
+
+`observations` remains exclusively native. New `reconstructed_candidates` has
+`candidate_id`, explicit `record_kind=reconstructed`, source dataset/edition,
+measure/unit/period, target, method, value and expected contributor count, with
+availability/certification metadata. `geography_mappings` now has a unique
+`mapping_id`, native `observation_id`, nullable `candidate_id`, explicit record
+kind, measure/unit and contributor order. Native direct/alias mappings have no
+candidate ID; reconstructed mappings have one row per native contributor. Both
+FK paths, complete disjoint roster membership, source identities/contracts,
+arithmetic and agreement with selected native inputs are validated. Generated
+candidates are never presented as ingested observations. This repairs provenance
+and changes mapping-row counts; it does not alter approved additive arithmetic.
+
+See [Task 016.1](016.1-remediate-data-integrity-review-findings.md) and the preserved
+[Task 016.R findings](016.r-independent-data-integrity-review.md).

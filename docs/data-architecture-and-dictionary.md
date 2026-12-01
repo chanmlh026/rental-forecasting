@@ -1,5 +1,13 @@
 # 004. Rental Forecasting Data Architecture & Data Dictionary
 
+**Latest historical-coverage authority (Task 016, 30 November 2026):**
+[Task 016](016-complete-modelling-dataset-preprocessing-pipeline.md) supersedes the
+provisional January 2016 modelling start. Preserve maximum supportable execution
+history and earlier supporting observations, including rows with missing growth
+features; final training start/sample eligibility belongs to model development.
+No historical publication date/cutoff may be manufactured. Dated earlier policies
+below remain historical records; all other D1-D7 decisions remain in force.
+
 **Current preprocessing authority (30 November 2026):**
 [Task 015.1 approved D1-D7](#task-0151-approved-preprocessing-decisions---30-november-2026)
 supersede earlier Task 015 proposals and refine the execution stage of
@@ -8,14 +16,14 @@ keeps precision and NULLs; ASHE/UMB averaging executes only in later model
 development. Dated prior decision records below remain historical evidence.
 
 
-**Status:** Living design and source assessment; current modelling-scope decisions
-updated through Task 014.10 on 22 November 2026. Sections 2 and 4-6 retain the proposed architecture and confirmed
-forecasting decisions; Section 3 records source evidence and its limits. The
-Section 7 ingestion batches are proposals for project-owner review, not approval
-to implement them. No production ingestion or feature functionality is added by
-the research sections. Tasks 007, 008 and 009.2 implement Bank of England, inflation,
-UK HPI and approved ASHE earnings ingestion; see their implemented contracts below. Other proposed
-batches remain unapproved.
+**Status:** Living design, source assessment and implementation record, updated
+through Task 016 on 30 November 2026. Sections 2 and 4-6 retain architecture and
+forecasting decisions; Section 3 retains source evidence and limitations. Dated
+implemented ingestion contracts below distinguish approved completed work from
+historical batch proposals; a proposal is not blanket source authorisation.
+Task 016 adds offline comprehensive preprocessing, with actual available-input
+coverage and missing-source/PIT limitations in its audit. No new ingestion,
+model fitting or production scheduler is implemented by Task 016.
 
 **Previously approved exclusions (Task 013.1, 21 November 2026):** Household Growth
 and Student Population Share are **Excluded from Current Modelling Scope** by
@@ -1816,3 +1824,48 @@ Planning application counts, household growth and student share remain excluded;
 new homes permitted remains Deferred. No predictor-age or automatic missingness
 features added. Unresolved evidence/implementation validation is retained in the
 issue register rather than misrepresented as pending D1-D7 approval.
+
+
+## Task 016 implementation and coverage clarification - 30 November 2026
+
+The owner authorises the integrated offline preprocessing implementation, execution,
+automated tests and audit, not model development or scheduling. No fixed dataset
+start or shortest-source/common-non-null restriction is permitted. Retain earlier
+execution rows with missing growth/predictors. Source observation coverage,
+candidate execution coverage and eventual training eligibility are distinct.
+The earlier provisional 2016 start remains in the dated Task 015.1 record as
+superseded history, not a current selection rule.
+
+[The specification](modelling-dataset-preprocessing-design.md#task-016-implementation-and-historical-coverage-clarification)
+and [Task 016 receipt](016-complete-modelling-dataset-preprocessing-pipeline.md)
+describe interval-valued unresolved historical cutoffs and flagged retrospective
+proxies. Neither period-end nor retrieval is original publication evidence.
+Incomplete schedules cannot support exact PIT claims; no fixed execution day is
+invented. All other D1-D7, Option B, geography, source precision and exclusion
+policies remain unchanged. Required unavailable local inputs must be reported;
+fixture validation is not a completed full-source historical build.
+
+
+### Task 016 continuation: recovered source inputs and actual validation
+
+The three bundles previously absent from the original checkout were located in
+the sibling clean checkout's configured storage. Registered processed files and
+manifests were copied byte-identically; no source regeneration or substitution.
+[Recovery](../reports/data_audits/016/source-recovery.json) and
+[current full-source audit](../reports/data_audits/016/README.md) supersede the
+partial-input execution summary. All 25 candidates now contain actual values;
+remaining source/availability/growth/target NULLs are not missing input bundles.
+
+Real-source validation required explicit handling of identical population
+geography-sheet representations and idempotent source provenance for reused
+stock inputs. Both native representations remain preserved; conflicts/alias
+coexistence fail. The population measure concept remains distinct from geography
+vintage under the approved compatibility assumption. UMB retained per-period
+revision-release evidence remains separate from certified original publication;
+known annual period-release dates constrain retrospective selection. No ASHE/UMB
+missing-value imputation, new predictor, source adjustment or model training.
+
+Actual predecessor sums and both 100-times-flow/beginning-FY-stock percentages
+were reconciled against original processed source rows and complete rosters.
+Historical release/vintage limitations remain; a complete source integration is
+not a certification of exact point-in-time reconstruction or training readiness.
