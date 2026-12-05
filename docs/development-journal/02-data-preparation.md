@@ -650,3 +650,49 @@ dependencies and measured timing remain in their existing shared records.
   unmerged against main `0516489`. Complete audit passed with retained historical
   limitations; no new issue or owner decision. Measured timing and receipt are in
   the task archive/shared CSV; final documentation-only receipt commit follows.
+
+### 5 December 2026 - Task 017 descriptive quality and missingness reconciliation
+
+- **Event/trigger; initiated by Human:** Owner requested full-panel descriptive
+  statistics, observation-level expected/actual missingness reconciliation,
+  pattern/reason analysis and training-availability counts for all 27 candidates.
+  Required evidence reuse, no source/model-data changes, no treatment, no period
+  selection and a review PR without automatic merge.
+- **Human actions:** Supplied the original task and explicit resumption instructions
+  after an automatic approval-review usage-limit failure. Required continuation
+  from existing work and a clear distinction between construction consistency
+  and independently verified historical availability.
+- **AI actions (Codex):** Preserved the initial completed analysis; implemented a
+  separate source-level expectation oracle and detailed five-category artifact,
+  summary/report generation and meaningful regression tests. Reused source,
+  arithmetic and geography audits; verified applicability against the v3 baseline
+  and immutable pins. The failed execution was not run; the same action later
+  passed the approved require_escalated mechanism, without bypassing controls.
+- **Decision and rationale:** Apply existing approved reconstruction rules as
+  conditional expectations, without treating them as original historical PIT
+  verification. Keep label snapshot coverage separate from predictor missingness.
+  Preserve all rows and candidates; no new treatment or methodology is authorised.
+- **Outcome/status:** Full suite passed 461 tests. All 3,506,832 predictor/target
+  cells are accounted for: 3,458,718 expected/actually available and 48,114
+  expected/actually missing, with no unexpected or construction-unknown cells.
+  There are 22,758 labelled rows with missing predictors; no training exclusion
+  is inferred. Original historical publication/vintage and geographic limitations
+  remain. Final repeat/submission evidence follows in the task receipt.
+- **Evidence:** [Original/resumption prompts and receipt](../017-modelling-dataset-data-quality-and-missingness-reconciliation.md),
+  [consolidated report](../../reports/data_audits/017/README.md),
+  [results](../../reports/data_audits/017/results.json), issue register and shared CSV.
+
+- **Completion validation update:** The repeated complete Task 017 analysis
+  produced byte-identical reports and observation artifact. Separate result
+  validation independently recomputed all 27 summary rows and checked every
+  one of the 3,506,832 category/actual-mask cells, LA calendars, bedroom patterns,
+  source-ID references and training counts. All 13 original build files and
+  423 retained source pins are unchanged. No new issue or treatment; submission
+  and measured timing follow in the archived task/shared CSV.
+
+- **Submission update:** Task 017 completed; analysis `638760c` pushed and
+  PR [#25](https://github.com/chanmlh026/rental-forecasting/pull/25) is OPEN,
+  mergeable and unmerged against main `28b2554`. Owner retains merge approval.
+  The approval-review usage-limit interruption was resolved through the same
+  approved execution mechanism. Two-session timing and final receipt are in the
+  task archive/shared CSV; no historical PIT certification or treatment is implied.

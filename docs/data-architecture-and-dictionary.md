@@ -1900,3 +1900,29 @@ The rate inherits retrospective-proxy status from either input and is exact only
 when both inputs are exact. Existing historical uncertainty remains unchanged.
 See [source-backed validation](../reports/data_audits/016.2/README.md) and
 [the task archive](016.2-add-population-normalised-migration-features.md).
+
+## Task 017 descriptive quality and missingness assessment - 5 December 2026
+
+[The consolidated report](../reports/data_audits/017/README.md) and
+[machine-readable results](../reports/data_audits/017/results.json) assess the
+entire unchanged `modelling-v4` build
+`153764ca9fd32a89920a047eca614bad2877906dab68d2b4a7314a46a6b04713`.
+All 27 candidates retain their definitions and units. The assessment produces
+summary statistics at model-row frequency and independently constructs expected
+availability from retained source-level observations, run cutoffs, approved
+geographic evidence and derived-input requirements before consulting final NULLs.
+
+There are 35,766 missing predictor cells and 12,348 missing target cells. Under
+approved retained-input reconstruction rules, no unexpected missingness or
+availability was identified. Zero unknown construction expectations does not
+certify original historical publication/vintage availability: these evidence gaps
+and the accepted geographic assumptions remain. Missing targets are beyond the
+retained September 2026 PIPR history; that does not establish that every such
+outcome is still in the future at assessment time.
+
+Of 112,896 labelled rows, 90,138 have complete candidate coverage and 22,758 have
+one or more missing predictors. These counts do not determine final training
+eligibility. No imputation, cap, candidate exclusion, statistical modelling,
+evaluation split or approved methodology change is made. Exact LA identities,
+execution calendars, source/lookback periods, reasons and conditional expectations
+are in the report and separate local observation-level artifact.
