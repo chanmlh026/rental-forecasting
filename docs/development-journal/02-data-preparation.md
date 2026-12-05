@@ -644,3 +644,9 @@ dependencies and measured timing remain in their existing shared records.
 - **Evidence:** [Task archive](../016.2-add-population-normalised-migration-features.md),
   [audit](../../reports/data_audits/016.2/README.md), dictionary, issue register and
   shared execution CSV. These Codex checks do not claim external review sign-off.
+
+- **Submission update:** Task 016.2 completed; implementation `d323d13` pushed,
+  PR [#24](https://github.com/chanmlh026/rental-forecasting/pull/24) OPEN and
+  unmerged against main `0516489`. Complete audit passed with retained historical
+  limitations; no new issue or owner decision. Measured timing and receipt are in
+  the task archive/shared CSV; final documentation-only receipt commit follows.
