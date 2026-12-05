@@ -372,3 +372,9 @@ coexistence still fail. Native geography vintage remains metadata rather than
 being conflated with the population measure definition. Known annual observation
 release dates in the inventory constrain even retrospective proxies; they do not
 replace actual numerical-edition dates or invent dates for unsupported periods.
+
+Task 016.2 extends the schema to 27 candidates with internal/international net
+migration per 1,000 residents. Annual July-June flows use the preceding mid-year
+population, independently selected under the same temporal and geographic rules.
+Both source counts remain available. See [the migration-rate dictionary](docs/data-architecture-and-dictionary.md#task-0162-migration-rates---5-december-2026)
+and [full-source validation](reports/data_audits/016.2/README.md).

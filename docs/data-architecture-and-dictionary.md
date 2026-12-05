@@ -1869,3 +1869,34 @@ Actual predecessor sums and both 100-times-flow/beginning-FY-stock percentages
 were reconciled against original processed source rows and complete rosters.
 Historical release/vintage limitations remain; a complete source integration is
 not a certification of exact point-in-time reconstruction or training readiness.
+
+## Task 016.2 migration rates - 5 December 2026
+
+The candidate schema `modelling-v4` adds two candidates to the existing 25,
+retaining both net migration counts and every existing candidate definition.
+
+| Candidate | Units | Calculation |
+|---|---|---|
+| `net_internal_migration_per_1000` | persons per 1,000 residents per year | `1000 * net_internal_migration / beginning_period_population` |
+| `net_international_migration_per_1000` | persons per 1,000 residents per year | `1000 * net_international_migration / beginning_period_population` |
+
+For a selected flow covering 1 July Y to 30 June Y+1, select the population
+estimate at 30 June Y. Select each input's eligible numerical edition independently
+using the existing cutoff, publication and vintage hierarchy. The latest population
+at execution is not substituted. Negative net flows remain negative rates.
+
+Require the same compatible LA and usual-resident population definition. Apply
+the existing modern-code compatibility assumption, approved aliases and complete
+population predecessor reconstruction only. Native geography-vintage differences
+alone do not overturn approved matching-code compatibility. Migration flows are
+never aggregated across predecessor districts. Unsupported mappings/definitions,
+incorrect annual alignment, unavailable or temporally ineligible denominators,
+and missing/non-positive populations produce NULL with an explicit reason.
+
+`value_selections.input_selection_ids` links each rate to its numerator followed
+by denominator selection; those selections retain independent edition, period,
+geography and native-cell provenance through `selection_inputs` and `observations`.
+The rate inherits retrospective-proxy status from either input and is exact only
+when both inputs are exact. Existing historical uncertainty remains unchanged.
+See [source-backed validation](../reports/data_audits/016.2/README.md) and
+[the task archive](016.2-add-population-normalised-migration-features.md).

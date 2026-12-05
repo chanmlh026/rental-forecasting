@@ -518,3 +518,15 @@ and changes mapping-row counts; it does not alter approved additive arithmetic.
 
 See [Task 016.1](016.1-remediate-data-integrity-review-findings.md) and the preserved
 [Task 016.R findings](016.r-independent-data-integrity-review.md).
+
+## Task 016.2 migration-rate extension - 5 December 2026
+
+The current schema has 27 candidates, retaining all original 25 unchanged.
+Add `net_internal_migration_per_1000` and
+`net_international_migration_per_1000` as 1,000 times the selected annual net flow
+divided by compatible population at 30 June immediately before its 1 July start.
+Both inputs use existing selectors independently; no latest-population substitution,
+new lag, migration-flow aggregation, imputation or training is introduced.
+The dictionary records units, NULL reasons and ordered dependency provenance.
+See [approved task](016.2-add-population-normalised-migration-features.md) and
+[validation evidence](../reports/data_audits/016.2/README.md).

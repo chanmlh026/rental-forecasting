@@ -621,3 +621,26 @@ dependencies and measured timing remain in their existing shared records.
   focused independent re-review/owner merge decision pending. Measured session
   `2026-11-30T22:56:14+00:00` to `2026-11-30T23:23:07+00:00` = 1613 seconds / 60 =
   26.883333 minutes; final receipt operations outside cutoff.
+
+### 5 December 2026 - Task 016.2 population-normalised migration features
+
+- **Event/trigger; initiated by Human:** Owner authorised two additional migration
+  candidates using beginning-period population, with independent temporal eligibility,
+  approved geography and preservation of all 25 candidates and Option B targets.
+  Required full-source rebuild, independent source reconciliation and one PR without merge.
+- **Human actions/decision:** Supplied the formula, denominator alignment, NULL
+  handling, validation and submission requirements in the archived prompt.
+- **AI actions (Codex):** Refreshed main (0516489), created an isolated branch to
+  preserve unrelated checkout changes, archived the original attachment byte-for-byte,
+  extended the existing feature builder/schema and added automated regression tests.
+  Reused existing selectors, source pins, provenance and immutable publication.
+- **Decision and rationale:** Apply the approved matching-modern-code compatibility
+  assumption and existing complete population reconstruction; never aggregate migration
+  flows or substitute execution-month population. Retain uncertainty inherited from
+  either input and explicit missing reasons. No new source acquisition or imputation.
+- **Outcome/status:** Implementation, 440 tests and full-source validation pass;
+  submission receipt follows in the task archive. Independent Decimal reconciliation
+  passed all 83,496 LA-month selections; 13 output files and 423 sources are unchanged.
+- **Evidence:** [Task archive](../016.2-add-population-normalised-migration-features.md),
+  [audit](../../reports/data_audits/016.2/README.md), dictionary, issue register and
+  shared execution CSV. These Codex checks do not claim external review sign-off.

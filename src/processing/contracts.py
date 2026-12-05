@@ -7,7 +7,7 @@ import math
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 
-VERSION = "modelling-v3"
+VERSION = "modelling-v4"
 UNITS = {
     "current_rent_gbp": "GBP/month", "cpi_inflation": "%", "cpih_inflation": "%",
     "cpi_index": "index", "cpih_index": "index", "bank_rate": "%", "btl_rate": "%",
@@ -24,9 +24,14 @@ DERIVED = {
     "population_growth": ("population", 12),
     "hpi_growth_12m": ("hpi_index", 12),
 }
+MIGRATION_RATES = {
+    "net_internal_migration_per_1000": "net_internal_migration",
+    "net_international_migration_per_1000": "net_international_migration",
+}
 FEATURE_UNITS = {**{k: v for k, v in UNITS.items() if k != "land_area"},
                  **{k: "%" for k in DERIVED},
-                 "completion_rate": "%", "net_additions_rate": "%"}
+                 "completion_rate": "%", "net_additions_rate": "%",
+                 **{k: "persons/1000 residents/year" for k in MIGRATION_RATES}}
 ALIASES = {"E08000016": "E08000038", "E08000019": "E08000039",
            "E08000020": "E08000037", "E06000048": "E06000057",
            "E07000097": "E07000242", "E07000101": "E07000243"}

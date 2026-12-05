@@ -13,7 +13,7 @@ from features.modelling import FeatureBuilder
 from ingestion.boe import publish
 from ingestion.ons_pipr import load_geography_reference
 from processing.adapters import load_sources
-from processing.contracts import (ADDITIVE, DERIVED, FEATURE_UNITS, VERSION, ContractError,
+from processing.contracts import (ADDITIVE, DERIVED, MIGRATION_RATES, FEATURE_UNITS, VERSION, ContractError,
                                   canonical, checksum, digest, shift_month, cutoff_timestamp,
                                   effective_cutoff_date)
 from processing.selection import Selector, make_ledger, reconstruct, resolve_equivalent_representations
@@ -65,7 +65,7 @@ def assemble(observations, cohort, rosters=(), start=None, end=None, ledger=None
                 for feature in FEATURE_UNITS:
                     scope = "national" if feature in NATIONAL else code
                     bed = bedroom if feature.startswith("rent_growth") or feature == "current_rent_gbp" else 0
-                    if feature in DERIVED or feature in {"completion_rate", "net_additions_rate"}:
+                    if feature in DERIVED or feature in MIGRATION_RATES or feature in {"completion_rate", "net_additions_rate"}:
                         key = (feature, scope, bed, run["cutoff_id"])
                         if key not in derived_cache:
                             derived_cache[key] = builder.derived(feature, scope, bed, run)
