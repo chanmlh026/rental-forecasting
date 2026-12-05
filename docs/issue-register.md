@@ -425,3 +425,19 @@ none are silently closed. No new issue or source substitution/acquisition.
 See [Task 016 audit](../reports/data_audits/016/README.md) and
 [focused remediation checks](../reports/data_audits/016.1/remediation-checks.json).
 Owner approval follows focused independent re-validation; PR #23 is not merged.
+
+### Task 016.2 dependency review - 5 December 2026
+
+Proceed with documented limitations under the owner's explicit migration-rate
+extension. ISS-003/004/012/014/015 apply: reuse approved geography, retain historical
+publication/vintage uncertainty, use the matching beginning-period population and
+preserve genuine NULLs. No new denominator-definition or geographic assumption is
+authorised. ISS-005/009/011/013/016 affect unchanged candidates/targets and do not
+block this additive extension. ISS-023/024 retain their recorded remediation and
+review status; their corrected code remains on current main. This task does not
+claim independent closure of those issues. ISS-010/017 remain Deferred, ISS-022
+continues to restrict acquisition; this task uses existing immutable sources only.
+ISS-020 historical exposure gaps are unchanged; intentional Public visibility is
+approved in the dated owner clarification. No new issue or status change.
+See [Task 016.2](016.2-add-population-normalised-migration-features.md) and
+[validation](../reports/data_audits/016.2/README.md).

@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from datetime import date, timedelta
 
-from processing.contracts import (DERIVED, FEATURE_UNITS, UNITS, digest, shift_month,
+from processing.contracts import (DERIVED, MIGRATION_RATES, FEATURE_UNITS, UNITS, digest, shift_month,
                                   effective_cutoff_date)
 
 
@@ -93,6 +93,8 @@ class FeatureBuilder:
         return self.cache[key]
 
     def derived(self, name, code, bedroom, run):
+        if name in MIGRATION_RATES:
+            return self.migration_rate(name, code, bedroom, run)
         if name in DERIVED:
             measure, lag = DERIVED[name]
             a, aid, current = self.base(measure, code, bedroom, run)
@@ -122,3 +124,40 @@ class FeatureBuilder:
         deps = tuple(dict.fromkeys((aid, bid)))
         return self._save(run, name, code, bedroom, value, reason,
                           "growth_rate" if name in DERIVED else "supply_ratio", dependencies=deps)
+
+    def migration_rate(self, name, code, bedroom, run):
+        """Use the selected flow's beginning-period MYE, independently vintage-selected."""
+        a, aid, current = self.base(MIGRATION_RATES[name], code, 0, run)
+        dependencies = [aid]
+        value = None
+        reason = "missing_migration_numerator"
+        if current:
+            end = date.fromisoformat(current.period_end)
+            beginning = date(end.year - 1, 6, 30).isoformat()
+            if (current.period_key != current.period_end or
+                    current.period_start != f"{end.year - 1}-07-01" or
+                    current.period_end != f"{end.year}-06-30"):
+                reason = "incorrect_migration_annual_period"
+            else:
+                b, bid, prior = self.base("population", code, 0, run, beginning)
+                dependencies.append(bid)
+                if prior is None:
+                    reason = "missing_or_ineligible_beginning_population"
+                elif prior.period_start != beginning or prior.period_end != beginning:
+                    reason = "incorrect_population_reference_period"
+                elif (current.la_code != prior.la_code or
+                      current.definition != prior.definition or
+                      current.definition != "mid_year:usual_residents" or
+                      current.geography_method not in {"direct", "approved_code_alias"} or
+                      prior.geography_method not in {"direct", "approved_code_alias", "predecessor_sum"}):
+                    reason = "incompatible_population_geography_or_definition"
+                elif b is None:
+                    reason = "missing_beginning_population"
+                elif b <= 0:
+                    reason = "non_positive_beginning_population"
+                elif a is not None:
+                    value, reason = 1000 * a / b, "none"
+        if value is not None and not math.isfinite(value):
+            value, reason = None, "invalid_arithmetic"
+        return self._save(run, name, code, bedroom, value, reason,
+                          "migration_per_1000_beginning_population", dependencies=tuple(dependencies))
