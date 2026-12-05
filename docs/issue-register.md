@@ -441,3 +441,30 @@ ISS-020 historical exposure gaps are unchanged; intentional Public visibility is
 approved in the dated owner clarification. No new issue or status change.
 See [Task 016.2](016.2-add-population-normalised-migration-features.md) and
 [validation](../reports/data_audits/016.2/README.md).
+
+### Task 017 dependency review and evidence update - 5 December 2026
+
+**Proceed with documented limitations.** The owner authorises descriptive quality
+analysis and observation-level missingness reconciliation of the complete existing
+27-candidate dataset, not treatment or model development. ISS-003/004/012/014/015/016
+remain relevant: approved geography and retained-history/PIT assumptions are
+preserved; no new source or methodological decision is needed to perform the task.
+The [report](../reports/data_audits/017/README.md) localises 2,043 no-selection
+earnings rows to 11 LAs before their compatible retained histories, confirms ASHE
+suppression and seven newer-area UMB source gaps, and distinguishes source-snapshot
+label coverage from predictor missingness. These refine known limitations and do
+not duplicate an Open issue.
+
+No unexpected construction missingness/availability or new logical value-domain
+defect was found. Unknown original historical availability remains an evidence
+gap, distinct from zero unknown expectations conditional on approved reconstruction.
+The 22,758 labelled rows with incomplete predictors are not automatically ineligible.
+Period design and missing-value/feature treatment require future owner-authorised
+model-development decisions; no treatment is implemented here. Later-label needs
+may justify a separately authorised snapshot refresh, not acquisition within Task 017.
+
+ISS-005/009/011/013 and prior arithmetic/source-quality evidence are reused without
+reopening approved policies. ISS-023/024 retain their recorded remediation/review
+status; this task does not close them. ISS-010/017 remain Deferred, ISS-022's
+acquisition restriction and ISS-020's historical evidence gaps remain unchanged.
+No new issue or status closure; no remaining prerequisite blocks this analysis.

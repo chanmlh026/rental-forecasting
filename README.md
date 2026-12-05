@@ -378,3 +378,30 @@ migration per 1,000 residents. Annual July-June flows use the preceding mid-year
 population, independently selected under the same temporal and geographic rules.
 Both source counts remain available. See [the migration-rate dictionary](docs/data-architecture-and-dictionary.md#task-0162-migration-rates---5-december-2026)
 and [full-source validation](reports/data_audits/016.2/README.md).
+
+## Task 017 data quality and missingness assessment
+
+The [consolidated Task 017 report](reports/data_audits/017/README.md) assesses the
+complete 27-candidate v4 panel. It provides descriptive statistics, independent
+retained-input construction expectations at observation level, missingness
+patterns/reasons and labelled-row coverage. Run:
+
+```powershell
+uv run python reports/data_audits/017/analyse.py
+uv run pytest tests/test_data_quality_analysis.py
+```
+
+The analysis uses `configs/storage.toml`; an isolated code worktree may pass
+`--storage` for the existing canonical data root. Detailed reconciliation is
+written separately under `data/validation_reports/task017/`; source data and the
+modelling dataset are not rewritten. Construction consistency does not establish
+original historical point-in-time availability. Training eligibility, evaluation
+periods, feature selection and missing-value treatments remain separate decisions.
+
+Independent validation of the generated Task 017 reports and cell accounting:
+
+```powershell
+uv run python reports/data_audits/017/validate_results.py
+```
+
+See [the validation evidence](reports/data_audits/017/validation-evidence.json).

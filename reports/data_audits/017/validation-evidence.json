@@ -1,0 +1,16 @@
+{
+  "analysis_code_sha256": "a718b3cd912d4d37a50b11fa4cb0759813443ffc0ec7a734600b97dfbda267cf",
+  "build_id": "153764ca9fd32a89920a047eca614bad2877906dab68d2b4a7314a46a6b04713",
+  "categories_and_actual_masks_match": true,
+  "independently_checked_cells": 3506832,
+  "independently_recomputed_summary_rows": 27,
+  "la_calendars_and_bedroom_patterns_match": true,
+  "limitations": "Validates approved retained-input reconstruction accounting; does not independently certify original historical PIT availability",
+  "original_build_files_unchanged": 13,
+  "prior_coverage_counts_match": true,
+  "retained_source_files_unchanged": 423,
+  "source_evidence_ids_resolve": true,
+  "status": "PASS",
+  "training_counts_match": true,
+  "validation_code_sha256": "baff804a23290973146032338a32054d8dc8b160465959d960441a951729ada1"
+}
