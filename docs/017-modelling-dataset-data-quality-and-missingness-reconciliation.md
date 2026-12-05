@@ -267,3 +267,12 @@ For the isolated worktree, the executed commands used `--storage ../../data`,
 `PYTHONPATH=src`, the existing uv project environment and `--no-cache --offline
 --no-sync`; pytest used `-p no:cacheprovider`. No network acquisition occurred.
 Final submission and measured two-session timing receipt follows below.
+
+
+## Final submission and execution receipt
+
+Task **017: Completed**. PR [#25](https://github.com/chanmlh026/rental-forecasting/pull/25) is OPEN, non-draft, mergeable and unmerged against main `28b2554`. Analysis implementation `638760c` was pushed and matched the remote branch. No merge or automatic merge was initiated. Final documentation-only receipt commit follows.
+
+First start **2026-12-05T13:56:33+00:00**; latest end/cutoff **2026-12-05T14:20:23+00:00**. Measured work-session duration **20.927500 minutes**: first interval 708.650 seconds plus resumed interval 547 seconds = 1255.650 seconds / 60. Interruption gap 174.350 seconds excluded.
+
+Two measured sessions: 2026-12-05T13:56:33+00:00 to 2026-12-05T14:08:21.650+00:00 = 708.650 seconds; 2026-12-05T14:11:16+00:00 to 2026-12-05T14:20:23+00:00 = 547 seconds. Sum 1255.650 seconds / 60 = 20.927500 minutes; inter-session gap 174.350 seconds excluded. Start/resume/final cutoff from UTC clock tool at whole-second resolution; first stop is approval-failure timestamp from rollout-2026-12-05T13-13-50-01a24656-e693-7af1-98e3-d4f3cc5706d0.jsonl line 767 (millisecond event resolution). Arithmetic uses recorded endpoints, not estimated active time. Initial and resumed commentary/read time before clock readings excluded. Original command was not executed because automatic review hit a usage limit; owner explicitly resumed and same require_escalated command later passed review, no bypass. Includes completed initial analysis, final full analysis and identical repeat, 461-test suite, independent results validation, documentation, code commit/push and verified OPEN/unmerged/mergeable PR #25 with remote main unchanged. Tool/network/reviewer waits within sessions included and not separately timed; no within-session human-input wait. Final timing/receipt writes, documentation-only commit/push, final read-back and reporting after cutoff excluded. Completed descriptive assessment; original historical PIT availability remains unverified and future modelling decisions are not authorised.

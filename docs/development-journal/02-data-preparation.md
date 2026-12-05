@@ -689,3 +689,10 @@ dependencies and measured timing remain in their existing shared records.
   source-ID references and training counts. All 13 original build files and
   423 retained source pins are unchanged. No new issue or treatment; submission
   and measured timing follow in the archived task/shared CSV.
+
+- **Submission update:** Task 017 completed; analysis `638760c` pushed and
+  PR [#25](https://github.com/chanmlh026/rental-forecasting/pull/25) is OPEN,
+  mergeable and unmerged against main `28b2554`. Owner retains merge approval.
+  The approval-review usage-limit interruption was resolved through the same
+  approved execution mechanism. Two-session timing and final receipt are in the
+  task archive/shared CSV; no historical PIT certification or treatment is implied.
